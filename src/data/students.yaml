@@ -1,0 +1,9 @@
+# role: adscripto | ayudante | tesista
+- name: "TODO: Nombre Apellido (ejemplo)"
+  role: tesista
+  period: "TODO:"
+  topic:
+    es: "TODO: tema de trabajo"
+    en: "TODO: work topic"
+  repo: null
+  photo: null

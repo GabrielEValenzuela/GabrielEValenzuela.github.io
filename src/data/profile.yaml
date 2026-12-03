@@ -1,0 +1,48 @@
+# Single source of truth for identity, affiliations and links.
+# Anything marked TODO: is a placeholder you must fill in.
+name: Gabriel E. Valenzuela
+short: Gabi
+photo: /photo-placeholder.svg   # TODO: replace with a real photo in public/ (square, ≥ 480px)
+email: "TODO: correo@unc.edu.ar"
+roles:
+  - es: Profesor Asistente, FCEFyN–UNC
+    en: Assistant Professor, FCEFyN–UNC
+  - es: Maestrando en Ingeniería de Software, UNLP
+    en: MSc student in Software Engineering, UNLP
+  - es: "Estudiante de la Especialización en Inteligencia Artificial (TODO: institución)"
+    en: "Student, Specialization in Artificial Intelligence (TODO: institution)"
+affiliations:
+  - name: Facultad de Ciencias Exactas, Físicas y Naturales — Universidad Nacional de Córdoba
+    short: FCEFyN–UNC
+    url: https://fcefyn.unc.edu.ar
+  - name: Facultad de Informática — Universidad Nacional de La Plata
+    short: UNLP
+    url: https://info.unlp.edu.ar
+  - name: "LAC — TODO: nombre completo del laboratorio"
+    short: LAC
+    url: "TODO:"
+links:
+  github: "TODO:"
+  orcid: "TODO:"
+  scholar: "TODO:"
+  linkedin: "TODO:"
+bio:
+  es: >-
+    Soy Ingeniero en Sistemas y Profesor Asistente en la FCEFyN–UNC, donde enseño
+    Algoritmos y Estructuras de Datos y Sistemas Operativos I. Curso la Maestría en
+    Ingeniería de Software en la UNLP, con una tesis sobre PetriNet Studio: un SaaS
+    cloud-native para modelar, simular y analizar formalmente Redes de Petri. También
+    estudio la Especialización en Inteligencia Artificial.
+  en: >-
+    I am a systems engineer and Assistant Professor at FCEFyN–UNC, where I teach
+    Algorithms and Data Structures and Operating Systems I. I am pursuing an MSc in
+    Software Engineering at UNLP; my thesis is PetriNet Studio, a cloud-native SaaS
+    for modeling, simulating and formally analyzing Petri nets. I am also studying
+    for a Specialization in Artificial Intelligence.
+interests:   # TODO: confirm / edit
+  - es: Redes de Petri y métodos formales
+    en: Petri nets and formal methods
+  - es: Programación concurrente y sistemas operativos
+    en: Concurrent programming and operating systems
+  - es: Ingeniería de software y arquitecturas cloud-native
+    en: Software engineering and cloud-native architectures

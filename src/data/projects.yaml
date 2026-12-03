@@ -1,0 +1,16 @@
+# The first entry is featured. status: active | finished
+- id: petrinet-studio
+  title: PetriNet Studio
+  status: active
+  summary:
+    es: >-
+      SaaS cloud-native para el modelado, la simulación y el análisis formal de Redes
+      de Petri. Es mi tesis de Maestría en Ingeniería de Software (UNLP), dirigida por
+      el Dr. Orlando Micolini y el Mg. Pablo Thomas, en el marco del LAC.
+    en: >-
+      A cloud-native SaaS for modeling, simulating and formally analyzing Petri nets.
+      It is my MSc thesis in Software Engineering (UNLP), advised by Dr. Orlando
+      Micolini and Mg. Pablo Thomas, within LAC.
+  links:
+    - label: { es: Repositorio, en: Repository }
+      url: "TODO:"

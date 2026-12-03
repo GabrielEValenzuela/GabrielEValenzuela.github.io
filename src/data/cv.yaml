@@ -1,0 +1,38 @@
+# Sections render in order. Each item: when, title {es,en}, where, detail {es,en}?
+sections:
+  - id: education
+    title: { es: Formación, en: Education }
+    items:
+      - when: "TODO: año–en curso"
+        title: { es: Maestría en Ingeniería de Software, en: MSc in Software Engineering }
+        where: Facultad de Informática, UNLP
+        detail:
+          es: "Tesis: PetriNet Studio. Directores: Dr. Orlando Micolini, Mg. Pablo Thomas."
+          en: "Thesis: PetriNet Studio. Advisors: Dr. Orlando Micolini, Mg. Pablo Thomas."
+      - when: "TODO: año–en curso"
+        title: { es: Especialización en Inteligencia Artificial, en: Specialization in Artificial Intelligence }
+        where: "TODO: institución"
+      - when: "TODO: año"
+        title: { es: Ingeniería en Sistemas, en: Systems Engineering degree }
+        where: "TODO: institución"
+  - id: positions
+    title: { es: Cargos docentes, en: Academic positions }
+    items:
+      - when: "TODO: año–presente"
+        title: { es: Profesor Asistente, en: Assistant Professor }
+        where: FCEFyN–UNC
+        detail:
+          es: Algoritmos y Estructuras de Datos; Sistemas Operativos I.
+          en: Algorithms and Data Structures; Operating Systems I.
+  - id: research
+    title: { es: Investigación, en: Research }
+    items:
+      - when: "TODO: año–presente"
+        title: { es: PetriNet Studio (tesis de maestría), en: PetriNet Studio (MSc thesis) }
+        where: LAC
+  - id: skills
+    title: { es: Herramientas, en: Skills }
+    items:
+      - when: ""
+        title: { es: "TODO: lenguajes, plataformas, herramientas", en: "TODO: languages, platforms, tools" }
+        where: ""
