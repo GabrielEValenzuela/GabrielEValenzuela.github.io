@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import { publications, publicationsByYear, type Lang } from '../../lib/data';
 import { t } from '../../i18n/ui';
+import { routes } from '../../i18n/routes';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,7 +14,7 @@ const href = (e: (typeof publications)[number]) => (e.doi ? `https://doi.org/${e
 <Base lang={lang} route="publications" title={s.nav.publications}>
   <PageHead title={s.nav.publications} />
   {publications.length === 0 && (
-    <section class="wrap section"><p class="prose muted">{s.noPubs}</p></section>
+    <section class="wrap section"><p class="prose muted">{s.noPubs} {s.noPubsMore} <a href={routes.research[lang]}>{s.nav.research}</a>.</p></section>
   )}
   {publicationsByYear.map((g) => (
     <section class="wrap section with-index" aria-labelledby={`y-${g.year ?? 'nd'}`}>

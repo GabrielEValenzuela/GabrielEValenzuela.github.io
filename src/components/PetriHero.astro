@@ -57,19 +57,19 @@ const bufferY = bufferPlaces.length === 2 ? (bufferPlaces[0]!.y + bufferPlaces[1
       {arcs.map((a) => (
         <>
           <path d={a.d} class="arc" data-from={a.from} data-to={a.to} marker-end="url(#petri-arrow)" />
-          {a.weight > 1 && <text x={a.mid.x + 6} y={a.mid.y - 6} class="weight">{a.weight}</text>}
+          {a.weight > 1 && <text x={a.mid.x + 6} y={a.mid.y - 6} class="pn-label pn-weight">{a.weight}</text>}
         </>
       ))}
     </g>
 
-    <text x={bufferX} y={bufferY - 4} class="note" text-anchor="middle">buffer</text>
-    <text x={bufferX} y={bufferY + 14} class="note" text-anchor="middle">N = {net.bound}</text>
+    <text x={bufferX} y={bufferY - 4} class="pn-note" text-anchor="middle">buffer</text>
+    <text x={bufferX} y={bufferY + 14} class="pn-note" text-anchor="middle">N = {net.bound}</text>
 
     <g class="transitions">
       {net.transitions.map((tr) => (
         <g data-transition={tr.id}>
           <rect class="bar" x={tr.x - BAR_W / 2} y={tr.y - BAR_H / 2} width={BAR_W} height={BAR_H} />
-          <text class="label" x={tr.x} y={tr.y + BAR_H / 2 + 18} text-anchor="middle">{tr.label[lang]}</text>
+          <text class="pn-label" x={tr.x} y={tr.y + BAR_H / 2 + 22} text-anchor="middle">{tr.label[lang]}</text>
         </g>
       ))}
     </g>
@@ -86,7 +86,7 @@ const bufferY = bufferPlaces.length === 2 ? (bufferPlaces[0]!.y + bufferPlaces[1
                 ? dots.map((o) => <circle class="token" cx={p.x + o.x} cy={p.y + o.y} r={TOKEN_R} />)
                 : <text class="count" x={p.x} y={p.y + 5} text-anchor="middle">{n}</text>}
             </g>
-            <text class="label" x={p.x} y={placeLabelY(p)} text-anchor="middle">{p.label[lang]}</text>
+            <text class="pn-label" x={p.x} y={placeLabelY(p)} text-anchor="middle">{p.label[lang]}</text>
           </g>
         );
       })}
@@ -134,14 +134,22 @@ const bufferY = bufferPlaces.length === 2 ? (bufferPlaces[0]!.y + bufferPlaces[1
     transition: fill 120ms;
   }
   :global(.petri [data-transition].firing .bar) { fill: var(--accent); }
-  .label, .weight {
+  .pn-label, .pn-note {
     fill: var(--muted);
     font: 400 13px var(--font-mono);
+    /* paper-colored halo keeps labels legible where they approach arcs */
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 5px;
+    stroke-linejoin: round;
   }
-  .note {
-    fill: var(--muted);
-    font: 400 12px var(--font-mono);
-    letter-spacing: 0.04em;
+  .pn-note { font-size: 12px; letter-spacing: 0.04em; }
+  /* The SVG scales down ~45% on phones: enlarge labels (user units) to stay ≥ 10px. */
+  @media (max-width: 40rem) {
+    .pn-label { font-size: 19px; }
+    .pn-note { font-size: 17px; }
+    .arc { stroke-width: 2; }
+    .place { stroke-width: 2.2; }
   }
   figcaption {
     margin-top: var(--space-s);

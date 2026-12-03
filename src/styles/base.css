@@ -149,8 +149,9 @@ img, svg { display: block; max-width: 100%; height: auto; }
 
 .page-head {
   padding-block: var(--space-xl) 0;
-  border-bottom: var(--hairline);
   padding-bottom: var(--space-l);
+  /* hairline aligned with the content box, not the gutters */
+  background: linear-gradient(var(--rule), var(--rule)) bottom center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 .page-head .label { display: block; margin-bottom: var(--space-s); }
 .page-head p { margin-top: var(--space-m); max-width: var(--measure); color: var(--muted); }
