@@ -1,0 +1,33 @@
+{
+  "$comment": "Producer/consumer with a bounded buffer (N = 3). Coordinates are in SVG user units inside viewBox.",
+  "viewBox": [0, 0, 640, 360],
+  "bound": 3,
+  "places": [
+    { "id": "p_prod_idle",  "initial": 1, "x": 120, "y": 72,  "label": { "es": "productor", "en": "producer" },    "labelPos": "above" },
+    { "id": "p_prod_ready", "initial": 0, "x": 120, "y": 288, "label": { "es": "ítem listo", "en": "item ready" }, "labelPos": "below" },
+    { "id": "p_empty",      "initial": 3, "x": 320, "y": 72,  "label": { "es": "vacíos", "en": "empty slots" },    "labelPos": "above" },
+    { "id": "p_full",       "initial": 0, "x": 320, "y": 288, "label": { "es": "llenos", "en": "full slots" },     "labelPos": "below" },
+    { "id": "p_cons_idle",  "initial": 1, "x": 520, "y": 72,  "label": { "es": "consumidor", "en": "consumer" },   "labelPos": "above" },
+    { "id": "p_cons_ready", "initial": 0, "x": 520, "y": 288, "label": { "es": "ítem tomado", "en": "item taken" }, "labelPos": "below" }
+  ],
+  "transitions": [
+    { "id": "t_produce", "x": 48,  "y": 180, "label": { "es": "producir",  "en": "produce" }, "labelPos": "right" },
+    { "id": "t_put",     "x": 220, "y": 180, "label": { "es": "depositar", "en": "put" },     "labelPos": "right" },
+    { "id": "t_take",    "x": 420, "y": 180, "label": { "es": "retirar",   "en": "take" },    "labelPos": "left" },
+    { "id": "t_consume", "x": 592, "y": 180, "label": { "es": "consumir",  "en": "consume" }, "labelPos": "left" }
+  ],
+  "arcs": [
+    { "from": "p_prod_idle",  "to": "t_produce" },
+    { "from": "t_produce",    "to": "p_prod_ready" },
+    { "from": "p_prod_ready", "to": "t_put" },
+    { "from": "p_empty",      "to": "t_put" },
+    { "from": "t_put",        "to": "p_prod_idle" },
+    { "from": "t_put",        "to": "p_full" },
+    { "from": "p_full",       "to": "t_take" },
+    { "from": "p_cons_idle",  "to": "t_take" },
+    { "from": "t_take",       "to": "p_empty" },
+    { "from": "t_take",       "to": "p_cons_ready" },
+    { "from": "p_cons_ready", "to": "t_consume" },
+    { "from": "t_consume",    "to": "p_cons_idle" }
+  ]
+}
