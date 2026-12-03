@@ -1,0 +1,49 @@
+/* Design tokens: see DESIGN.md. Components use these only, never hex values. */
+:root {
+  color-scheme: light dark;
+
+  --paper: #f7f5f0;
+  --ink: #17171a;
+  --muted: #55555c;
+  --rule: #d8d4ca;
+  --accent: #c2360f;
+  --paper-raised: #efece5;
+
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* 1.25 modular scale from 1rem (root = 18px) */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: clamp(2.2rem, 1.6rem + 2.4vw, 3.052rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 5rem);
+
+  --measure: 68ch;
+  --page-max: 72rem;
+  --gutter: clamp(16px, 4vw, 3rem);
+  --index-col: 9.5rem;
+
+  --hairline: 1px solid var(--rule);
+  --ease: 150ms ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121214;
+    --ink: #ece9e2;
+    --muted: #a3a09a;
+    --rule: #2e2e33;
+    --accent: #ff7a52;
+    --paper-raised: #1a1a1d;
+  }
+}

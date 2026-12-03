@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Val from '../Val.astro';
+import '../../styles/print.css';
+import { cv, isLink, isTodo, profile, type Lang } from '../../lib/data';
+import { t } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const linkLabels: Record<string, string> = { github: 'GitHub', orcid: 'ORCID', scholar: 'Scholar', linkedin: 'LinkedIn' };
+const links = Object.entries(profile.links).filter(([, u]) => isLink(u));
+---
+
+<Base lang={lang} route="cv" title="CV">
+  <header class="wrap page-head cv-head">
+    <div class="who">
+      <span class="label">Curriculum vitae</span>
+      <h1>{profile.name}</h1>
+      <ul class="roles">{profile.roles.map((r) => <li><Val v={r[lang]} /></li>)}</ul>
+      <p class="mono contact">
+        {isTodo(profile.email) ? <span class="todo">{profile.email}</span> : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+        {links.map(([k, u]) => <> · <a href={u}>{linkLabels[k]}</a></>)}
+      </p>
+    </div>
+    <button type="button" class="print-btn mono no-print" onclick="window.print()">{s.print}</button>
+  </header>
+
+  {cv.sections.map((sec) => (
+    <section class="wrap section with-index cv-section" aria-labelledby={`cv-${sec.id}`}>
+      <header><h2 id={`cv-${sec.id}`}>{sec.title[lang]}</h2></header>
+      <ul class="index-list">
+        {sec.items.map((it) => (
+          <li>
+            <span class="idx"><Val v={it.when} /></span>
+            <div>
+              <h3><Val v={it.title[lang]} /></h3>
+              {it.where && <p class="muted"><Val v={it.where} /></p>}
+              {it.detail && <p class="detail">{it.detail[lang]}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-m);
+  }
+  .roles { margin-top: var(--space-s); color: var(--muted); }
+  .contact { margin-top: var(--space-s); }
+  .detail { margin-top: var(--space-2xs); }
+  .print-btn {
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: var(--space-xs) var(--space-m);
+    min-height: 44px;
+    cursor: pointer;
+    transition: border-color var(--ease), color var(--ease);
+  }
+  .print-btn:hover { border-color: var(--accent); color: var(--accent); }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { routes } from '../i18n/routes';
+---
+
+<Base lang="es" route="home" title="404" noindex>
+  <PageHead label="404" title="Página no encontrada" intro="La dirección no existe o se movió. · This page does not exist or has moved.">
+    <p class="mono"><a href={routes.home.es}>Volver al inicio</a> · <a href={routes.home.en} lang="en">Back to home</a></p>
+  </PageHead>
+</Base>

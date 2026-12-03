@@ -1,0 +1,70 @@
+---
+import { isLink, isTodo, profile, formatDate, type Lang } from '../lib/data';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const built = new Date().toISOString().slice(0, 10);
+const linkLabels: Record<string, string> = {
+  github: 'GitHub', orcid: 'ORCID', scholar: 'Google Scholar', linkedin: 'LinkedIn',
+};
+const links = Object.entries(profile.links).filter(([, url]) => isLink(url));
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="name">{profile.name}</p>
+      <p class="muted">
+        {profile.affiliations.map((a, i) => (
+          <>
+            {i > 0 && ' · '}
+            {isLink(a.url) ? <a href={a.url}>{a.short}</a> : <span>{a.short}</span>}
+          </>
+        ))}
+      </p>
+    </div>
+    <div>
+      <p class="label">{s.contact}</p>
+      <p>
+        {isTodo(profile.email) ? <span class="todo">{profile.email}</span> : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+      </p>
+      {links.length > 0 && (
+        <ul class="links">
+          {links.map(([k, url]) => <li><a href={url} rel="me">{linkLabels[k] ?? k}</a></li>)}
+        </ul>
+      )}
+    </div>
+    <div class="meta mono muted">
+      <p>{s.updated}: <time datetime={built}>{formatDate(built, lang)}</time></p>
+      <p>{s.builtWith}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-xl);
+    border-top: var(--hairline);
+    padding-block: var(--space-l);
+    font-size: var(--step--1);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-m) var(--space-l);
+  }
+  @media (min-width: 45rem) {
+    .grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.2;
+    margin-bottom: var(--space-2xs);
+  }
+  .label { margin-bottom: var(--space-2xs); }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-s); margin-top: var(--space-2xs); }
+  .links a, .muted a { display: inline-block; min-height: 24px; }
+  .meta p + p { margin-top: var(--space-2xs); }
+</style>

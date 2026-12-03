@@ -1,0 +1,87 @@
+---
+import { profile, type Lang } from '../lib/data';
+import { navOrder, otherLang, routes, htmlLang, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang; route: RouteKey }
+const { lang, route } = Astro.props;
+const s = t(lang);
+const other = otherLang(lang);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={routes.home[lang]}>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <nav aria-label={s.navLabel}>
+      <ul>
+        {
+          navOrder.map((key) => (
+            <li>
+              <a href={routes[key][lang]} aria-current={key === route ? 'page' : undefined}>
+                {s.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+        <li class="lang">
+          <a href={routes[route][other]} hreflang={htmlLang[other]} lang={htmlLang[other]}>
+            <span class="visually-hidden">{s.switchTo}</span>
+            <span aria-hidden="true">{s.switchShort}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--hairline);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
+    padding-block: var(--space-m);
+  }
+  .brand {
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    padding-block: 0.15em;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  nav a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    min-height: 24px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+  .lang {
+    padding-left: var(--space-m);
+    border-left: var(--hairline);
+  }
+  .lang a { color: var(--ink); }
+</style>

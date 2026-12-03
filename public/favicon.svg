@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .s{stroke:#17171a;fill:none}.f{fill:#17171a}.a{fill:#c2360f}
+    @media (prefers-color-scheme: dark){.s{stroke:#ece9e2}.f{fill:#ece9e2}.a{fill:#ff7a52}}
+  </style>
+  <circle class="s" cx="11" cy="16" r="8" stroke-width="2.2"/>
+  <circle class="f" cx="11" cy="16" r="2.6"/>
+  <path class="s" d="M19 16h5" stroke-width="2.2"/>
+  <rect class="a" x="25" y="7" width="4" height="18"/>
+</svg>

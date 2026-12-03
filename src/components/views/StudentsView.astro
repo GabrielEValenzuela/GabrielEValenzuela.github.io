@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Val from '../Val.astro';
+import PageHead from '../PageHead.astro';
+import { isLink, students, type Lang, type StudentRole } from '../../lib/data';
+import { t } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const order: StudentRole[] = ['tesista', 'adscripto', 'ayudante'];
+const groups = order
+  .map((role) => ({ role, list: students.filter((st) => st.role === role) }))
+  .filter((g) => g.list.length > 0);
+---
+
+<Base lang={lang} route="students" title={s.nav.students}>
+  <PageHead title={s.nav.students} intro={s.studentsIntro} />
+  {groups.length === 0 && <p class="wrap section muted">{s.noStudents}</p>}
+  {groups.map((g) => (
+    <section class="wrap section with-index" aria-labelledby={`role-${g.role}`}>
+      <header><h2 id={`role-${g.role}`}>{s.studentRoles[g.role]}</h2></header>
+      <ul class="index-list">
+        {g.list.map((st) => (
+          <li>
+            <span class="idx"><Val v={st.period} /></span>
+            <div>
+              <h3><Val v={st.name} /></h3>
+              <p class="muted"><Val v={st.topic[lang]} /></p>
+              {st.repo && isLink(st.repo) && <p class="mono"><a href={st.repo}>{s.repo}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

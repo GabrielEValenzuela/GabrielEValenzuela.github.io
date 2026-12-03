@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PetriHero from '../PetriHero.astro';
+import NewsList from '../NewsList.astro';
+import { isTodo, news, profile, type Lang } from '../../lib/data';
+import { personJsonLd } from '../../lib/seo';
+import { routes, type RouteKey } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const quick: RouteKey[] = ['research', 'publications', 'teaching', 'students', 'cv'];
+const jsonLd = personJsonLd(lang, new URL(routes.home[lang], Astro.site).href);
+---
+
+<Base lang={lang} route="home" jsonLd={jsonLd}>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="label">
+        {profile.affiliations.map((a, i) => <>{i > 0 && ' · '}{a.short}</>)}
+      </p>
+      <h1 id="hero-title">{profile.name}</h1>
+      <ul class="roles">
+        {profile.roles.map((r) => <li>{isTodo(r[lang]) ? <span class="todo">{r[lang]}</span> : r[lang]}</li>)}
+      </ul>
+      <p class="bio">{profile.bio[lang]}</p>
+      <p class="contact mono">
+        {s.writeMe}{' '}
+        {isTodo(profile.email)
+          ? <span class="todo">{profile.email}</span>
+          : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+      </p>
+    </div>
+    <div class="net">
+      <PetriHero lang={lang} />
+    </div>
+  </section>
+
+  <section class="wrap section with-index" aria-labelledby="news-title">
+    <header><h2 id="news-title">{s.latestNews}</h2></header>
+    <NewsList lang={lang} items={news.slice(0, 5)} />
+  </section>
+
+  <section class="wrap section with-index" aria-labelledby="explore-title">
+    <header><h2 id="explore-title">{s.explore}</h2></header>
+    <ul class="index-list">
+      {quick.map((k) => (
+        <li>
+          <span class="idx">{routes[k][lang]}</span>
+          <span><a href={routes[k][lang]} class="quick">{s.nav[k]}</a> <span class="muted">· {s.quick[k as keyof typeof s.quick]}</span></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section with-index" aria-labelledby="interests-title">
+    <header><h2 id="interests-title">{s.interests}</h2></header>
+    <ul class="index-list">
+      {profile.interests.map((it, i) => (
+        <li><span class="idx">{String(i + 1).padStart(2, '0')}</span><span>{it[lang]}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    padding-block: var(--space-xl) 0;
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-xl); }
+  }
+  .intro .label { margin-bottom: var(--space-m); }
+  .roles {
+    margin-top: var(--space-m);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  .roles li + li { margin-top: var(--space-2xs); }
+  .bio {
+    margin-top: var(--space-m);
+    max-width: 58ch;
+  }
+  .contact { margin-top: var(--space-m); color: var(--muted); }
+  .net { min-width: 0; }
+  .quick { font-family: var(--font-display); font-size: var(--step-1); }
+</style>

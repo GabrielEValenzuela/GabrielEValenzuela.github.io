@@ -1,0 +1,8 @@
+---
+/** Renders a data value, styling it as a placeholder when it is still TODO. */
+import { isTodo } from '../lib/data';
+interface Props { v: string }
+const { v } = Astro.props;
+---
+
+{isTodo(v) ? <span class="todo">{v}</span> : v}

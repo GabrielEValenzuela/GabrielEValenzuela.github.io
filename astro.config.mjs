@@ -9,7 +9,7 @@ export const SITE_URL = 'https://TODO-username.github.io';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always', // GitHub Pages serves /x/ without a redirect
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
