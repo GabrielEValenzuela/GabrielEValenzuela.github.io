@@ -1,17 +1,21 @@
 /**
- * Loads the hero net: the model (domain Net + initial marking) plus the data
- * the UI needs to draw it (labels, layouts). Validated at the boundary.
+ * Adapter: implements the HeroNetSource port over src/data/petri-hero.json.
+ * Validates the model (domain rules) and that every layout and label covers
+ * every node.
  */
 import { z } from 'astro/zod';
 import raw from '../../data/petri-hero.json';
-import { validate, type Net } from '../../domain/petri/net';
+import { validate } from '../../domain/petri/net';
+import type { HeroFigure, HeroNetSource } from '../../application/ports';
 
-const side = z.enum(['above', 'below', 'left', 'right']);
 const layout = z.object({
   viewBox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   bars: z.enum(['horizontal', 'vertical']),
   fontSize: z.number().positive(),
-  nodes: z.record(z.string(), z.object({ x: z.number(), y: z.number(), label: side })),
+  nodes: z.record(
+    z.string(),
+    z.object({ x: z.number(), y: z.number(), label: z.enum(['above', 'below', 'left', 'right']) }),
+  ),
 });
 
 const schema = z.object({
@@ -25,11 +29,7 @@ const schema = z.object({
   layouts: z.object({ wide: layout, tall: layout }),
 });
 
-export type LabelSide = z.infer<typeof side>;
-export type HeroLayout = z.infer<typeof layout>;
-export type HeroNet = z.infer<typeof schema> & { net: Net };
-
-export function loadHero(data: unknown): HeroNet {
+export function loadHero(data: unknown): HeroFigure {
   const hero = schema.parse(data);
   const problems = validate(hero.net);
   const ids = [...hero.net.places, ...hero.net.transitions].map((n) => n.id);
@@ -41,4 +41,7 @@ export function loadHero(data: unknown): HeroNet {
   return hero;
 }
 
-export const hero: HeroNet = loadHero(raw);
+export function createJsonHeroSource(data: unknown = raw): HeroNetSource {
+  const hero = loadHero(data);
+  return { heroNet: () => hero };
+}

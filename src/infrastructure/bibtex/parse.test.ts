@@ -41,6 +41,27 @@ describe('parseBibtex', () => {
     expect(roe!.url).toBe('https://example.org/roe');
   });
 
+  it('keeps % inside field values (URL-encoded links)', () => {
+    const [a, b] = parseBibtex(String.raw`
+@misc{a, title = {A}, url = {https://x.org/ingenieria%20de%20software/1.pdf}, year = {2026}}
+  % a comment line
+@misc{b, title = {B}, year = {2025}}`);
+    expect(a!.url).toBe('https://x.org/ingenieria%20de%20software/1.pdf');
+    expect(b!.title).toBe('B');
+  });
+
+  it('maps langid to a site language', () => {
+    const [es, en, none] = parseBibtex(
+      '@misc{a, langid = {spanish}} @misc{b, langid = {english}} @misc{c, title = {C}}',
+    );
+    expect([es!.language, en!.language, none!.language]).toEqual(['es', 'en', null]);
+  });
+
+  it('reads related keys', () => {
+    const [p] = parseBibtex('@article{a, title = {A}, related = {b, c}}');
+    expect(p!.related).toEqual(['b', 'c']);
+  });
+
   it('returns [] for an empty or comment-only file', () => {
     expect(parseBibtex('% nothing here\n')).toEqual([]);
   });

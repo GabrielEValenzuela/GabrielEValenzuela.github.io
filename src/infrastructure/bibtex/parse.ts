@@ -7,6 +7,10 @@
  */
 
 import type { Publication } from '../../domain/academic/publication';
+import type { Lang } from '../../domain/shared/i18n';
+
+/** biblatex `langid` values → site languages. */
+const LANGIDS: Record<string, Lang> = { spanish: 'es', english: 'en', es: 'es', en: 'en' };
 
 const ACCENTS: Record<string, Record<string, string>> = {
   "'": { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú' },
@@ -33,14 +37,18 @@ function formatAuthor(a: string): string {
 }
 
 export function parseBibtex(src: string): Publication[] {
-  // drop % comments (unescaped) at line level
-  const text = src.replace(/(^|[^\\])%.*$/gm, '$1');
+  // Drop whole-line % comments only: a "%" inside a field value (e.g. "%20" in a URL)
+  // is content, not a comment.
+  const text = src.replace(/^[ \t]*%.*$/gm, '');
   const entries: Publication[] = [];
   let i = 0;
 
   while ((i = text.indexOf('@', i)) !== -1) {
     const head = /^@\s*([A-Za-z]+)\s*([{(])/.exec(text.slice(i));
-    if (!head) { i++; continue; }
+    if (!head) {
+      i++;
+      continue;
+    }
     const type = head[1]!.toLowerCase();
     const open = head[2]!;
     const close = open === '{' ? '}' : ')';
@@ -53,7 +61,10 @@ export function parseBibtex(src: string): Publication[] {
       const c = text[end];
       if (open === '{') {
         if (c === '{') braces++;
-        else if (c === '}') { if (braces === 0) break; braces--; }
+        else if (c === '}') {
+          if (braces === 0) break;
+          braces--;
+        }
       } else {
         if (c === '{') braces++;
         else if (c === '}') braces--;
@@ -76,7 +87,9 @@ export function parseBibtex(src: string): Publication[] {
 function parseFields(s: string): Record<string, string> {
   const out: Record<string, string> = {};
   let p = 0;
-  const ws = () => { while (p < s.length && /[\s,]/.test(s[p]!)) p++; };
+  const ws = () => {
+    while (p < s.length && /[\s,]/.test(s[p]!)) p++;
+  };
   while (p < s.length) {
     ws();
     const m = /^([A-Za-z][\w:-]*)\s*=\s*/.exec(s.slice(p));
@@ -89,19 +102,34 @@ function parseFields(s: string): Record<string, string> {
       ws();
       const c = s[p];
       if (c === '{') {
-        let depth = 1; const start = ++p;
-        while (p < s.length && depth > 0) { if (s[p] === '{') depth++; else if (s[p] === '}') depth--; p++; }
+        let depth = 1;
+        const start = ++p;
+        while (p < s.length && depth > 0) {
+          if (s[p] === '{') depth++;
+          else if (s[p] === '}') depth--;
+          p++;
+        }
         value += s.slice(start, p - 1);
       } else if (c === '"') {
-        let depth = 0; const start = ++p;
-        while (p < s.length && !(s[p] === '"' && depth === 0)) { if (s[p] === '{') depth++; else if (s[p] === '}') depth--; p++; }
-        value += s.slice(start, p); p++;
+        let depth = 0;
+        const start = ++p;
+        while (p < s.length && !(s[p] === '"' && depth === 0)) {
+          if (s[p] === '{') depth++;
+          else if (s[p] === '}') depth--;
+          p++;
+        }
+        value += s.slice(start, p);
+        p++;
       } else {
         const t = /^[^,#\s]+/.exec(s.slice(p));
-        value += t ? t[0] : ''; p += t ? t[0].length : 1;
+        value += t ? t[0] : '';
+        p += t ? t[0].length : 1;
       }
       while (p < s.length && /\s/.test(s[p]!)) p++;
-      if (s[p] === '#') { p++; continue; }
+      if (s[p] === '#') {
+        p++;
+        continue;
+      }
       break;
     }
     out[name] = value;
@@ -114,11 +142,19 @@ function toEntry(type: string, key: string, f: Record<string, string>): Publicat
   return {
     type,
     key,
-    authors: (f.author ?? '').split(/\s+and\s+/).filter(Boolean).map(formatAuthor),
+    authors: (f.author ?? '')
+      .split(/\s+and\s+/)
+      .filter(Boolean)
+      .map(formatAuthor),
     title: cleanLatex(f.title ?? ''),
+    language: LANGIDS[(f.langid ?? '').trim().toLowerCase()] ?? null,
     year: Number.isFinite(year) ? year : null,
     venue: cleanLatex(f.journal ?? f.booktitle ?? f.school ?? f.institution ?? f.publisher ?? f.howpublished ?? ''),
     doi: f.doi?.trim() || null,
     url: f.url?.trim() || null,
+    related: (f.related ?? '')
+      .split(',')
+      .map((k) => k.trim())
+      .filter(Boolean),
   };
 }

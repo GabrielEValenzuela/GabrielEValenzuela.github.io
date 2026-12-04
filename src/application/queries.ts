@@ -1,25 +1,29 @@
 /**
- * Application layer: the questions each page asks, answered with domain rules
- * over the content repository. Views depend on this module, never on infrastructure.
+ * Application layer: the questions each page asks, answered with domain rules.
+ * It depends only on ports, so any adapter (YAML today, a CMS tomorrow, an
+ * in-memory fake in tests) can back it.
  */
-import * as content from '../infrastructure/content/repository';
-import { hero } from '../infrastructure/petri/hero';
-import { latest } from '../domain/academic/news';
-import { groupByRole } from '../domain/academic/mentoring';
+import type { AcademicRecordRepository, HeroNetSource } from './ports';
+import { groupByKind } from '../domain/academic/mentoring';
 import { featured } from '../domain/academic/research';
-import { groupByYear } from '../domain/academic/publication';
+import { foldVersions, groupByYear } from '../domain/academic/publication';
 import { profileLinks } from '../domain/academic/profile';
 import { byYear } from '../domain/academic/talk';
+import { newestFirst } from '../domain/academic/teaching';
 
-export const HOME_NEWS_COUNT = 5;
+export function createQueries(record: AcademicRecordRepository, hero: HeroNetSource) {
+  return {
+    getProfile: () => record.profile(),
+    getProfileLinks: () => profileLinks(record.profile()),
+    getCourses: () => record.courses(),
+    getTeachingResources: () => newestFirst(record.teachingResources()),
+    getResearch: () => featured(record.projects()),
+    getMentorshipsByKind: () => groupByKind(record.mentorships()),
+    getPublicationsByYear: () => groupByYear(foldVersions(record.publications())),
+    getTalks: () => byYear(record.talks()),
+    getCv: () => record.cv(),
+    getHeroNet: () => hero.heroNet(),
+  };
+}
 
-export const getProfile = () => content.profile;
-export const getProfileLinks = () => profileLinks(content.profile);
-export const getLatestNews = (n = HOME_NEWS_COUNT) => latest(content.news, n);
-export const getCourses = () => content.courses;
-export const getResearch = () => featured(content.projects);
-export const getStudentsByRole = () => groupByRole(content.students);
-export const getPublicationsByYear = () => groupByYear(content.publications);
-export const getCv = () => content.cv;
-export const getTalks = () => byYear(content.talks);
-export const getHeroNet = () => hero;
+export type Queries = ReturnType<typeof createQueries>;

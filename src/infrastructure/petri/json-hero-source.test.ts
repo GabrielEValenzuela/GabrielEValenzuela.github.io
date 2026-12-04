@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../data/petri-hero.json';
-import { hero, loadHero } from './hero';
+import { createJsonHeroSource, loadHero } from './json-hero-source';
 
 describe('hero net data', () => {
+  const hero = createJsonHeroSource().heroNet();
+
   it('loads a valid net with a position and label for every node', () => {
     expect(hero.net.places).toHaveLength(6);
     expect(hero.net.transitions).toHaveLength(4);
