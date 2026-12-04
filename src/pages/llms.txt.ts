@@ -1,35 +1,38 @@
 import type { APIRoute } from 'astro';
-import { isLink, isTodo, profile, projects, teaching } from '../lib/data';
-import { navOrder, routes } from '../i18n/routes';
-import { ui } from '../i18n/ui';
+import { getCourses, getProfile, getProfileLinks, getResearch } from '../application/queries';
+import { isPlaceholder } from '../domain/shared/content';
+import { NAV, routes } from '../ui/i18n/routes';
+import { strings } from '../ui/i18n/strings';
 
 /** /llms.txt: a plain-text summary of the site for language models (llmstxt.org). */
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
-  const clean = (v: string) => (isTodo(v) ? '(pending)' : v);
+  const clean = (v: string) => (isPlaceholder(v) ? '(pending)' : v.replace(/\s+/g, ' '));
+  const profile = getProfile();
+  const { main, others } = getResearch();
+  const pages = (['home', ...NAV] as const);
   const lines = [
     `# ${profile.name}`,
     '',
-    `> ${profile.bio.en}`,
+    `> ${profile.headline.en}`,
     '',
-    'Roles:',
-    ...profile.roles.map((r) => `- ${clean(r.en)}`),
+    profile.bio.en.replace(/\s+/g, ' '),
     '',
     '## Pages (English)',
-    ...navOrder.map((k) => `- [${ui.en.nav[k]}](${abs(routes[k].en)}): ${ui.en.description[k]}`),
+    ...pages.map((k) => `- [${strings.en.nav[k]}](${abs(routes[k].en)}): ${strings.en.description[k]}`),
     '',
     '## Páginas (español)',
-    ...navOrder.map((k) => `- [${ui.es.nav[k]}](${abs(routes[k].es)}): ${ui.es.description[k]}`),
+    ...pages.map((k) => `- [${strings.es.nav[k]}](${abs(routes[k].es)}): ${strings.es.description[k]}`),
     '',
-    '## Projects',
-    ...projects.map((p) => `- ${p.title} (${p.status}): ${p.summary.en.replace(/\s+/g, ' ')}`),
+    '## Research',
+    ...[main, ...others].flatMap((p) => (p ? [`- ${p.title.en} (${p.status}): ${clean(p.summary.en)}`] : [])),
     '',
     '## Teaching',
-    ...teaching.map((c) => `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}`),
+    ...getCourses().map((c) => `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}${c.url ? ` — ${c.url}` : ''}`),
     '',
-    '## Links',
-    ...profile.affiliations.filter((a) => isLink(a.url)).map((a) => `- [${a.name}](${a.url})`),
-    ...Object.entries(profile.links).filter(([, u]) => isLink(u)).map(([k, u]) => `- [${k}](${u})`),
+    '## Contact and profiles',
+    ...(profile.email ? [`- Email: ${profile.email}`] : []),
+    ...getProfileLinks().map((l) => `- ${strings.en.links[l.kind]}: ${l.url}`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -10,14 +10,15 @@ The home page features an animated Petri net: a bounded-buffer producer/consumer
 ```sh
 npm install
 npm run dev        # http://localhost:4321
-npm test           # Vitest (Petri net semantics, BibTeX parser, data files)
+npm test           # Vitest (domain rules, content validation, net geometry, architecture)
 npm run build      # astro check + static build into dist/
 npm run preview    # serve dist/
 ```
 
 ## Editing content
 All content lives in **`src/data/`**. Edit the files there and you never need to touch a page.
-Anything still marked `TODO:` is a placeholder and renders as a dashed mono label on the site.
+Every file is validated when the site builds: a missing language, a malformed date or a bad URL fails the build
+with the file name and field. Anything still marked `TODO:` renders as a visible placeholder, and placeholder links are hidden.
 To list what is left: `grep -rn "TODO" src/data astro.config.mjs`.
 
 ### Add a news item
@@ -26,7 +27,7 @@ Add an entry to `src/data/news.yaml`. Order doesn't matter (the site sorts by da
 - date: "2026-12-03"            # YYYY-MM-DD, quoted
   es: Presenté PetriNet Studio en las jornadas del LAC.
   en: I presented PetriNet Studio at the LAC workshop.
-  link: research                 # optional: a URL or a route key (home|cv|research|teaching|students|publications)
+  link: research                 # optional: a URL or a section (home|research|publications|teaching|students|cv)
 ```
 With Claude Code you can just say *"agregá una novedad: …"* and the `add-news` skill
 (`.claude/skills/add-news/`) will write both languages and today's date.
@@ -60,8 +61,8 @@ A `doi` (preferred) or `url` turns the title into a link, and LaTeX accents such
 ### Other files
 | File | What |
 |---|---|
-| `profile.yaml` | name, roles, affiliations, email, links (GitHub/ORCID/Scholar/LinkedIn), bio, interests |
-| `teaching.yaml` | courses (code, name, semester, role, link) |
+| `profile.yaml` | name, headline (hero sentence), roles, affiliations, email, links (GitHub, ResearchGate, ORCID, Scholar, LinkedIn), bio, interests |
+| `teaching.yaml` | courses (code, name, term, role, url to materials) |
 | `projects.yaml` | research projects. The first one is featured (PetriNet Studio). |
 | `cv.yaml` | CV sections, rendered at `/cv/` and printable (the print stylesheet hides nav and footer, and prints URLs) |
 | `petri-hero.json` | the hero net (places, transitions, weighted arcs, initial marking, layout) |
@@ -80,4 +81,4 @@ npm run verify                    # screenshots → screenshots/, console, links
 npm run og                        # regenerate public/og.png from the home hero
 ```
 
-See `DESIGN.md` for the visual system and `CLAUDE.md` for conventions.
+See `PRODUCT.md` for audiences and goals, `DESIGN.md` for the visual system and `CLAUDE.md` for architecture and conventions.

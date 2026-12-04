@@ -20,7 +20,7 @@ Turns a short Spanish note into one entry in `src/data/news.yaml`. The home page
    Keep proper nouns as they are (FCEFyN–UNC, UNLP, LAC, PetriNet Studio). Translate course
    names as in `src/data/teaching.yaml` (e.g. "Sistemas Operativos I" → "Operating Systems I").
 4. **Add `link`** only if the note includes a URL, or clearly refers to a section of the site.
-   Use a route key for a section: `home | cv | research | teaching | students | publications`.
+   Use a section key: `home | research | publications | teaching | students | cv`.
 5. **Append** the entry at the **top** of the list in `src/data/news.yaml`, right after the header
    comments. Keep 2-space indentation and quote the date and any value that contains `:`:
    ```yaml
@@ -30,7 +30,7 @@ Turns a short Spanish note into one entry in `src/data/news.yaml`. The home page
      link: research
    ```
    Do not edit or reorder the existing entries.
-6. **Verify**: run `npx vitest run src/lib/data.test.ts`. It validates the dates and the required fields.
+6. **Verify**: run `npx vitest run src/infrastructure`. It loads `news.yaml` through its schema and fails on a bad date, a missing language or an unknown link.
 7. **Report**: show the user the new entry. Commit only if they ask
    (`feat(news): <short es summary>`).
 

@@ -1,41 +1,55 @@
 # CLAUDE.md
 
-Personal academic site of Gabriel E. Valenzuela. Static Astro site deployed to GitHub Pages.
+Personal academic site of Gabriel E. Valenzuela. Static Astro site on GitHub Pages.
+Read **PRODUCT.md** (who it is for) and **DESIGN.md** (visual system) before changing UI.
 
 ## Stack
 - Astro 7 (static output), TypeScript strict, plain CSS with custom properties.
-- No Tailwind, no UI kit, no React. No client JS except the hero Petri net (GSAP, dynamic-imported).
-- Fonts are self-hosted via Fontsource: Newsreader (headings), Atkinson Hyperlegible Next (body), JetBrains Mono (meta).
-- Vitest for pure logic (`src/lib/*.test.ts`).
+- No Tailwind, UI kit or React. The only client JS is the hero Petri net (GSAP, dynamic-imported).
+- zod (`astro/zod`) validates content at the boundary. Vitest covers logic and architecture.
 
 ## Commands
 - `npm run dev` starts the dev server at http://localhost:4321
-- `npm run build` runs `astro check` and then the build to `dist/`. Both must pass with zero errors or warnings.
-- `npm test` runs Vitest.
-- `npm run preview` serves `dist/`.
-- `npm run verify` runs the Playwright checks (screenshots, console errors, links, reduced motion, keyboard). It needs `preview` running and `npx playwright install chromium` done once.
+- `npm test` runs Vitest (domain rules, boundary validation, net geometry, architecture rules)
+- `npm run build` runs `astro check` and `astro build`. Both must finish with 0 errors, 0 warnings and 0 hints.
+- `npm run preview` serves `dist/`, and `npm run verify` runs Playwright checks against it (`BASE_URL` to override)
+- `npm run og` regenerates `public/og.png`
 
-## Content model (single source of truth: `src/data/`)
-| File | Shape |
-|---|---|
-| `profile.yaml` | name, roles {es,en}, affiliations, contact, links, bio {es,en} |
-| `news.yaml` | `[{date: YYYY-MM-DD, es, en, link?}]`. Home shows the latest 5. |
-| `teaching.yaml` | courses: code, name {es,en}, institution, semester, role {es,en}, link |
-| `students.yaml` | name, role (adscripto/ayudante/tesista), period, topic {es,en}, repo?, photo? |
-| `projects.yaml` | id, title, status, summary {es,en}, links. PetriNet Studio goes first. |
-| `publications.bib` | BibTeX, parsed at build by `src/lib/bib.ts`, grouped by year |
-| `cv.yaml` | sections of dated entries, rendered at `/cv` (+ print stylesheet) |
-| `petri-hero.json` | hero net: places, transitions, arcs (weights), initial marking, layout |
+## Architecture (DDD, clean layers)
+```
+src/
+  domain/            pure model and rules, no I/O, no framework
+    shared/          Lang, Localized, IsoDate, Section, Reference, isPlaceholder
+    petri/           bounded context: P/T net semantics (enabled, fire, validate)
+    academic/        bounded context: profile, news, teaching, mentoring, research, publication, cv
+  infrastructure/    adapters: src/data/* → domain objects
+    content/         YAML repository + zod schemas (placeholder links → null)
+    bibtex/          BibTeX parser → Publication[]
+    petri/           hero net loader (model + layouts), validated
+  application/       queries.ts: the questions pages ask (getLatestNews, getResearch, …)
+  ui/                presentation: layouts, components, views, i18n, styles, petri figure + animation
+  pages/             Astro routing only: each page passes `lang` to a view
+  data/              content (the "database")
+```
+**Dependency rule** (enforced by `src/architecture.test.ts`):
+- `domain` imports nothing outside `domain`.
+- `infrastructure` imports `domain` and `data`.
+- `application` imports `domain` and `infrastructure`.
+- `ui` and `pages` import `application`, `domain` and `ui`, never `infrastructure`.
 
-Types and loaders are in `src/lib/data.ts`. Add fields there first.
-Unknown information is marked `TODO:`. **Never invent publications or facts.**
+Client code (`ui/petri/animate.ts`) may import only `domain` and pure `ui` modules. It reads the
+net from the page, so no content or YAML code reaches the browser.
+
+## Content model
+All facts live in `src/data/`. Shapes are defined by `src/infrastructure/content/schemas.ts`.
+Unknown information is marked `TODO:`: placeholder text renders as a visible gap, and placeholder links are hidden.
+**Never invent publications, dates or facts.**
 
 ## Conventions
-- i18n: Spanish is the default at `/` (Argentine voseo: "mirá", "escribime"), English is at `/en/`.
-  The route pairs are in `src/i18n/routes.ts`, and UI strings in `src/i18n/ui.ts`.
-- Pages are thin. `src/pages/**` passes `lang` to a view in `src/components/views/`.
-- Petri net semantics live only in `src/lib/petri.ts` (pure, tested). The animation in
-  `src/scripts/petri-anim.ts` must call `enabled()`/`fire()` and never re-implement them.
-- Design rules are in `DESIGN.md`: one accent color, no card grids, no emoji, no decorative motion.
-- Colors come only from tokens in `src/styles/tokens.css`. Never hard-code hex values in components.
-- Commits are small and conventional (`feat(scope): …`, `fix: …`, `chore: …`).
+- New content field: add it to the domain type, then the zod schema, then the data file, then the view.
+- New page: add a `Section` (domain/shared), its routes (`ui/i18n/routes.ts`), strings, a view and two thin pages.
+- Spanish (Argentine voseo) is the default locale at `/`, English is at `/en/`. All UI copy lives in `ui/i18n/strings.ts`.
+- Styling: tokens in `ui/styles/tokens.css` only. No hex values in components. Mono is for data only.
+- Petri net semantics live only in `domain/petri/net.ts`. Drawing lives in `ui/petri/geometry.ts`, whose tests
+  enforce orthogonal arcs and label clearance. Changing `src/data/petri-hero.json` layouts must keep `npm test` green.
+- Commits are small and conventional (`feat(scope): …`, `refactor: …`, `fix: …`).

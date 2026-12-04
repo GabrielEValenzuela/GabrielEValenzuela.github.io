@@ -64,6 +64,24 @@ for (const scheme of SCHEMES) {
 }
 ok(`${PAGES.length * WIDTHS.length * SCHEMES.length} screenshots in ${OUT}/`);
 
+// ---------- narrowest phone (320px) and 200% zoom (1440 → 720 CSS px) ----------
+console.log('\n# Reflow at 320px and 200% zoom');
+for (const width of [320, 720]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+  const page = await ctx.newPage();
+  let bad = 0;
+  for (const path of PAGES) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const clipped = await page.$$eval('a, button, h1, h2, h3, p', (els) =>
+      els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1); })
+        .map((e) => e.textContent.trim().slice(0, 30)));
+    if (overflow > 0 || clipped.length) { bad++; fail(`${path} @${width}: overflow ${overflow}px, clipped: ${clipped.join(' | ')}`); }
+  }
+  if (!bad) ok(`no overflow or clipped content at ${width}px`);
+  await ctx.close();
+}
+
 // ---------- links ----------
 console.log('\n# Internal links');
 {

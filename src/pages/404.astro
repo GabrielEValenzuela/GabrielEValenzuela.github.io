@@ -1,11 +1,19 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { routes } from '../i18n/routes';
+import Base from '../ui/layouts/Base.astro';
+import PageHeader from '../ui/components/PageHeader.astro';
+import { routes } from '../ui/i18n/routes';
+import { strings } from '../ui/i18n/strings';
+
+const { es, en } = strings;
 ---
 
-<Base lang="es" route="home" title="404" noindex>
-  <PageHead label="404" title="Página no encontrada" intro="La dirección no existe o se movió. · This page does not exist or has moved.">
-    <p class="mono"><a href={routes.home.es}>Volver al inicio</a> · <a href={routes.home.en} lang="en">Back to home</a></p>
-  </PageHead>
+<Base lang="es" section="home" title="404" noindex>
+  <PageHeader title={es.notFound.title} intro={es.notFound.body}>
+    <p lang="en" class="muted">{en.notFound.title}. {en.notFound.body}</p>
+    <p class="actions"><a class="button" href={routes.home.es}>{es.notFound.back}</a> <a class="button-quiet" href={routes.home.en} lang="en">{en.notFound.back}</a></p>
+  </PageHeader>
 </Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-block-start: var(--space-l); }
+</style>
