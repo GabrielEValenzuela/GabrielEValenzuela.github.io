@@ -6,3 +6,7 @@ lighthouse/
 *.log
 .DS_Store
 .env
+
+# Local-only docs and agent context (only README.md is published)
+.claude/
+coverage/
