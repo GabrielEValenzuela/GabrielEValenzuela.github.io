@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanLatex, groupByYear, parseBibtex } from './bib';
+import { cleanLatex, parseBibtex } from './parse';
 
 // Fixture only: NOT real publications.
 const FIXTURE = String.raw`
@@ -43,13 +43,6 @@ describe('parseBibtex', () => {
 
   it('returns [] for an empty or comment-only file', () => {
     expect(parseBibtex('% nothing here\n')).toEqual([]);
-  });
-});
-
-describe('groupByYear', () => {
-  it('orders years descending with undated last', () => {
-    const groups = groupByYear(parseBibtex(FIXTURE));
-    expect(groups.map((g) => g.year)).toEqual([2024, 2022, null]);
   });
 });
 

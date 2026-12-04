@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import hero from '../data/petri-hero.json';
+import { hero } from '../../infrastructure/petri/hero';
 import {
   enabled,
   fire,
@@ -10,7 +10,7 @@ import {
   validate,
   type Marking,
   type Net,
-} from './petri';
+} from './net';
 
 /** Deterministic PRNG so the random-walk test is reproducible. */
 function mulberry32(seed: number) {
@@ -105,7 +105,7 @@ describe('validate', () => {
 });
 
 describe('hero net: producer/consumer with bounded buffer', () => {
-  const net = hero as Net;
+  const net = hero.net;
   const N = hero.bound;
 
   it('is structurally valid', () => {

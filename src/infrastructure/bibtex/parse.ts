@@ -1,21 +1,12 @@
 /**
+ * Infrastructure adapter: BibTeX text → domain Publications.
  * Minimal BibTeX parser for build-time rendering of publications.
  * Handles @type{key, field = {nested {braces}} | "quoted" | number | macro, ...}
  * plus % line comments, @comment/@preamble/@string (skipped) and a few LaTeX accents.
  * Not a full BibTeX implementation, and it doesn't try to be.
  */
 
-export interface BibEntry {
-  type: string;
-  key: string;
-  fields: Record<string, string>;
-  authors: string[];
-  title: string;
-  year: number | null;
-  venue: string;
-  doi?: string;
-  url?: string;
-}
+import type { Publication } from '../../domain/academic/publication';
 
 const ACCENTS: Record<string, Record<string, string>> = {
   "'": { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú' },
@@ -41,10 +32,10 @@ function formatAuthor(a: string): string {
   return first ? `${first} ${last}` : name;
 }
 
-export function parseBibtex(src: string): BibEntry[] {
+export function parseBibtex(src: string): Publication[] {
   // drop % comments (unescaped) at line level
   const text = src.replace(/(^|[^\\])%.*$/gm, '$1');
-  const entries: BibEntry[] = [];
+  const entries: Publication[] = [];
   let i = 0;
 
   while ((i = text.indexOf('@', i)) !== -1) {
@@ -118,26 +109,16 @@ function parseFields(s: string): Record<string, string> {
   return out;
 }
 
-function toEntry(type: string, key: string, f: Record<string, string>): BibEntry {
+function toEntry(type: string, key: string, f: Record<string, string>): Publication {
   const year = Number.parseInt(f.year ?? '', 10);
   return {
     type,
     key,
-    fields: f,
     authors: (f.author ?? '').split(/\s+and\s+/).filter(Boolean).map(formatAuthor),
     title: cleanLatex(f.title ?? ''),
     year: Number.isFinite(year) ? year : null,
     venue: cleanLatex(f.journal ?? f.booktitle ?? f.school ?? f.institution ?? f.publisher ?? f.howpublished ?? ''),
-    doi: f.doi?.trim() || undefined,
-    url: f.url?.trim() || undefined,
+    doi: f.doi?.trim() || null,
+    url: f.url?.trim() || null,
   };
-}
-
-/** Groups entries by year, newest first; undated entries go last. */
-export function groupByYear(entries: BibEntry[]): { year: number | null; entries: BibEntry[] }[] {
-  const map = new Map<number | null, BibEntry[]>();
-  for (const e of entries) map.set(e.year, [...(map.get(e.year) ?? []), e]);
-  return [...map.entries()]
-    .sort(([a], [b]) => (b ?? -Infinity) - (a ?? -Infinity))
-    .map(([year, list]) => ({ year, entries: list.sort((x, y) => x.title.localeCompare(y.title)) }));
 }
