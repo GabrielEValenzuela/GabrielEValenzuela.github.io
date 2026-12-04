@@ -1,33 +1,37 @@
-# Courses you teach at FCEFyN–UNC. url: course materials or official page (optional).
-- code: "TODO: código"
-  name:
-    es: Sistemas Operativos I
-    en: Operating Systems I
+# Courses you teach at FCEFyN–UNC (current curriculum names).
+# program: official syllabus; materials: repository, classroom or slides. Both optional.
+- name:
+    es: Sistemas Operativos
+    en: Operating Systems
   institution: FCEFyN–UNC
-  term: "TODO: cuatrimestre"
   role: { es: Profesor Asistente, en: Assistant Professor }
-  url: "TODO:"
-- code: "TODO: código"
-  name:
-    es: Sistemas Operativos II
-    en: Operating Systems II
+  program: https://fcefyn.unc.edu.ar/documents/5560/10-09810-Sistemas_Operativos.docx.pdf
+  materials: null
+- name:
+    es: Sistemas Distribuidos
+    en: Distributed Systems
   institution: FCEFyN–UNC
-  term: "TODO: cuatrimestre"
   role: { es: Profesor Asistente, en: Assistant Professor }
-  url: "TODO:"
-- code: "TODO: código"
-  name:
+  program: https://fcefyn.unc.edu.ar/documents/5564/10-09814-Sistemas_Distribuidos.docx.pdf
+  materials: null
+- name:
     es: Algoritmos y Estructuras de Datos
     en: Algorithms and Data Structures
   institution: FCEFyN–UNC
-  term: "TODO: cuatrimestre"
   role: { es: Profesor Asistente, en: Assistant Professor }
-  url: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
-- code: "TODO: código"
-  name:
+  program: https://fcefyn.unc.edu.ar/documents/5553/10-09802-Algoritmos_y_Estructuras_de_Datos-v02.pdf
+  materials: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
+- name:
+    es: Ingeniería de Software y Hardware
+    en: Software and Hardware Engineering
+  institution: FCEFyN–UNC
+  role: { es: Profesor Asistente, en: Assistant Professor }
+  program: https://fcefyn.unc.edu.ar/documents/5556/10-09805-Ingenier%C3%ADa_de_Software_y_Hardware.docx.pdf
+  materials: null
+- name:
     es: Electrónica Digital III
     en: Digital Electronics III
   institution: FCEFyN–UNC
-  term: "TODO: cuatrimestre"
   role: { es: Profesor Asistente, en: Assistant Professor }
-  url: "TODO:"
+  program: https://fcefyn.unc.edu.ar/documents/5703/10-04075-Electr%C3%B3nica_Digital_3.docx.pdf
+  materials: null

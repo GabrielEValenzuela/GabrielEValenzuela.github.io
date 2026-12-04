@@ -63,12 +63,11 @@ export const newsSchema = z.array(z.object({
 }).transform(({ date, es, en, link }) => ({ date, text: { es, en }, ref: link })));
 
 export const coursesSchema = z.array(z.object({
-  code: text,
   name: localized,
   institution: text,
-  term: text,
   role: localized,
-  url: optionalUrl,
+  program: optionalUrl,
+  materials: optionalUrl,
 }));
 
 export const studentsSchema = z.array(z.object({

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Text from '../components/Text.astro';
+import CourseList from '../components/CourseList.astro';
 import { getCourses, getProfile } from '../../application/queries';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
@@ -17,21 +17,7 @@ const email = getProfile().email;
 
   <section class="wrap section with-index" aria-labelledby="courses">
     <header><h2 id="courses">{s.teaching.courses}</h2></header>
-    <ul class="index-list">
-      {getCourses().map((c) => (
-        <li>
-          <span class="idx"><Text value={c.code} /></span>
-          <div>
-            <h3>{c.name[lang]}</h3>
-            <p class="muted">{c.role[lang]}, {c.institution}</p>
-            <p class="muted"><Text value={c.term} /></p>
-            <p class="material">
-              {c.url ? <a href={c.url}>{s.teaching.materials}</a> : <span class="todo">{s.teaching.noMaterials}</span>}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <CourseList lang={lang} items={getCourses()} />
   </section>
 
   {email && (
@@ -42,6 +28,3 @@ const email = getProfile().email;
   )}
 </Base>
 
-<style>
-  .material { margin-block-start: var(--space-2xs); }
-</style>

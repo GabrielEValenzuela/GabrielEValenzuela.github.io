@@ -28,7 +28,7 @@ export const GET: APIRoute = ({ site }) => {
     ...[main, ...others].flatMap((p) => (p ? [`- ${p.title.en} (${p.status}): ${clean(p.summary.en)}`] : [])),
     '',
     '## Teaching',
-    ...getCourses().map((c) => `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}${c.url ? ` — ${c.url}` : ''}`),
+    ...getCourses().map((c) => `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}${c.program ? ` — syllabus: ${c.program}` : ''}${c.materials ? ` — materials: ${c.materials}` : ''}`),
     '',
     '## Contact and profiles',
     ...(profile.email ? [`- Email: ${profile.email}`] : []),

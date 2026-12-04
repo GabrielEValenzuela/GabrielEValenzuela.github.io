@@ -9,6 +9,7 @@ import PetriFigure from '../petri/PetriFigure.astro';
 import NewsList from '../components/NewsList.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import Text from '../components/Text.astro';
+import CourseList from '../components/CourseList.astro';
 import { getCourses, getLatestNews, getProfile, getResearch } from '../../application/queries';
 import type { Lang } from '../../domain/shared/i18n';
 import { personJsonLd } from '../seo';
@@ -47,17 +48,7 @@ const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site
   <section class="wrap section with-index" aria-labelledby="courses">
     <header><h2 id="courses">{s.home.courses}</h2></header>
     <div>
-      <ul class="index-list">
-        {courses.map((c) => (
-          <li>
-            <span class="idx"><Text value={c.code} /></span>
-            <div>
-              <h3>{c.url ? <a href={c.url}>{c.name[lang]}</a> : c.name[lang]}</h3>
-              <p class="muted">{c.role[lang]}, {c.institution}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <CourseList lang={lang} items={courses} />
       <p class="more"><a href={routes.teaching[lang]}>{s.home.allTeaching}</a></p>
     </div>
   </section>

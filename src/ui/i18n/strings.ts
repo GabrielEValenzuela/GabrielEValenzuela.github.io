@@ -17,7 +17,7 @@ interface Strings {
   footer: { contact: string; profiles: string; affiliations: string; updated: string };
   research: { intro: string; current: string; interests: string; earlier: string };
   status: Record<ProjectStatus, string>;
-  teaching: { intro: string; courses: string; materials: string; noMaterials: string; questions: string; questionsBody: string };
+  teaching: { intro: string; courses: string; program: string; materials: string; questions: string; questionsBody: string };
   students: { intro: string; empty: string; roles: Record<StudentRole, string>; repo: string };
   publications: { title: string; papers: string; talks: string; empty: string; elsewhere: string; undated: string; types: Record<string, string> };
   cv: { about: string; print: string };
@@ -53,8 +53,8 @@ export const strings: Record<Lang, Strings> = {
     teaching: {
       intro: 'Materias en las que soy docente en la Facultad de Ciencias Exactas, Físicas y Naturales de la UNC.',
       courses: 'Materias',
-      materials: 'Material de la materia',
-      noMaterials: 'Material pendiente',
+      program: 'Programa',
+      materials: 'Material',
       questions: 'Consultas',
       questionsBody: 'Para consultas sobre una materia, escribime indicando cuál en el asunto:',
     },
@@ -83,10 +83,10 @@ export const strings: Record<Lang, Strings> = {
         `Los lugares vacíos y llenos siempre suman ${n}.`,
     },
     description: {
-      home: 'Gabriel E. Valenzuela: Profesor Asistente en la FCEFyN–UNC (Algoritmos y Estructuras de Datos, Sistemas Operativos I) y maestrando en Ingeniería de Software (UNLP), con una tesis sobre PetriNet Studio.',
+      home: 'Gabriel E. Valenzuela, Ingeniero en Computación: Profesor Asistente en la FCEFyN–UNC (Sistemas Operativos, Algoritmos y Estructuras de Datos), Senior Software Engineer en Mercado Libre e investigador en Redes de Petri (PetriNet Studio).',
       research: 'Investigación de Gabriel E. Valenzuela: PetriNet Studio, un SaaS cloud-native para modelado, simulación y análisis formal de Redes de Petri.',
       publications: 'Publicaciones y charlas de Gabriel E. Valenzuela: Redes de Petri, sistemas reactivos y enseñanza de C++.',
-      teaching: 'Materias que dicta Gabriel E. Valenzuela en la FCEFyN–UNC, con material y contacto para consultas.',
+      teaching: 'Materias que dicta Gabriel E. Valenzuela en la FCEFyN–UNC, con programas, material y contacto para consultas.',
       students: 'Tesistas, adscriptos y ayudantes alumnos que trabajan con Gabriel E. Valenzuela.',
       cv: 'Currículum de Gabriel E. Valenzuela: formación, cargos docentes e investigación.',
     },
@@ -118,8 +118,8 @@ export const strings: Record<Lang, Strings> = {
     teaching: {
       intro: 'Courses I teach at the Faculty of Exact, Physical and Natural Sciences, National University of Córdoba.',
       courses: 'Courses',
-      materials: 'Course materials',
-      noMaterials: 'Materials pending',
+      program: 'Syllabus',
+      materials: 'Materials',
       questions: 'Questions',
       questionsBody: 'For questions about a course, email me and name the course in the subject:',
     },
@@ -148,10 +148,10 @@ export const strings: Record<Lang, Strings> = {
         `The empty and full places always add up to ${n}.`,
     },
     description: {
-      home: 'Gabriel E. Valenzuela: Assistant Professor at FCEFyN–UNC (Algorithms and Data Structures, Operating Systems I) and MSc student in Software Engineering (UNLP), with a thesis on PetriNet Studio.',
+      home: 'Gabriel E. Valenzuela, computer engineer: Assistant Professor at FCEFyN–UNC (Operating Systems, Algorithms and Data Structures), Senior Software Engineer at Mercado Libre and Petri net researcher (PetriNet Studio).',
       research: 'Research by Gabriel E. Valenzuela: PetriNet Studio, a cloud-native SaaS for Petri net modeling, simulation and formal analysis.',
       publications: 'Publications and talks by Gabriel E. Valenzuela: Petri nets, reactive systems and teaching C++.',
-      teaching: 'Courses taught by Gabriel E. Valenzuela at FCEFyN–UNC, with materials and contact for questions.',
+      teaching: 'Courses taught by Gabriel E. Valenzuela at FCEFyN–UNC, with syllabi, materials and contact for questions.',
       students: 'Thesis students, research assistants and teaching assistants working with Gabriel E. Valenzuela.',
       cv: 'Curriculum vitae of Gabriel E. Valenzuela: education, academic positions and research.',
     },

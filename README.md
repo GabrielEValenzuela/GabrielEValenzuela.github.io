@@ -62,7 +62,7 @@ A `doi` (preferred) or `url` turns the title into a link, and LaTeX accents such
 | File | What |
 |---|---|
 | `profile.yaml` | name, headline (hero sentence), roles, affiliations, email, links (GitHub, ResearchGate, ORCID, Scholar, LinkedIn), bio, interests |
-| `teaching.yaml` | courses (code, name, term, role, url to materials) |
+| `teaching.yaml` | courses (name, role, institution, `program` = official syllabus, `materials` = repo or slides) |
 | `projects.yaml` | research projects. The first one is featured (PetriNet Studio). |
 | `cv.yaml` | CV sections, rendered at `/cv/` and printable (the print stylesheet hides nav and footer, and prints URLs) |
 | `petri-hero.json` | the hero net (places, transitions, weighted arcs, initial marking, layout) |

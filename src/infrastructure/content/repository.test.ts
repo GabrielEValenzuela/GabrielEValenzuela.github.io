@@ -42,7 +42,7 @@ describe('boundary validation', () => {
   });
 
   it('requires both languages and known student roles', () => {
-    expect(() => load('teaching.yaml', yaml([{ code: 'x', name: { es: 'a' }, institution: 'i', term: 't', role: { es: 'r', en: 'r' } }]), coursesSchema))
+    expect(() => load('teaching.yaml', yaml([{ name: { es: 'a' }, institution: 'i', role: { es: 'r', en: 'r' } }]), coursesSchema))
       .toThrow(/name\.en/);
     expect(() => load('students.yaml', yaml([{ name: 'n', role: 'postdoc', period: 'p', topic: { es: 'a', en: 'b' } }]), studentsSchema))
       .toThrow(/role/);

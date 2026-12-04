@@ -1,0 +1,34 @@
+---
+/** Courses with their official program and materials, the two things students look for. */
+import type { Lang } from '../../domain/shared/i18n';
+import type { Course } from '../../domain/academic/teaching';
+import { t } from '../i18n/strings';
+
+interface Props { lang: Lang; items: readonly Course[] }
+const { lang, items } = Astro.props;
+const s = t(lang).teaching;
+---
+
+<ul class="course-list">
+  {items.map((c) => (
+    <li>
+      <h3>{c.name[lang]}</h3>
+      <p class="muted">{c.role[lang]}, {c.institution}</p>
+      {(c.program || c.materials) && (
+        <ul class="inline-list links">
+          {c.program && <li><a href={c.program} type="application/pdf">{s.program}<span class="visually-hidden">: {c.name[lang]} (PDF)</span></a></li>}
+          {c.materials && <li><a href={c.materials}>{s.materials}<span class="visually-hidden">: {c.name[lang]}</span></a></li>}
+        </ul>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .course-list > li + li { margin-block-start: var(--space-l); }
+  .links { margin-block-start: var(--space-2xs); }
+  @media (min-width: 45rem) {
+    .course-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-xl); }
+    .course-list > li + li { margin: 0; }
+  }
+</style>

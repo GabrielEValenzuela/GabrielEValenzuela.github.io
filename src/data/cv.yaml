@@ -39,8 +39,8 @@ sections:
         title: { es: Profesor Asistente, en: Assistant Professor }
         where: FCEFyN–UNC
         detail:
-          es: Sistemas Operativos I y II; Algoritmos y Estructuras de Datos; Electrónica Digital III.
-          en: Operating Systems I and II; Algorithms and Data Structures; Digital Electronics III.
+          es: Sistemas Operativos; Sistemas Distribuidos; Algoritmos y Estructuras de Datos; Ingeniería de Software y Hardware; Electrónica Digital III.
+          en: Operating Systems; Distributed Systems; Algorithms and Data Structures; Software and Hardware Engineering; Digital Electronics III.
       - when: 2020–2022
         title: { es: Profesor particular, en: Private tutor }
         where: Freelance
