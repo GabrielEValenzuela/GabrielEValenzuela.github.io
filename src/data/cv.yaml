@@ -1,38 +1,135 @@
-# Sections render in order. Each entry: when, title {es,en}, where, detail {es,en} (optional).
+# CV sections render in this order; publications and talks are appended from their own files.
+# Each entry: when, title {es,en}, where, detail {es,en} (optional).
 sections:
-  - id: education
-    title: { es: Formación, en: Education }
+  - id: experience
+    title: { es: Experiencia profesional, en: Professional experience }
     entries:
-      - when: "TODO: año–en curso"
-        title: { es: Maestría en Ingeniería de Software, en: MSc in Software Engineering }
-        where: Facultad de Informática, UNLP
+      - when: "TODO: 2025–presente"
+        title: { es: Senior Software Engineer, en: Senior Software Engineer }
+        where: Mercado Libre, Córdoba
+      - when: "2022–TODO"
+        title: { es: Senior Software Engineer (C y C++), en: Senior Software Engineer (C and C++) }
+        where: Wazuh Inc.
         detail:
-          es: "Tesis: PetriNet Studio. Directores: Dr. Orlando Micolini, Mg. Pablo Thomas."
-          en: "Thesis: PetriNet Studio. Advisors: Dr. Orlando Micolini, Mg. Pablo Thomas."
-      - when: "TODO: año–en curso"
-        title: { es: Especialización en Inteligencia Artificial, en: Specialization in Artificial Intelligence }
-        where: "TODO: institución"
-      - when: "TODO: año"
-        title: { es: Ingeniería en Sistemas, en: Systems Engineering degree }
-        where: "TODO: institución"
-  - id: positions
-    title: { es: Cargos docentes, en: Academic positions }
+          es: Diseño e implementación de funcionalidades y casos de prueba para Unix y Windows; depuración, análisis de rendimiento y participación en la arquitectura del producto.
+          en: Designed and implemented features and test cases for Unix and Windows; debugging, performance analysis and product architecture.
+      - when: 2022
+        title: { es: Software Engineer (C++), en: Software Engineer (C++) }
+        where: Globant, Córdoba
+        detail:
+          es: Desarrollo de videojuegos en C++, pantallas de interfaz y servicios de juego.
+          en: C++ game development, UI screens and game services.
+      - when: 2019–2022
+        title: { es: Software y DevOps Engineer, en: Software and DevOps Engineer }
+        where: Laboratorio de Arquitectura de Computadoras (LAC), FCEFyN–UNC
+        detail:
+          es: Algoritmos y herramientas para Redes de Petri, entre ellos un simulador en Java y un algoritmo de paralelización en C++.
+          en: Algorithms and tools for Petri nets, including a Java simulator and a C++ parallelization algorithm.
+      - when: 2021
+        title: { es: Creador de contenido, en: Content creator }
+        where: Digital House
+        detail:
+          es: Material de estudio para el Bootcamp Go de Mercado Libre.
+          en: Study materials for Mercado Libre's Go Bootcamp.
+
+  - id: teaching
+    title: { es: Docencia, en: Teaching }
     entries:
-      - when: "TODO: año–presente"
+      - when: 2024–presente
         title: { es: Profesor Asistente, en: Assistant Professor }
         where: FCEFyN–UNC
         detail:
-          es: Algoritmos y Estructuras de Datos; Sistemas Operativos I.
-          en: Algorithms and Data Structures; Operating Systems I.
+          es: Sistemas Operativos I y II; Algoritmos y Estructuras de Datos; Electrónica Digital III.
+          en: Operating Systems I and II; Algorithms and Data Structures; Digital Electronics III.
+      - when: 2020–2022
+        title: { es: Profesor particular, en: Private tutor }
+        where: Freelance
+
   - id: research
     title: { es: Investigación, en: Research }
     entries:
-      - when: "TODO: año–presente"
+      - when: 2024–presente
         title: { es: PetriNet Studio (tesis de maestría), en: PetriNet Studio (MSc thesis) }
-        where: LAC
+        where: LAC, FCEFyN–UNC; UNLP
+        detail:
+          es: "Dirección: Dr. Orlando Micolini, Mg. Pablo Thomas. Coordinación de un equipo de investigación en el LAC."
+          en: "Advisors: Dr. Orlando Micolini, Mg. Pablo Thomas. Coordinating a research team at LAC."
+      - when: 2019–presente
+        title: { es: Investigación en Redes de Petri, en: Petri net research }
+        where: Laboratorio de Arquitectura de Computadoras (LAC), FCEFyN–UNC
+
+  - id: education
+    title: { es: Formación, en: Education }
+    entries:
+      - when: 2024–en curso
+        title: { es: Maestría en Ingeniería de Software, en: MSc in Software Engineering }
+        where: Facultad de Informática, UNLP
+        detail:
+          es: "Tesis: PetriNet Studio."
+          en: "Thesis: PetriNet Studio."
+      - when: "TODO: año–en curso"
+        title: { es: Especialización en Inteligencia Artificial, en: Specialization in Artificial Intelligence }
+        where: Facultad de Ingeniería, UBA (FIUBA)
+      - when: 2023
+        title: { es: Diplomatura en Ciberseguridad, en: Diploma in Cybersecurity }
+        where: Universidad de Palermo
+      - when: 2015–2022
+        title: { es: Ingeniería en Computación, en: Computer Engineering }
+        where: FCEFyN, Universidad Nacional de Córdoba
+        detail:
+          es: "Promedio 7,96/10. Tesis: algoritmo vectorizado de cobertura mínima para Redes de Petri y monitor concurrente de alto rendimiento."
+          en: "GPA 7.96/10. Thesis: vectorized minimum-coverage algorithm for Petri nets and a high-performance concurrent monitor."
+
+  - id: service
+    title: { es: Actividad académica, en: Academic service }
+    entries:
+      - when: 2025
+        title: { es: "Chair, SAIC 2025", en: "Chair, SAIC 2025" }
+        where: 54 JAIIO, Simposio Argentino de Ingeniería en Computación
+      - when: 2021–2024
+        title: { es: Voluntario técnico en conferencias de C++, en: Technical volunteer at C++ conferences }
+        where: Digital Medium (Reino Unido, remoto)
+        detail:
+          es: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
+          en: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
+      - when: ""
+        title: { es: Miembro de RUNIC, en: Member of RUNIC }
+        where: Red Universitaria de Ingeniería en Computación
+
+  - id: courses
+    title: { es: Cursos, en: Courses }
+    entries:
+      - when: 2021
+        title: { es: "Argentina Programa: #SeProgramar (60 h)", en: "Argentina Programa: #SeProgramar (60 h)" }
+        where: Ministerio de Desarrollo Productivo
+      - when: 2021
+        title: { es: Diseño de contenidos en Android (200 h), en: Android content design (200 h) }
+        where: Fundación Movistar
+      - when: 2020
+        title: { es: "Metodologías ágiles: Scrum", en: "Agile methodologies: Scrum" }
+        where: UNC; IncluIT
+      - when: 2016
+        title: { es: Linux SysAdmin, en: Linux SysAdmin }
+        where: Departamento de Informática
+      - when: 2014
+        title: { es: Soporte IT, en: IT Support }
+        where: Instituto Nacional de Informática (aval UTN)
+
   - id: skills
     title: { es: Herramientas, en: Skills }
     entries:
       - when: ""
-        title: { es: "TODO: lenguajes, plataformas, herramientas", en: "TODO: languages, platforms, tools" }
-        where: ""
+        title: { es: Lenguajes, en: Languages }
+        where: C++, C, Python, Go, Java, Bash, SQL
+      - when: ""
+        title: { es: Cómputo paralelo, en: Parallel computing }
+        where: CUDA, OpenACC
+      - when: ""
+        title: { es: Diseño, en: Design }
+        where: UML, SysML, C4, Redes de Petri
+      - when: ""
+        title: { es: DevOps, en: DevOps }
+        where: Docker, Kubernetes, AWS, GitHub Actions, Jenkins, CMake
+      - when: ""
+        title: { es: Idiomas, en: Spoken languages }
+        where: "Español (nativo), inglés (avanzado), italiano (básico)"

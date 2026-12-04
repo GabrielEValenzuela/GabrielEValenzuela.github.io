@@ -5,6 +5,7 @@ import { groupByRole, type Student } from './mentoring';
 import { featured, type Project } from './research';
 import { groupByYear, publicationHref, type Publication } from './publication';
 import { profileLinks, type Profile } from './profile';
+import { byYear, type Talk } from './talk';
 
 const t = (s: string) => ({ es: s, en: s });
 
@@ -60,6 +61,13 @@ describe('publications', () => {
   it('prefers the DOI resolver as canonical link', () => {
     expect(publicationHref(pub('a', 2024, '10.1/x'))).toBe('https://doi.org/10.1/x');
     expect(publicationHref(pub('a', 2024))).toBe('https://x.org');
+  });
+});
+
+describe('talks', () => {
+  it('sorts newest first with unknown years last', () => {
+    const k = (year: Talk['year'], title: string): Talk => ({ year, title, event: '', url: null });
+    expect(byYear([k(2022, 'a'), k('TODO', 'b'), k(2025, 'c')]).map((x) => x.title)).toEqual(['c', 'a', 'b']);
   });
 });
 

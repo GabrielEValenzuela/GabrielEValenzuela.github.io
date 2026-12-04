@@ -19,7 +19,7 @@ interface Strings {
   status: Record<ProjectStatus, string>;
   teaching: { intro: string; courses: string; materials: string; noMaterials: string; questions: string; questionsBody: string };
   students: { intro: string; empty: string; roles: Record<StudentRole, string>; repo: string };
-  publications: { empty: string; elsewhere: string; undated: string };
+  publications: { title: string; papers: string; talks: string; empty: string; elsewhere: string; undated: string; types: Record<string, string> };
   cv: { about: string; print: string };
   petri: { title: string; caption: string; desc: (n: number) => string };
   description: Record<Section, string>;
@@ -65,9 +65,13 @@ export const strings: Record<Lang, Strings> = {
       repo: 'Repositorio',
     },
     publications: {
+      title: 'Publicaciones y charlas',
+      papers: 'Publicaciones',
+      talks: 'Charlas',
       empty: 'Todavía no cargué publicaciones en este sitio.',
-      elsewhere: 'La lista actualizada está en',
+      elsewhere: 'También están en',
       undated: 'Sin fecha',
+      types: { article: 'Revista', inproceedings: 'Congreso', thesis: 'Tesis', mastersthesis: 'Tesis', misc: 'Otro' },
     },
     cv: { about: 'Perfil', print: 'Imprimir CV' },
     petri: {
@@ -81,7 +85,7 @@ export const strings: Record<Lang, Strings> = {
     description: {
       home: 'Gabriel E. Valenzuela: Profesor Asistente en la FCEFyN–UNC (Algoritmos y Estructuras de Datos, Sistemas Operativos I) y maestrando en Ingeniería de Software (UNLP), con una tesis sobre PetriNet Studio.',
       research: 'Investigación de Gabriel E. Valenzuela: PetriNet Studio, un SaaS cloud-native para modelado, simulación y análisis formal de Redes de Petri.',
-      publications: 'Publicaciones de Gabriel E. Valenzuela, agrupadas por año.',
+      publications: 'Publicaciones y charlas de Gabriel E. Valenzuela: Redes de Petri, sistemas reactivos y enseñanza de C++.',
       teaching: 'Materias que dicta Gabriel E. Valenzuela en la FCEFyN–UNC, con material y contacto para consultas.',
       students: 'Tesistas, adscriptos y ayudantes alumnos que trabajan con Gabriel E. Valenzuela.',
       cv: 'Currículum de Gabriel E. Valenzuela: formación, cargos docentes e investigación.',
@@ -126,9 +130,13 @@ export const strings: Record<Lang, Strings> = {
       repo: 'Repository',
     },
     publications: {
+      title: 'Publications and talks',
+      papers: 'Publications',
+      talks: 'Talks',
       empty: 'Publications are not listed on this site yet.',
-      elsewhere: 'The up-to-date list is on',
+      elsewhere: 'Also on',
       undated: 'Undated',
+      types: { article: 'Journal', inproceedings: 'Conference', thesis: 'Thesis', mastersthesis: 'Thesis', misc: 'Other' },
     },
     cv: { about: 'Profile', print: 'Print CV' },
     petri: {
@@ -142,7 +150,7 @@ export const strings: Record<Lang, Strings> = {
     description: {
       home: 'Gabriel E. Valenzuela: Assistant Professor at FCEFyN–UNC (Algorithms and Data Structures, Operating Systems I) and MSc student in Software Engineering (UNLP), with a thesis on PetriNet Studio.',
       research: 'Research by Gabriel E. Valenzuela: PetriNet Studio, a cloud-native SaaS for Petri net modeling, simulation and formal analysis.',
-      publications: 'Publications by Gabriel E. Valenzuela, grouped by year.',
+      publications: 'Publications and talks by Gabriel E. Valenzuela: Petri nets, reactive systems and teaching C++.',
       teaching: 'Courses taught by Gabriel E. Valenzuela at FCEFyN–UNC, with materials and contact for questions.',
       students: 'Thesis students, research assistants and teaching assistants working with Gabriel E. Valenzuela.',
       cv: 'Curriculum vitae of Gabriel E. Valenzuela: education, academic positions and research.',

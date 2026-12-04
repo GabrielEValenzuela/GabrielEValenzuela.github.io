@@ -1,0 +1,18 @@
+# Conference talks, newest first is not required (the site sorts by year).
+# year: number or "TODO". url: talk page, slides or video (optional).
+- year: 2025
+  title: "PetriNet Studio: Architecting a SaaS Simulator in Modern C++"
+  event: Meeting C++ 2025
+  url: https://meetingcpp.com/2025/Talks/items/PetriNet_Studio__Architecting_a_SaaS_Simulator_in_Modern_Cpp.html
+- year: 2024
+  title: "From C to Modern C++: Transforming the classroom and beyond"
+  event: Meeting C++ 2024
+  url: https://meetingcpp.com/2024/Talks/items/From_C_to_Modern_Cpp__Transforming_the_classroom_and_beyond.html
+- year: 2022
+  title: "Petri nets: What are they? How can they help us?"
+  event: Meeting C++ 2022
+  url: https://meetingcpp.com/2022/Speaker/items/Gabriel_Emanuel_Valenzuela.html
+- year: "TODO: año"
+  title: "Unlocking Functional Power in C++20: Lessons from Haskell"
+  event: C++ London
+  url: "TODO:"

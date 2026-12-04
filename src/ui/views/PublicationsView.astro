@@ -1,51 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { getProfile, getPublicationsByYear } from '../../application/queries';
-import { publicationHref } from '../../domain/academic/publication';
+import PublicationList from '../components/PublicationList.astro';
+import TalkList from '../components/TalkList.astro';
+import { getProfile, getPublicationsByYear, getTalks } from '../../application/queries';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const s = t(lang);
+const s = t(lang).publications;
 const groups = getPublicationsByYear();
-const researchgate = getProfile().links.researchgate;
+const talks = getTalks();
+const { researchgate } = getProfile().links;
 ---
 
-<Base lang={lang} section="publications" title={s.nav.publications}>
-  <PageHeader title={s.nav.publications}>
-    {researchgate && (
+<Base lang={lang} section="publications" title={s.title}>
+  <PageHeader title={s.title}>
+    {(researchgate || groups.length === 0) && (
       <p class="intro">
-        {groups.length === 0 && <>{s.publications.empty} </>}
-        {s.publications.elsewhere} <a href={researchgate}>ResearchGate</a>.
+        {groups.length === 0 && <>{s.empty} </>}
+        {researchgate && <>{s.elsewhere} <a href={researchgate}>ResearchGate</a>.</>}
       </p>
     )}
   </PageHeader>
 
-  {groups.map((g) => (
+  {groups.map((g, i) => (
     <section class="wrap section with-index" aria-labelledby={`y-${g.year ?? 'nd'}`}>
-      <header><h2 id={`y-${g.year ?? 'nd'}`} class="data">{g.year ?? s.publications.undated}</h2></header>
-      <ol class="index-list">
-        {g.items.map((p) => {
-          const href = publicationHref(p);
-          return (
-            <li>
-              <span class="idx">{p.type}</span>
-              <div>
-                <p class="title">{href ? <a href={href}>{p.title}</a> : p.title}</p>
-                <p class="muted">{p.authors.join(', ')}</p>
-                {p.venue && <p class="muted venue">{p.venue}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <header>
+        {i === 0 && <p class="kind">{s.papers}</p>}
+        <h2 id={`y-${g.year ?? 'nd'}`} class="data year">{g.year ?? s.undated}</h2>
+      </header>
+      <PublicationList lang={lang} items={g.items} />
     </section>
   ))}
+
+  {talks.length > 0 && (
+    <section class="wrap section with-index" aria-labelledby="talks">
+      <header><h2 id="talks">{s.talks}</h2></header>
+      <TalkList items={talks} />
+    </section>
+  )}
 </Base>
 
 <style>
-  .title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
-  .venue { font-style: italic; }
+  .year { font-weight: 400; }
+  .kind { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; margin-block-end: var(--space-s); }
 </style>

@@ -9,7 +9,8 @@ import { PROFILE_LINKS } from '../../domain/academic/profile';
 import { STUDENT_ROLES } from '../../domain/academic/mentoring';
 
 const text = z.string().trim().min(1);
-const anyText = z.string().default('');
+/** Free text that may be empty; bare YAML numbers (e.g. a year) are accepted as text. */
+const anyText = z.union([z.string(), z.number()]).transform(String).default('');
 const localized = z.object({ es: text, en: text });
 
 const LINKABLE = /^(https?:\/\/|mailto:|\/)/;
@@ -88,6 +89,13 @@ export const projectsSchema = z.array(z.object({
   status: z.enum(['active', 'finished']),
   summary: localized,
   links: z.array(z.object({ label: localized, url: optionalUrl })).default([]),
+}));
+
+export const talksSchema = z.array(z.object({
+  year: z.union([z.number().int().min(1900), text]),
+  title: text,
+  event: text,
+  url: optionalUrl,
 }));
 
 export const cvSchema = z.object({

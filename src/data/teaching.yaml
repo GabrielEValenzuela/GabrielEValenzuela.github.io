@@ -1,21 +1,33 @@
-# Courses you teach. url: course materials or official page (optional).
-- code: "TODO: código"
-  name:
-    es: Algoritmos y Estructuras de Datos
-    en: Algorithms and Data Structures
-  institution: FCEFyN–UNC
-  term: "TODO: cuatrimestre"
-  role:
-    es: Profesor Asistente
-    en: Assistant Professor
-  url: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
+# Courses you teach at FCEFyN–UNC. url: course materials or official page (optional).
 - code: "TODO: código"
   name:
     es: Sistemas Operativos I
     en: Operating Systems I
   institution: FCEFyN–UNC
   term: "TODO: cuatrimestre"
-  role:
-    es: Profesor Asistente
-    en: Assistant Professor
+  role: { es: Profesor Asistente, en: Assistant Professor }
+  url: "TODO:"
+- code: "TODO: código"
+  name:
+    es: Sistemas Operativos II
+    en: Operating Systems II
+  institution: FCEFyN–UNC
+  term: "TODO: cuatrimestre"
+  role: { es: Profesor Asistente, en: Assistant Professor }
+  url: "TODO:"
+- code: "TODO: código"
+  name:
+    es: Algoritmos y Estructuras de Datos
+    en: Algorithms and Data Structures
+  institution: FCEFyN–UNC
+  term: "TODO: cuatrimestre"
+  role: { es: Profesor Asistente, en: Assistant Professor }
+  url: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
+- code: "TODO: código"
+  name:
+    es: Electrónica Digital III
+    en: Digital Electronics III
+  institution: FCEFyN–UNC
+  term: "TODO: cuatrimestre"
+  role: { es: Profesor Asistente, en: Assistant Professor }
   url: "TODO:"

@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import '../styles/print.css';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import Text from '../components/Text.astro';
-import { getCv, getProfile } from '../../application/queries';
+import PublicationList from '../components/PublicationList.astro';
+import TalkList from '../components/TalkList.astro';
+import { getCv, getProfile, getPublicationsByYear, getTalks } from '../../application/queries';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
@@ -11,6 +13,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const profile = getProfile();
+const publications = getPublicationsByYear().flatMap((g) => g.items);
+const talks = getTalks();
 ---
 
 <Base lang={lang} section="cv" title="CV">
@@ -48,6 +52,20 @@ const profile = getProfile();
       </ul>
     </section>
   ))}
+
+  {publications.length > 0 && (
+    <section class="wrap section with-index cv-section" aria-labelledby="cv-publications">
+      <header><h2 id="cv-publications">{s.publications.papers}</h2></header>
+      <PublicationList lang={lang} items={publications} showYear />
+    </section>
+  )}
+
+  {talks.length > 0 && (
+    <section class="wrap section with-index cv-section" aria-labelledby="cv-talks">
+      <header><h2 id="cv-talks">{s.publications.talks}</h2></header>
+      <TalkList items={talks} />
+    </section>
+  )}
 </Base>
 
 <style>

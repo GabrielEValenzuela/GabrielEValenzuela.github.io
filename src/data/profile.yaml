@@ -4,17 +4,19 @@ name: Gabriel E. Valenzuela
 short: Gabi
 # One sentence for the home hero: what you do and for whom.
 headline:
-  es: Enseño Algoritmos y Sistemas Operativos en la FCEFyN–UNC y desarrollo PetriNet Studio, una plataforma para modelar, simular y analizar Redes de Petri.
-  en: I teach Algorithms and Operating Systems at FCEFyN–UNC and build PetriNet Studio, a platform to model, simulate and analyze Petri nets.
+  es: Ingeniero en Computación. Enseño Sistemas Operativos y Algoritmos en la FCEFyN–UNC, soy Senior Software Engineer en Mercado Libre e investigo Redes de Petri con PetriNet Studio.
+  en: Computer engineer. I teach Operating Systems and Algorithms at FCEFyN–UNC, work as a Senior Software Engineer at Mercado Libre and research Petri nets with PetriNet Studio.
 email: gabriel.valenzuela@unc.edu.ar
 photo: "TODO: /foto.jpg (cuadrada, ≥ 480px, en public/)"
 roles:
   - es: Profesor Asistente, FCEFyN–UNC
     en: Assistant Professor, FCEFyN–UNC
+  - es: Senior Software Engineer, Mercado Libre
+    en: Senior Software Engineer, Mercado Libre
   - es: Maestría en Ingeniería de Software, UNLP (en curso)
     en: MSc in Software Engineering, UNLP (in progress)
-  - es: "Especialización en Inteligencia Artificial, TODO: institución (en curso)"
-    en: "Specialization in Artificial Intelligence, TODO: institution (in progress)"
+  - es: Especialización en Inteligencia Artificial, FIUBA (en curso)
+    en: Specialization in Artificial Intelligence, FIUBA (in progress)
 affiliations:
   - name: Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba
     short: FCEFyN–UNC
@@ -22,7 +24,10 @@ affiliations:
   - name: Facultad de Informática, Universidad Nacional de La Plata
     short: UNLP
     url: https://info.unlp.edu.ar
-  - name: "LAC (TODO: nombre completo del laboratorio)"
+  - name: Facultad de Ingeniería, Universidad de Buenos Aires
+    short: FIUBA
+    url: https://fi.uba.ar
+  - name: Laboratorio de Arquitectura de Computadoras (LAC), FCEFyN–UNC
     short: LAC
     url: "TODO:"
 links:
@@ -30,24 +35,32 @@ links:
   researchgate: https://www.researchgate.net/profile/Gabriel-Valenzuela-2
   orcid: "TODO: https://orcid.org/0000-…"
   scholar: "TODO:"
-  linkedin: "TODO:"
+  linkedin: https://www.linkedin.com/in/gabriel-emanuel-valenzuela
 bio:
   es: >-
-    Soy Ingeniero en Sistemas y Profesor Asistente en la FCEFyN–UNC, donde enseño
-    Algoritmos y Estructuras de Datos y Sistemas Operativos I. Curso la Maestría en
-    Ingeniería de Software en la UNLP, con una tesis sobre PetriNet Studio: un SaaS
-    cloud-native para modelar, simular y analizar formalmente Redes de Petri. También
-    estudio la Especialización en Inteligencia Artificial.
+    Soy Ingeniero en Computación (UNC, 2022). Desde 2024 soy Profesor Asistente en la
+    FCEFyN–UNC, en Sistemas Operativos I y II, Algoritmos y Estructuras de Datos y
+    Electrónica Digital III. En la industria trabajé en Globant y en Wazuh como
+    ingeniero de C y C++, y hoy soy Senior Software Engineer en Mercado Libre. Desde
+    2019 investigo Redes de Petri en el Laboratorio de Arquitectura de Computadoras
+    (LAC), con trabajos en las JAIIO y en el Electronic Journal of SADIO y charlas en
+    Meeting C++. Curso la Maestría en Ingeniería de Software en la UNLP, con una tesis
+    sobre PetriNet Studio, y la Especialización en Inteligencia Artificial en la FIUBA.
   en: >-
-    I am a systems engineer and Assistant Professor at FCEFyN–UNC, where I teach
-    Algorithms and Data Structures and Operating Systems I. I am pursuing an MSc in
-    Software Engineering at UNLP; my thesis is PetriNet Studio, a cloud-native SaaS
-    for modeling, simulating and formally analyzing Petri nets. I am also studying
-    for a Specialization in Artificial Intelligence.
-interests:   # TODO: confirm / edit
+    I am a computer engineer (UNC, 2022). Since 2024 I have been an Assistant Professor
+    at FCEFyN–UNC, teaching Operating Systems I and II, Algorithms and Data Structures
+    and Digital Electronics III. In industry I worked at Globant and at Wazuh as a C and
+    C++ engineer, and I am now a Senior Software Engineer at Mercado Libre. Since 2019 I
+    have researched Petri nets at the Computer Architecture Laboratory (LAC), publishing
+    at JAIIO and in the Electronic Journal of SADIO and speaking at Meeting C++. I am
+    pursuing an MSc in Software Engineering at UNLP, with a thesis on PetriNet Studio,
+    and a Specialization in Artificial Intelligence at FIUBA.
+interests:
   - es: Redes de Petri y métodos formales
     en: Petri nets and formal methods
   - es: Programación concurrente y sistemas operativos
     en: Concurrent programming and operating systems
   - es: Ingeniería de software y arquitecturas cloud-native
     en: Software engineering and cloud-native architectures
+  - es: C++ moderno y su enseñanza
+    en: Modern C++ and how to teach it

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cv, courses, load, news, profile, projects, publications, students } from './repository';
+import { cv, courses, load, news, profile, projects, publications, students, talks } from './repository';
 import { coursesSchema, newsSchema, profileSchema, studentsSchema } from './schemas';
 
 describe('content repository (real src/data files)', () => {
@@ -10,7 +10,8 @@ describe('content repository (real src/data files)', () => {
     expect(students.length).toBeGreaterThan(0);
     expect(projects[0]?.id).toBe('petrinet-studio');
     expect(cv.length).toBeGreaterThan(0);
-    expect(Array.isArray(publications)).toBe(true);
+    expect(publications.length).toBeGreaterThan(0);
+    expect(talks.length).toBeGreaterThan(0);
   });
 
   it('drops placeholder links but keeps real ones', () => {
