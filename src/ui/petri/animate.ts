@@ -1,25 +1,30 @@
 /**
- * Animates the hero Petri net. Semantics come only from src/lib/petri.ts, and
- * this file only choreographs tokens.
+ * Animates the hero Petri net (client side). Semantics come only from the
+ * domain (enabled / fire); this file choreographs tokens.
  *
- * - Under prefers-reduced-motion: reduce, GSAP is never loaded and the static SVG stays.
+ * - The model is read from the page (<script data-petri-model>), so no content
+ *   or infrastructure code reaches the browser bundle.
+ * - Under prefers-reduced-motion: reduce, GSAP is never loaded: the static drawing stays.
  * - GSAP is dynamic-imported the first time the net scrolls into view.
- * - It pauses when offscreen, on hover, on keyboard focus and when the tab is hidden.
+ * - Pauses offscreen, on hover, on keyboard focus and when the tab is hidden.
+ * - One marking drives every layout (wide and tall), so resizing never desyncs them.
  */
-import net from '../data/petri-hero.json';
-import { enabled, fire, initialMarking, postset, preset, type Marking, type Net } from '../lib/petri';
-import { dotOffsets, TOKEN_R } from '../lib/petri-geometry';
+import { enabled, fire, initialMarking, postset, preset, type Marking, type Net } from '../../domain/petri/net';
+import { dotOffsets, pointAlong, TOKEN_R, type Point } from './geometry';
 
 type Gsap = typeof import('gsap').gsap;
-type Anim = ReturnType<Gsap['timeline']> | ReturnType<Gsap['delayedCall']>;
-
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const NET = net as Net;
-const TIMING = { travel: 0.75, hold: 0.25, rest: 0.7, stagger: 0.12 };
-
+type Timeline = ReturnType<Gsap['timeline']>;
+type Anim = Timeline | ReturnType<Gsap['delayedCall']>;
 type Reason = 'offscreen' | 'hover' | 'focus' | 'hidden';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const TIMING = { travel: 0.75, hold: 0.25, rest: 0.7, stagger: 0.12 };
+
 export function startPetri(root: HTMLElement): void {
+  const modelEl = root.querySelector('script[data-petri-model]');
+  if (!modelEl?.textContent) return;
+  const net = JSON.parse(modelEl.textContent) as Net;
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reasons = new Set<Reason>(['offscreen']);
   let animator: Animator | null = null;
@@ -45,7 +50,7 @@ export function startPetri(root: HTMLElement): void {
     loading = true;
     try {
       const { gsap } = await import('gsap');
-      if (!reduce.matches) animator = createAnimator(root, gsap);
+      if (!reduce.matches) animator = createAnimator(root, net, gsap);
     } finally {
       loading = false;
     }
@@ -72,85 +77,88 @@ export function startPetri(root: HTMLElement): void {
 
 interface Animator { play(): void; pause(): void; destroy(): void }
 
-function createAnimator(root: HTMLElement, gsap: Gsap): Animator {
-  const svg = root.querySelector('svg')!;
-  const flying = svg.querySelector<SVGGElement>('.flying')!;
-  const places = new Map<string, SVGGElement>();
-  svg.querySelectorAll<SVGGElement>('[data-place]').forEach((g) => places.set(g.dataset.place!, g));
-  const transitions = new Map<string, SVGGElement>();
-  svg.querySelectorAll<SVGGElement>('[data-transition]').forEach((g) => transitions.set(g.dataset.transition!, g));
-  const arcs = new Map<string, SVGPathElement>();
-  svg.querySelectorAll<SVGPathElement>('path.arc').forEach((p) => arcs.set(`${p.dataset.from}>${p.dataset.to}`, p));
+/** One drawn layout of the net: its places, bars and arc polylines. */
+interface View {
+  flying: SVGGElement;
+  places: Map<string, { g: SVGGElement; x: number; y: number }>;
+  bars: Map<string, SVGGElement>;
+  arcs: Map<string, Point[]>;
+}
 
-  let marking: Marking = initialMarking(NET);
-  /** Tokens currently drawn inside each place (differs from `marking` mid-firing). */
+function readView(svg: SVGSVGElement): View {
+  const places = new Map<string, { g: SVGGElement; x: number; y: number }>();
+  svg.querySelectorAll<SVGGElement>('[data-place]').forEach((g) =>
+    places.set(g.dataset.place!, { g, x: Number(g.dataset.x), y: Number(g.dataset.y) }));
+  const bars = new Map<string, SVGGElement>();
+  svg.querySelectorAll<SVGGElement>('[data-transition]').forEach((g) => bars.set(g.dataset.transition!, g));
+  const arcs = new Map<string, Point[]>();
+  svg.querySelectorAll<SVGPathElement>('path[data-arc]').forEach((p) =>
+    arcs.set(p.dataset.arc!, (JSON.parse(p.dataset.pts!) as [number, number][]).map(([x, y]) => ({ x, y }))));
+  return { flying: svg.querySelector<SVGGElement>('.flying')!, places, bars, arcs };
+}
+
+function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  return el;
+}
+
+function createAnimator(root: HTMLElement, net: Net, gsap: Gsap): Animator {
+  const views = [...root.querySelectorAll<SVGSVGElement>('svg')].map(readView);
+  let marking: Marking = initialMarking(net);
+  /** Tokens drawn inside each place; differs from `marking` while a firing is in flight. */
   const shown: Record<string, number> = { ...marking };
   let current: Anim | null = null;
   let playing = false;
 
   function renderPlace(id: string) {
-    const g = places.get(id);
-    if (!g) return;
-    const cx = Number(g.dataset.x);
-    const cy = Number(g.dataset.y);
-    const tokens = g.querySelector('.tokens')!;
     const n = shown[id] ?? 0;
     const dots = dotOffsets(n);
-    tokens.replaceChildren(
-      ...(dots
-        ? dots.map((o) => circle(cx + o.x, cy + o.y, 'token'))
-        : [text(cx, cy + 5, String(n))]),
-    );
+    for (const v of views) {
+      const p = v.places.get(id);
+      if (!p) continue;
+      p.g.querySelector('.tokens')!.replaceChildren(
+        ...(dots
+          ? dots.map((o) => svgEl('circle', { cx: p.x + o.x, cy: p.y + o.y, r: TOKEN_R, class: 'token' }))
+          : [Object.assign(svgEl('text', { x: p.x, y: p.y + 5, 'text-anchor': 'middle', class: 'count' }), { textContent: String(n) })]),
+      );
+    }
   }
 
-  function circle(x: number, y: number, cls?: string) {
-    const c = document.createElementNS(SVG_NS, 'circle');
-    c.setAttribute('cx', String(x));
-    c.setAttribute('cy', String(y));
-    c.setAttribute('r', String(TOKEN_R));
-    if (cls) c.setAttribute('class', cls);
-    return c;
-  }
-
-  function text(x: number, y: number, s: string) {
-    const el = document.createElementNS(SVG_NS, 'text');
-    el.setAttribute('x', String(x));
-    el.setAttribute('y', String(y));
-    el.setAttribute('text-anchor', 'middle');
-    el.setAttribute('class', 'count');
-    el.textContent = s;
-    return el;
-  }
-
-  /** Adds a tween to `tl` that moves a fresh dot along `path` start→end. */
-  function travel(tl: ReturnType<Gsap['timeline']>, path: SVGPathElement, at: number, onDone?: () => void) {
-    const len = path.getTotalLength();
-    const start = path.getPointAtLength(0);
-    const dot = circle(start.x, start.y);
+  /** Moves one token along arc `key` in every view, starting at `at`. */
+  function travel(tl: Timeline, key: string, at: number, onDone?: () => void) {
+    const dots = views.map((v) => {
+      const pts = v.arcs.get(key)!;
+      return { v, pts, dot: svgEl('circle', { cx: pts[0]!.x, cy: pts[0]!.y, r: TOKEN_R }) };
+    });
     const proxy = { t: 0 };
-    tl.call(() => { flying.appendChild(dot); }, undefined, at);
+    tl.call(() => dots.forEach(({ v, dot }) => v.flying.appendChild(dot)), undefined, at);
     tl.to(proxy, {
       t: 1,
       duration: TIMING.travel,
-      ease: 'power1.inOut',
+      ease: 'power2.inOut',
       onUpdate: () => {
-        const p = path.getPointAtLength(proxy.t * len);
-        dot.setAttribute('cx', p.x.toFixed(2));
-        dot.setAttribute('cy', p.y.toFixed(2));
+        for (const { pts, dot } of dots) {
+          const p = pointAlong(pts, proxy.t);
+          dot.setAttribute('cx', p.x.toFixed(2));
+          dot.setAttribute('cy', p.y.toFixed(2));
+        }
       },
       onComplete: () => {
-        dot.remove();
+        dots.forEach(({ dot }) => dot.remove());
         onDone?.();
       },
     }, at);
   }
 
+  const setFiring = (tId: string, on: boolean) =>
+    views.forEach((v) => v.bars.get(tId)?.classList.toggle('firing', on));
+
   function step() {
-    const choices = enabled(NET, marking);
+    const choices = enabled(net, marking);
     if (!choices.length) return; // dead marking: stays still (cannot happen for the hero net)
     const tId = choices[Math.floor(Math.random() * choices.length)]!;
-    const next = fire(NET, marking, tId);
-    const bar = transitions.get(tId);
+    const next = fire(net, marking, tId);
     const tl = gsap.timeline({
       paused: !playing,
       onComplete: () => {
@@ -160,33 +168,31 @@ function createAnimator(root: HTMLElement, gsap: Gsap): Animator {
       },
     });
 
-    // 1. Consume: tokens leave the input places and travel to the transition.
-    let lastIn = 0;
-    for (const { place, weight } of preset(NET, tId)) {
+    // 1. Consume: tokens leave the input places toward the transition.
+    let lastStart = 0;
+    for (const { place, weight } of preset(net, tId)) {
       tl.call(() => { shown[place] = (shown[place] ?? 0) - weight; renderPlace(place); }, undefined, 0);
-      const path = arcs.get(`${place}>${tId}`)!;
       for (let k = 0; k < weight; k++) {
-        travel(tl, path, k * TIMING.stagger);
-        lastIn = Math.max(lastIn, k * TIMING.stagger);
+        travel(tl, `${place}>${tId}`, k * TIMING.stagger);
+        lastStart = Math.max(lastStart, k * TIMING.stagger);
       }
     }
-    const fireAt = lastIn + TIMING.travel;
+    const fireAt = lastStart + TIMING.travel;
 
-    // 2. Fire: the bar flashes the accent.
-    tl.call(() => bar?.classList.add('firing'), undefined, fireAt);
+    // 2. Fire: the bar takes the accent.
+    tl.call(() => setFiring(tId, true), undefined, fireAt);
 
     // 3. Produce: new tokens travel from the transition to the output places.
     const outAt = fireAt + TIMING.hold;
-    for (const { place, weight } of postset(NET, tId)) {
-      const path = arcs.get(`${tId}>${place}`)!;
+    for (const { place, weight } of postset(net, tId)) {
       for (let k = 0; k < weight; k++) {
-        travel(tl, path, outAt + k * TIMING.stagger, () => {
+        travel(tl, `${tId}>${place}`, outAt + k * TIMING.stagger, () => {
           shown[place] = (shown[place] ?? 0) + 1;
           renderPlace(place);
         });
       }
     }
-    tl.call(() => bar?.classList.remove('firing'), undefined, outAt + TIMING.travel * 0.5);
+    tl.call(() => setFiring(tId, false), undefined, outAt + TIMING.travel * 0.5);
     current = tl;
   }
 
@@ -204,11 +210,11 @@ function createAnimator(root: HTMLElement, gsap: Gsap): Animator {
       current?.kill();
       current = null;
       playing = false;
-      flying.replaceChildren();
-      transitions.forEach((g) => g.classList.remove('firing'));
-      marking = initialMarking(NET);
+      views.forEach((v) => v.flying.replaceChildren());
+      net.transitions.forEach((tr) => setFiring(tr.id, false));
+      marking = initialMarking(net);
       Object.assign(shown, marking);
-      places.forEach((_, id) => renderPlace(id));
+      net.places.forEach((p) => renderPlace(p.id));
     },
   };
 }

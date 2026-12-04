@@ -1,0 +1,16 @@
+---
+/** The person's public profiles (GitHub, ResearchGate, …) as a plain inline list. */
+import { getProfileLinks } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
+
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const links = getProfileLinks();
+---
+
+{links.length > 0 && (
+  <ul class:list={['inline-list', cls]}>
+    {links.map((l) => <li><a href={l.url} rel="me">{t(lang).links[l.kind]}</a></li>)}
+  </ul>
+)}

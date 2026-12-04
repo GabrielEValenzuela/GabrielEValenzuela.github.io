@@ -1,33 +1,82 @@
 {
-  "$comment": "Producer/consumer with a bounded buffer (N = 3). Coordinates are in SVG user units inside viewBox.",
-  "viewBox": [0, 0, 640, 360],
+  "$comment": "Hero net: producer/consumer with a bounded buffer. `net` is the model (semantics live in src/domain/petri). `labels` and `layouts` are presentation: two hand-authored layouts (wide for desktop, tall for phones), orthogonal arcs routed by src/ui/petri/geometry.ts.",
   "bound": 3,
-  "places": [
-    { "id": "p_prod_idle",  "initial": 1, "x": 120, "y": 72,  "label": { "es": "productor", "en": "producer" },    "labelPos": "above" },
-    { "id": "p_prod_ready", "initial": 0, "x": 120, "y": 288, "label": { "es": "ítem listo", "en": "item ready" }, "labelPos": "below" },
-    { "id": "p_empty",      "initial": 3, "x": 320, "y": 72,  "label": { "es": "vacíos", "en": "empty slots" },    "labelPos": "above" },
-    { "id": "p_full",       "initial": 0, "x": 320, "y": 288, "label": { "es": "llenos", "en": "full slots" },     "labelPos": "below" },
-    { "id": "p_cons_idle",  "initial": 1, "x": 520, "y": 72,  "label": { "es": "consumidor", "en": "consumer" },   "labelPos": "above" },
-    { "id": "p_cons_ready", "initial": 0, "x": 520, "y": 288, "label": { "es": "ítem tomado", "en": "item taken" }, "labelPos": "below" }
-  ],
-  "transitions": [
-    { "id": "t_produce", "x": 48,  "y": 180, "label": { "es": "producir",  "en": "produce" }, "labelPos": "right" },
-    { "id": "t_put",     "x": 220, "y": 180, "label": { "es": "depositar", "en": "put" },     "labelPos": "right" },
-    { "id": "t_take",    "x": 420, "y": 180, "label": { "es": "retirar",   "en": "take" },    "labelPos": "left" },
-    { "id": "t_consume", "x": 592, "y": 180, "label": { "es": "consumir",  "en": "consume" }, "labelPos": "left" }
-  ],
-  "arcs": [
-    { "from": "p_prod_idle",  "to": "t_produce" },
-    { "from": "t_produce",    "to": "p_prod_ready" },
-    { "from": "p_prod_ready", "to": "t_put" },
-    { "from": "p_empty",      "to": "t_put" },
-    { "from": "t_put",        "to": "p_prod_idle" },
-    { "from": "t_put",        "to": "p_full" },
-    { "from": "p_full",       "to": "t_take" },
-    { "from": "p_cons_idle",  "to": "t_take" },
-    { "from": "t_take",       "to": "p_empty" },
-    { "from": "t_take",       "to": "p_cons_ready" },
-    { "from": "p_cons_ready", "to": "t_consume" },
-    { "from": "t_consume",    "to": "p_cons_idle" }
-  ]
+  "net": {
+    "places": [
+      { "id": "p_prod_idle", "initial": 1 },
+      { "id": "p_prod_ready", "initial": 0 },
+      { "id": "p_empty", "initial": 3 },
+      { "id": "p_full", "initial": 0 },
+      { "id": "p_cons_idle", "initial": 1 },
+      { "id": "p_cons_ready", "initial": 0 }
+    ],
+    "transitions": [
+      { "id": "t_produce" },
+      { "id": "t_put" },
+      { "id": "t_take" },
+      { "id": "t_consume" }
+    ],
+    "arcs": [
+      { "from": "p_prod_idle", "to": "t_produce" },
+      { "from": "t_produce", "to": "p_prod_ready" },
+      { "from": "p_prod_ready", "to": "t_put" },
+      { "from": "p_empty", "to": "t_put" },
+      { "from": "t_put", "to": "p_prod_idle" },
+      { "from": "t_put", "to": "p_full" },
+      { "from": "p_full", "to": "t_take" },
+      { "from": "p_cons_idle", "to": "t_take" },
+      { "from": "t_take", "to": "p_empty" },
+      { "from": "t_take", "to": "p_cons_ready" },
+      { "from": "p_cons_ready", "to": "t_consume" },
+      { "from": "t_consume", "to": "p_cons_idle" }
+    ]
+  },
+  "labels": {
+    "p_prod_idle": { "es": "productor", "en": "producer" },
+    "p_prod_ready": { "es": "ítem listo", "en": "item ready" },
+    "p_empty": { "es": "vacíos", "en": "empty" },
+    "p_full": { "es": "llenos", "en": "full" },
+    "p_cons_idle": { "es": "consumidor", "en": "consumer" },
+    "p_cons_ready": { "es": "ítem tomado", "en": "item taken" },
+    "t_produce": { "es": "producir", "en": "produce" },
+    "t_put": { "es": "depositar", "en": "put" },
+    "t_take": { "es": "retirar", "en": "take" },
+    "t_consume": { "es": "consumir", "en": "consume" }
+  },
+  "layouts": {
+    "wide": {
+      "viewBox": [-72, 16, 784, 328],
+      "bars": "horizontal",
+      "fontSize": 16,
+      "nodes": {
+        "p_prod_idle":  { "x": 120, "y": 72,  "label": "above" },
+        "p_prod_ready": { "x": 120, "y": 288, "label": "below" },
+        "p_empty":      { "x": 320, "y": 72,  "label": "above" },
+        "p_full":       { "x": 320, "y": 288, "label": "below" },
+        "p_cons_idle":  { "x": 520, "y": 72,  "label": "above" },
+        "p_cons_ready": { "x": 520, "y": 288, "label": "below" },
+        "t_produce":    { "x": 40,  "y": 180, "label": "left" },
+        "t_put":        { "x": 210, "y": 180, "label": "right" },
+        "t_take":       { "x": 430, "y": 180, "label": "left" },
+        "t_consume":    { "x": 600, "y": 180, "label": "right" }
+      }
+    },
+    "tall": {
+      "viewBox": [-64, -24, 488, 548],
+      "bars": "vertical",
+      "fontSize": 15,
+      "nodes": {
+        "p_prod_idle":  { "x": 72,  "y": 100, "label": "left" },
+        "p_prod_ready": { "x": 288, "y": 100, "label": "right" },
+        "p_empty":      { "x": 72,  "y": 250, "label": "left" },
+        "p_full":       { "x": 288, "y": 250, "label": "right" },
+        "p_cons_idle":  { "x": 72,  "y": 400, "label": "left" },
+        "p_cons_ready": { "x": 288, "y": 400, "label": "right" },
+        "t_produce":    { "x": 180, "y": 28,  "label": "above" },
+        "t_put":        { "x": 180, "y": 175, "label": "below" },
+        "t_take":       { "x": 180, "y": 325, "label": "above" },
+        "t_consume":    { "x": 180, "y": 472, "label": "below" }
+      }
+    }
+  }
 }

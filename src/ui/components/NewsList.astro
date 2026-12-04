@@ -1,34 +1,23 @@
 ---
-import { formatDate, isLink, isTodo, type Lang, type NewsItem } from '../lib/data';
-import { routes, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../../domain/shared/i18n';
+import type { NewsItem } from '../../domain/academic/news';
+import { formatDate } from '../format';
+import { hrefOf } from '../i18n/routes';
+import Text from './Text.astro';
 
-interface Props { lang: Lang; items: NewsItem[] }
+interface Props { lang: Lang; items: readonly NewsItem[] }
 const { lang, items } = Astro.props;
-
-/** `link` may be a route key (e.g. "research") or an absolute URL. */
-const resolve = (link?: string): string | null => {
-  if (!link) return null;
-  if (link in routes) return routes[link as RouteKey][lang];
-  return isLink(link) ? link : null;
-};
-const more = lang === 'es' ? 'Ver más' : 'Read more';
 ---
 
-<ul class="index-list news">
-  {items.map((n) => {
-    const href = resolve(n.link);
-    return (
-      <li>
-        <time class="idx" datetime={n.date}>{formatDate(n.date, lang)}</time>
-        <p>
-          {isTodo(n[lang]) ? <span class="todo">{n[lang]}</span> : n[lang]}
-          {href && <> <a href={href} class="mono more">{more}<span aria-hidden="true"> →</span></a></>}
-        </p>
-      </li>
-    );
-  })}
+<ul class="index-list">
+  {items.map((n) => (
+    <li>
+      <time class="idx" datetime={n.date}>{formatDate(n.date, lang)}</time>
+      <p>
+        {n.ref
+          ? <a href={hrefOf(n.ref, lang)}><Text value={n.text[lang]} /></a>
+          : <Text value={n.text[lang]} />}
+      </p>
+    </li>
+  ))}
 </ul>
-
-<style>
-  .more { white-space: nowrap; margin-left: 0.25em; color: var(--muted); }
-</style>

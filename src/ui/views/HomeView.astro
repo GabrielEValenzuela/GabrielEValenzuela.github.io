@@ -1,92 +1,118 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PetriHero from '../PetriHero.astro';
-import NewsList from '../NewsList.astro';
-import { isTodo, news, profile, type Lang } from '../../lib/data';
-import { personJsonLd } from '../../lib/seo';
-import { routes, type RouteKey } from '../../i18n/routes';
-import { t } from '../../i18n/ui';
+/**
+ * Home: answers, in order, what each visitor comes for (see PRODUCT.md):
+ * who this is and how to reach them (hero + one primary action), what is
+ * taught (students), what is being researched (peers), what is new.
+ */
+import Base from '../layouts/Base.astro';
+import PetriFigure from '../petri/PetriFigure.astro';
+import NewsList from '../components/NewsList.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import Text from '../components/Text.astro';
+import { getCourses, getLatestNews, getProfile, getResearch } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { personJsonLd } from '../seo';
+import { routes } from '../i18n/routes';
+import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const quick: RouteKey[] = ['research', 'publications', 'teaching', 'students', 'cv'];
-const jsonLd = personJsonLd(lang, new URL(routes.home[lang], Astro.site).href);
+const profile = getProfile();
+const courses = getCourses();
+const { main: project } = getResearch();
+const news = getLatestNews();
+const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site).href);
 ---
 
-<Base lang={lang} route="home" jsonLd={jsonLd}>
+<Base lang={lang} section="home" jsonLd={jsonLd}>
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="intro">
-      <p class="label">
-        {profile.affiliations.map((a, i) => <>{i > 0 && ' · '}{a.short}</>)}
-      </p>
       <h1 id="hero-title">{profile.name}</h1>
+      <p class="headline">{profile.headline[lang]}</p>
+      <div class="actions">
+        {profile.email && <a class="button" href={`mailto:${profile.email}`}>{s.hero.primary}</a>}
+        <a class="button-quiet" href={routes.cv[lang]}>{s.hero.cv}</a>
+        <ProfileLinks lang={lang} class="hero-links" />
+      </div>
       <ul class="roles">
-        {profile.roles.map((r) => <li>{isTodo(r[lang]) ? <span class="todo">{r[lang]}</span> : r[lang]}</li>)}
+        {profile.roles.map((r) => <li><Text value={r[lang]} /></li>)}
       </ul>
-      <p class="bio">{profile.bio[lang]}</p>
-      <p class="contact mono">
-        {s.writeMe}{' '}
-        {isTodo(profile.email)
-          ? <span class="todo">{profile.email}</span>
-          : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
-      </p>
     </div>
     <div class="net">
-      <PetriHero lang={lang} />
+      <PetriFigure lang={lang} />
     </div>
   </section>
 
-  <section class="wrap section with-index" aria-labelledby="news-title">
-    <header><h2 id="news-title">{s.latestNews}</h2></header>
-    <NewsList lang={lang} items={news.slice(0, 5)} />
+  <section class="wrap section with-index" aria-labelledby="courses">
+    <header><h2 id="courses">{s.home.courses}</h2></header>
+    <div>
+      <ul class="index-list">
+        {courses.map((c) => (
+          <li>
+            <span class="idx"><Text value={c.code} /></span>
+            <div>
+              <h3>{c.url ? <a href={c.url}>{c.name[lang]}</a> : c.name[lang]}</h3>
+              <p class="muted">{c.role[lang]}, {c.institution}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href={routes.teaching[lang]}>{s.home.allTeaching}</a></p>
+    </div>
   </section>
 
-  <section class="wrap section with-index" aria-labelledby="explore-title">
-    <header><h2 id="explore-title">{s.explore}</h2></header>
-    <ul class="index-list">
-      {quick.map((k) => (
-        <li>
-          <span class="idx">{routes[k][lang]}</span>
-          <span><a href={routes[k][lang]} class="quick">{s.nav[k]}</a> <span class="muted">· {s.quick[k as keyof typeof s.quick]}</span></span>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {project && (
+    <section class="wrap section with-index" aria-labelledby="research">
+      <header><h2 id="research">{s.home.research}</h2></header>
+      <div class="prose">
+        <h3 class="project">{project.title[lang]}</h3>
+        <p>{project.summary[lang]}</p>
+        <p class="more"><a href={routes.research[lang]}>{s.home.moreResearch}</a></p>
+      </div>
+    </section>
+  )}
 
-  <section class="wrap section with-index" aria-labelledby="interests-title">
-    <header><h2 id="interests-title">{s.interests}</h2></header>
-    <ul class="index-list">
-      {profile.interests.map((it, i) => (
-        <li><span class="idx">{String(i + 1).padStart(2, '0')}</span><span>{it[lang]}</span></li>
-      ))}
-    </ul>
-  </section>
+  {news.length > 0 && (
+    <section class="wrap section with-index" aria-labelledby="news">
+      <header><h2 id="news">{s.home.news}</h2></header>
+      <NewsList lang={lang} items={news} />
+    </section>
+  )}
 </Base>
 
 <style>
   .hero {
     display: grid;
     gap: var(--space-l);
-    padding-block: var(--space-xl) 0;
+    padding-block: var(--space-xl) var(--space-l);
     align-items: center;
   }
   @media (min-width: 60rem) {
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-xl); }
+    .hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-xl); }
   }
-  .intro .label { margin-bottom: var(--space-m); }
-  .roles {
-    margin-top: var(--space-m);
-    font-family: var(--font-display);
+  .headline {
+    margin-block-start: var(--space-m);
     font-size: var(--step-1);
-    line-height: 1.35;
+    line-height: 1.45;
+    max-width: 34ch;
+    text-wrap: pretty;
   }
-  .roles li + li { margin-top: var(--space-2xs); }
-  .bio {
-    margin-top: var(--space-m);
-    max-width: 58ch;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    margin-block-start: var(--space-l);
   }
-  .contact { margin-top: var(--space-m); color: var(--muted); }
+  .actions :global(.hero-links) { font-size: var(--step--1); }
+  .roles {
+    margin-block-start: var(--space-l);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .roles li + li { margin-block-start: var(--space-2xs); }
   .net { min-width: 0; }
-  .quick { font-family: var(--font-display); font-size: var(--step-1); }
+  .project { font-size: var(--step-2); margin-block-end: var(--space-s); }
+  .more { margin-block-start: var(--space-m); }
 </style>

@@ -1,29 +1,34 @@
-# Single source of truth for identity, affiliations and links.
-# Anything marked TODO: is a placeholder you must fill in.
+# Identity, affiliations and public profiles. Validated by src/infrastructure/content/schemas.ts.
+# Anything marked TODO: is a placeholder you must fill in. Placeholder links are hidden on the site.
 name: Gabriel E. Valenzuela
 short: Gabi
-photo: /photo-placeholder.svg   # TODO: replace with a real photo in public/ (square, ≥ 480px)
-email: "TODO: correo@unc.edu.ar"
+# One sentence for the home hero: what you do and for whom.
+headline:
+  es: Enseño Algoritmos y Sistemas Operativos en la FCEFyN–UNC y desarrollo PetriNet Studio, una plataforma para modelar, simular y analizar Redes de Petri.
+  en: I teach Algorithms and Operating Systems at FCEFyN–UNC and build PetriNet Studio, a platform to model, simulate and analyze Petri nets.
+email: gabriel.valenzuela@unc.edu.ar
+photo: "TODO: /foto.jpg (cuadrada, ≥ 480px, en public/)"
 roles:
   - es: Profesor Asistente, FCEFyN–UNC
     en: Assistant Professor, FCEFyN–UNC
-  - es: Maestrando en Ingeniería de Software, UNLP
-    en: MSc student in Software Engineering, UNLP
-  - es: "Estudiante de la Especialización en Inteligencia Artificial (TODO: institución)"
-    en: "Student, Specialization in Artificial Intelligence (TODO: institution)"
+  - es: Maestría en Ingeniería de Software, UNLP (en curso)
+    en: MSc in Software Engineering, UNLP (in progress)
+  - es: "Especialización en Inteligencia Artificial, TODO: institución (en curso)"
+    en: "Specialization in Artificial Intelligence, TODO: institution (in progress)"
 affiliations:
-  - name: Facultad de Ciencias Exactas, Físicas y Naturales — Universidad Nacional de Córdoba
+  - name: Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba
     short: FCEFyN–UNC
     url: https://fcefyn.unc.edu.ar
-  - name: Facultad de Informática — Universidad Nacional de La Plata
+  - name: Facultad de Informática, Universidad Nacional de La Plata
     short: UNLP
     url: https://info.unlp.edu.ar
-  - name: "LAC — TODO: nombre completo del laboratorio"
+  - name: "LAC (TODO: nombre completo del laboratorio)"
     short: LAC
     url: "TODO:"
 links:
-  github: "TODO:"
-  orcid: "TODO:"
+  github: https://github.com/GabrielEValenzuela
+  researchgate: https://www.researchgate.net/profile/Gabriel-Valenzuela-2
+  orcid: "TODO: https://orcid.org/0000-…"
   scholar: "TODO:"
   linkedin: "TODO:"
 bio:

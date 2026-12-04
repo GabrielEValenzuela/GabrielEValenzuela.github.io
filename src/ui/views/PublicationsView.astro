@@ -1,43 +1,51 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../PageHead.astro';
-import { publications, publicationsByYear, type Lang } from '../../lib/data';
-import { t } from '../../i18n/ui';
-import { routes } from '../../i18n/routes';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getProfile, getPublicationsByYear } from '../../application/queries';
+import { publicationHref } from '../../domain/academic/publication';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const href = (e: (typeof publications)[number]) => (e.doi ? `https://doi.org/${e.doi}` : e.url);
+const groups = getPublicationsByYear();
+const researchgate = getProfile().links.researchgate;
 ---
 
-<Base lang={lang} route="publications" title={s.nav.publications}>
-  <PageHead title={s.nav.publications} />
-  {publications.length === 0 && (
-    <section class="wrap section"><p class="prose muted">{s.noPubs} {s.noPubsMore} <a href={routes.research[lang]}>{s.nav.research}</a>.</p></section>
-  )}
-  {publicationsByYear.map((g) => (
+<Base lang={lang} section="publications" title={s.nav.publications}>
+  <PageHeader title={s.nav.publications}>
+    {researchgate && (
+      <p class="intro">
+        {groups.length === 0 && <>{s.publications.empty} </>}
+        {s.publications.elsewhere} <a href={researchgate}>ResearchGate</a>.
+      </p>
+    )}
+  </PageHeader>
+
+  {groups.map((g) => (
     <section class="wrap section with-index" aria-labelledby={`y-${g.year ?? 'nd'}`}>
-      <header><h2 id={`y-${g.year ?? 'nd'}`} class="year">{g.year ?? s.undated}</h2></header>
+      <header><h2 id={`y-${g.year ?? 'nd'}`} class="data">{g.year ?? s.publications.undated}</h2></header>
       <ol class="index-list">
-        {g.entries.map((e) => (
-          <li>
-            <span class="idx">{e.type}</span>
-            <div>
-              <p class="title">{href(e) ? <a href={href(e)}>{e.title}</a> : e.title}</p>
-              <p class="muted">{e.authors.join(', ')}</p>
-              {e.venue && <p class="muted venue">{e.venue}</p>}
-              {e.doi && <p class="mono muted">doi:{e.doi}</p>}
-            </div>
-          </li>
-        ))}
+        {g.items.map((p) => {
+          const href = publicationHref(p);
+          return (
+            <li>
+              <span class="idx">{p.type}</span>
+              <div>
+                <p class="title">{href ? <a href={href}>{p.title}</a> : p.title}</p>
+                <p class="muted">{p.authors.join(', ')}</p>
+                {p.venue && <p class="muted venue">{p.venue}</p>}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   ))}
 </Base>
 
 <style>
-  .year { font-family: var(--font-mono); font-weight: 400; }
   .title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
   .venue { font-style: italic; }
 </style>

@@ -1,42 +1,47 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Val from '../Val.astro';
-import '../../styles/print.css';
-import { cv, isLink, isTodo, profile, type Lang } from '../../lib/data';
-import { t } from '../../i18n/ui';
+import Base from '../layouts/Base.astro';
+import '../styles/print.css';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import Text from '../components/Text.astro';
+import { getCv, getProfile } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const linkLabels: Record<string, string> = { github: 'GitHub', orcid: 'ORCID', scholar: 'Scholar', linkedin: 'LinkedIn' };
-const links = Object.entries(profile.links).filter(([, u]) => isLink(u));
+const profile = getProfile();
 ---
 
-<Base lang={lang} route="cv" title="CV">
-  <header class="wrap page-head cv-head">
-    <div class="who">
-      <span class="label">Curriculum vitae</span>
+<Base lang={lang} section="cv" title="CV">
+  <header class="wrap page-header cv-head">
+    <div>
       <h1>{profile.name}</h1>
-      <ul class="roles">{profile.roles.map((r) => <li><Val v={r[lang]} /></li>)}</ul>
-      <p class="mono contact">
-        {isTodo(profile.email) ? <span class="todo">{profile.email}</span> : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
-        {links.map(([k, u]) => <> · <a href={u}>{linkLabels[k]}</a></>)}
-      </p>
+      <ul class="roles muted">{profile.roles.map((r) => <li><Text value={r[lang]} /></li>)}</ul>
+      <div class="contact">
+        {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+        <ProfileLinks lang={lang} />
+      </div>
     </div>
-    <button type="button" class="print-btn mono no-print" onclick="window.print()">{s.print}</button>
+    <button type="button" class="button-quiet no-print" onclick="window.print()">{s.cv.print}</button>
   </header>
 
-  {cv.sections.map((sec) => (
+  <section class="wrap section with-index cv-section" aria-labelledby="cv-about">
+    <header><h2 id="cv-about">{s.cv.about}</h2></header>
+    <p class="prose">{profile.bio[lang]}</p>
+  </section>
+
+  {getCv().map((sec) => (
     <section class="wrap section with-index cv-section" aria-labelledby={`cv-${sec.id}`}>
       <header><h2 id={`cv-${sec.id}`}>{sec.title[lang]}</h2></header>
       <ul class="index-list">
-        {sec.items.map((it) => (
+        {sec.entries.map((e) => (
           <li>
-            <span class="idx"><Val v={it.when} /></span>
+            <span class="idx"><Text value={e.when} /></span>
             <div>
-              <h3><Val v={it.title[lang]} /></h3>
-              {it.where && <p class="muted"><Val v={it.where} /></p>}
-              {it.detail && <p class="detail">{it.detail[lang]}</p>}
+              <h3><Text value={e.title[lang]} /></h3>
+              {e.where && <p class="muted"><Text value={e.where} /></p>}
+              {e.detail && <p class="detail">{e.detail[lang]}</p>}
             </div>
           </li>
         ))}
@@ -53,21 +58,13 @@ const links = Object.entries(profile.links).filter(([, u]) => isLink(u));
     align-items: flex-end;
     gap: var(--space-m);
   }
-  .roles { margin-top: var(--space-s); color: var(--muted); }
-  .contact { margin-top: var(--space-s); }
-  .detail { margin-top: var(--space-2xs); }
-  .cv-section { padding-top: var(--space-l); }
-  .print-btn {
-    font: inherit;
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    padding: var(--space-xs) var(--space-m);
-    min-height: 44px;
-    cursor: pointer;
-    transition: border-color var(--ease), color var(--ease);
+  .roles { margin-block-start: var(--space-s); }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    margin-block-start: var(--space-s);
   }
-  .print-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .detail { margin-block-start: var(--space-2xs); }
+  .cv-section { padding-block-start: var(--space-l); }
 </style>

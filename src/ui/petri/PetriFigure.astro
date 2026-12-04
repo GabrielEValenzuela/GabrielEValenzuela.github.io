@@ -1,160 +1,149 @@
 ---
 /**
- * Hero Petri net, drawn at build time from src/data/petri-hero.json with the
- * initial marking. Without JS (or with reduced motion) this static SVG is the
- * final result. src/scripts/petri-anim.ts animates it when motion is allowed.
+ * Hero Petri net, drawn at build time with the initial marking: two layouts
+ * (wide for desktop, tall for phones), CSS shows one. Without JS, or under
+ * reduced motion, this static drawing is the final result; ./animate.ts
+ * brings it to life otherwise.
  */
-import net from '../data/petri-hero.json';
-import { initialMarking, type Net } from '../lib/petri';
-import { arcEndpoints, BAR_H, BAR_W, dotOffsets, PLACE_R, r1, TOKEN_R } from '../lib/petri-geometry';
-import type { Lang } from '../lib/data';
-import { t } from '../i18n/ui';
+import { getHeroNet } from '../../application/queries';
+import { initialMarking } from '../../domain/petri/net';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
+import {
+  barSize, dotOffsets, labelPlacement, PLACE_R, routeArcs, TOKEN_R,
+} from './geometry';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const s = t(lang);
+const s = t(lang).petri;
+const hero = getHeroNet();
+const m0 = initialMarking(hero.net);
+const placeIds = new Set(hero.net.places.map((p) => p.id));
+const isPlace = (id: string) => placeIds.has(id);
 
-const m0 = initialMarking(net as Net);
-const placeIds = new Set(net.places.map((p) => p.id));
-const nodes = new Map([...net.places, ...net.transitions].map((n) => [n.id, n]));
-const [vx, vy, vw, vh] = net.viewBox;
-
-const arcs = net.arcs.map((arc) => {
-  const from = nodes.get(arc.from)!;
-  const to = nodes.get(arc.to)!;
-  const { a, b } = arcEndpoints(from, to, placeIds.has(arc.from));
-  const weight = (arc as { weight?: number }).weight ?? 1;
-  return {
-    ...arc,
-    weight,
-    d: `M${r1(a.x)} ${r1(a.y)} L${r1(b.x)} ${r1(b.y)}`,
-    mid: { x: r1((a.x + b.x) / 2), y: r1((a.y + b.y) / 2) },
+const views = (['wide', 'tall'] as const).map((name) => {
+  const layout = hero.layouts[name];
+  const bar = barSize(layout.bars);
+  const arcs = routeArcs(hero.net.arcs, layout.nodes, isPlace, layout.bars);
+  const label = (id: string) => {
+    const extent = isPlace(id) ? { w: PLACE_R * 2, h: PLACE_R * 2 } : bar;
+    return { ...labelPlacement(layout.nodes[id]!, extent, layout.fontSize), text: hero.labels[id]![lang] };
   };
+  return { name, layout, bar, arcs, label, id: `petri-${name}-${lang}` };
 });
 
-const placeLabelY = (p: { y: number; labelPos: string }) =>
-  p.labelPos === 'above' ? p.y - PLACE_R - 10 : p.y + PLACE_R + 20;
-const bufferPlaces = net.places.filter((p) => p.id === 'p_empty' || p.id === 'p_full');
-const bufferX = bufferPlaces[0]?.x ?? vw / 2;
-const bufferY = bufferPlaces.length === 2 ? (bufferPlaces[0]!.y + bufferPlaces[1]!.y) / 2 : vh / 2;
+/** The model the client animates (no layout: it reads arc points from the DOM). */
+const model = JSON.stringify(hero.net);
 ---
 
 <figure class="petri" data-petri tabindex="0" data-state="static">
-  <svg
-    viewBox={`${vx} ${vy} ${vw} ${vh}`}
-    role="img"
-    aria-label={s.petri.aria(net.bound)}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <marker id="petri-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9"
-        markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
-      </marker>
-    </defs>
+  {views.map((v) => (
+    <svg
+      class={`layout-${v.name}`}
+      viewBox={v.layout.viewBox.join(' ')}
+      role="img"
+      aria-labelledby={`${v.id}-title ${v.id}-desc`}
+      xmlns="http://www.w3.org/2000/svg"
+      style={`--pn-font: ${v.layout.fontSize}px`}
+    >
+      <title id={`${v.id}-title`}>{s.title}</title>
+      <desc id={`${v.id}-desc`}>{s.desc(hero.bound)}</desc>
+      <defs>
+        <marker id={`${v.id}-arrow`} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9"
+          markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+        </marker>
+      </defs>
 
-    <g class="arcs">
-      {arcs.map((a) => (
-        <>
-          <path d={a.d} class="arc" data-from={a.from} data-to={a.to} marker-end="url(#petri-arrow)" />
-          {a.weight > 1 && <text x={a.mid.x + 6} y={a.mid.y - 6} class="pn-label pn-weight">{a.weight}</text>}
-        </>
-      ))}
-    </g>
+      <g class="arcs">
+        {v.arcs.map((a) => (
+          <path d={a.d} class="arc" data-arc={`${a.from}>${a.to}`}
+            data-pts={JSON.stringify(a.points.map((p) => [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]))}
+            marker-end={`url(#${v.id}-arrow)`} />
+        ))}
+      </g>
 
-    <text x={bufferX} y={bufferY - 4} class="pn-note" text-anchor="middle">buffer</text>
-    <text x={bufferX} y={bufferY + 14} class="pn-note" text-anchor="middle">N = {net.bound}</text>
-
-    <g class="transitions">
-      {net.transitions.map((tr) => (
-        <g data-transition={tr.id}>
-          <rect class="bar" x={tr.x - BAR_W / 2} y={tr.y - BAR_H / 2} width={BAR_W} height={BAR_H} />
-          <text class="pn-label" x={tr.x} y={tr.y + BAR_H / 2 + 22} text-anchor="middle">{tr.label[lang]}</text>
-        </g>
-      ))}
-    </g>
-
-    <g class="places">
-      {net.places.map((p) => {
-        const n = m0[p.id] ?? 0;
-        const dots = dotOffsets(n);
-        return (
-          <g data-place={p.id} data-x={p.x} data-y={p.y}>
-            <circle class="place" cx={p.x} cy={p.y} r={PLACE_R} />
-            <g class="tokens">
-              {dots
-                ? dots.map((o) => <circle class="token" cx={p.x + o.x} cy={p.y + o.y} r={TOKEN_R} />)
-                : <text class="count" x={p.x} y={p.y + 5} text-anchor="middle">{n}</text>}
+      <g class="transitions">
+        {hero.net.transitions.map((tr) => {
+          const n = v.layout.nodes[tr.id]!;
+          const l = v.label(tr.id);
+          return (
+            <g data-transition={tr.id}>
+              <rect class="bar" x={n.x - v.bar.w / 2} y={n.y - v.bar.h / 2} width={v.bar.w} height={v.bar.h} />
+              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>
             </g>
-            <text class="pn-label" x={p.x} y={placeLabelY(p)} text-anchor="middle">{p.label[lang]}</text>
-          </g>
-        );
-      })}
-    </g>
+          );
+        })}
+      </g>
 
-    <g class="flying" aria-hidden="true"></g>
-  </svg>
-  <figcaption class="mono muted">
-    {s.petri.caption}
-    <span class="paused" aria-hidden="true">{lang === 'es' ? '· en pausa' : '· paused'}</span>
+      <g class="places">
+        {hero.net.places.map((p) => {
+          const n = v.layout.nodes[p.id]!;
+          const k = m0[p.id] ?? 0;
+          const dots = dotOffsets(k);
+          const l = v.label(p.id);
+          return (
+            <g data-place={p.id} data-x={n.x} data-y={n.y}>
+              <circle class="place" cx={n.x} cy={n.y} r={PLACE_R} />
+              <g class="tokens">
+                {dots
+                  ? dots.map((o) => <circle class="token" cx={n.x + o.x} cy={n.y + o.y} r={TOKEN_R} />)
+                  : <text class="count" x={n.x} y={n.y + 5} text-anchor="middle">{k}</text>}
+              </g>
+              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>
+            </g>
+          );
+        })}
+      </g>
+
+      <g class="flying" aria-hidden="true"></g>
+    </svg>
+  ))}
+  <figcaption>
+    {s.caption}
+    <span class="paused" aria-hidden="true">{lang === 'es' ? 'En pausa.' : 'Paused.'}</span>
   </figcaption>
+  <script type="application/json" data-petri-model set:html={model} />
 </figure>
 
 <script>
-  import { startPetri } from '../scripts/petri-anim';
+  import { startPetri } from './animate';
   document.querySelectorAll<HTMLElement>('[data-petri]').forEach((el) => startPetri(el));
 </script>
 
 <style>
-  .petri {
-    margin: 0;
-    color: var(--ink);
-  }
-  .petri:focus-visible { outline-offset: 6px; }
+  .petri { margin: 0; color: var(--ink); }
+  .petri:focus-visible { outline-offset: 8px; }
   svg { width: 100%; height: auto; overflow: visible; }
-  .arc {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
+  .layout-tall { display: none; max-width: 26rem; margin-inline: auto; }
+  @media (max-width: 40rem) {
+    .layout-wide { display: none; }
+    .layout-tall { display: block; }
   }
-  .arrowhead { fill: currentColor; }
-  .place {
-    fill: var(--paper);
-    stroke: currentColor;
-    stroke-width: 1.6;
-  }
+  .arc { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .arrowhead { fill: var(--muted); }
+  .place { fill: var(--paper); stroke: currentColor; stroke-width: 1.75; }
+  .bar { fill: currentColor; transition: fill 120ms ease-out; }
   :global(.petri .token),
   :global(.petri .flying circle) { fill: currentColor; }
-  :global(.petri .count) {
-    fill: currentColor;
-    font: 600 16px var(--font-mono);
-  }
-  .bar {
-    fill: currentColor;
-    transition: fill 120ms;
-  }
+  :global(.petri .count) { fill: currentColor; font: 600 16px var(--font-mono); font-variant-numeric: tabular-nums; }
   :global(.petri [data-transition].firing .bar) { fill: var(--accent); }
-  .pn-label, .pn-note {
+  .pn-label {
     fill: var(--muted);
-    font: 400 13px var(--font-mono);
-    /* paper-colored halo keeps labels legible where they approach arcs */
+    font-family: var(--font-body);
+    font-size: var(--pn-font);
+    /* paper-coloured halo keeps labels legible where they approach arcs */
     paint-order: stroke;
     stroke: var(--paper);
     stroke-width: 5px;
     stroke-linejoin: round;
   }
-  .pn-note { font-size: 12px; letter-spacing: 0.04em; }
-  /* The SVG scales down ~45% on phones: enlarge labels (user units) to stay ≥ 10px. */
-  @media (max-width: 40rem) {
-    .pn-label { font-size: 19px; }
-    .pn-note { font-size: 17px; }
-    .arc { stroke-width: 2; }
-    .place { stroke-width: 2.2; }
-  }
   figcaption {
-    margin-top: var(--space-s);
+    margin-block-start: var(--space-s);
     max-width: 52ch;
+    font-size: var(--step--1);
+    color: var(--muted);
   }
-  .paused { visibility: hidden; color: var(--accent); }
+  .paused { visibility: hidden; color: var(--ink); font-weight: 600; }
   .petri[data-state='paused'] .paused { visibility: visible; }
 </style>

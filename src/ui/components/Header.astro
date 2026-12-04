@@ -1,32 +1,30 @@
 ---
-import { profile, type Lang } from '../lib/data';
-import { navOrder, otherLang, routes, htmlLang, type RouteKey } from '../i18n/routes';
-import { t } from '../i18n/ui';
+import { getProfile } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import type { Section } from '../../domain/shared/content';
+import { NAV, otherLang, routes, htmlLang } from '../i18n/routes';
+import { t } from '../i18n/strings';
 
-interface Props { lang: Lang; route: RouteKey }
-const { lang, route } = Astro.props;
+interface Props { lang: Lang; section: Section }
+const { lang, section } = Astro.props;
 const s = t(lang);
 const other = otherLang(lang);
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href={routes.home[lang]}>
-      <span class="brand-name">{profile.name}</span>
+    <a class="brand" href={routes.home[lang]} aria-current={section === 'home' ? 'page' : undefined}>
+      {getProfile().name}
     </a>
     <nav aria-label={s.navLabel}>
       <ul>
-        {
-          navOrder.map((key) => (
-            <li>
-              <a href={routes[key][lang]} aria-current={key === route ? 'page' : undefined}>
-                {s.nav[key]}
-              </a>
-            </li>
-          ))
-        }
+        {NAV.map((key) => (
+          <li>
+            <a href={routes[key][lang]} aria-current={key === section ? 'page' : undefined}>{s.nav[key]}</a>
+          </li>
+        ))}
         <li class="lang">
-          <a href={routes[route][other]} hreflang={htmlLang[other]} lang={htmlLang[other]}>
+          <a href={routes[section][other]} hreflang={htmlLang[other]} lang={htmlLang[other]}>
             <span class="visually-hidden">{s.switchTo}</span>
             <span aria-hidden="true">{s.switchShort}</span>
           </a>
@@ -37,9 +35,7 @@ const other = otherLang(lang);
 </header>
 
 <style>
-  .site-header {
-    border-bottom: var(--hairline);
-  }
+  .site-header { border-block-end: var(--hairline); }
   .bar {
     display: flex;
     flex-wrap: wrap;
@@ -55,19 +51,16 @@ const other = otherLang(lang);
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.2;
-    padding-block: 0.15em;
   }
   ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-m);
-    font-family: var(--font-mono);
     font-size: var(--step--1);
   }
   nav a {
     display: inline-block;
-    padding-block: 0.35rem;
-    min-height: 24px;
+    padding-block: 0.4rem;
     text-decoration: none;
     color: var(--muted);
   }
@@ -80,8 +73,8 @@ const other = otherLang(lang);
     text-underline-offset: 0.45em;
   }
   .lang {
-    padding-left: var(--space-m);
-    border-left: var(--hairline);
+    padding-inline-start: var(--space-m);
+    border-inline-start: var(--hairline);
   }
-  .lang a { color: var(--ink); }
+  .lang a { color: var(--ink); font-weight: 600; }
 </style>

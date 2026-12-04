@@ -1,8 +1,8 @@
-# Sections render in order. Each item: when, title {es,en}, where, detail {es,en}?
+# Sections render in order. Each entry: when, title {es,en}, where, detail {es,en} (optional).
 sections:
   - id: education
     title: { es: Formación, en: Education }
-    items:
+    entries:
       - when: "TODO: año–en curso"
         title: { es: Maestría en Ingeniería de Software, en: MSc in Software Engineering }
         where: Facultad de Informática, UNLP
@@ -17,7 +17,7 @@ sections:
         where: "TODO: institución"
   - id: positions
     title: { es: Cargos docentes, en: Academic positions }
-    items:
+    entries:
       - when: "TODO: año–presente"
         title: { es: Profesor Asistente, en: Assistant Professor }
         where: FCEFyN–UNC
@@ -26,13 +26,13 @@ sections:
           en: Algorithms and Data Structures; Operating Systems I.
   - id: research
     title: { es: Investigación, en: Research }
-    items:
+    entries:
       - when: "TODO: año–presente"
         title: { es: PetriNet Studio (tesis de maestría), en: PetriNet Studio (MSc thesis) }
         where: LAC
   - id: skills
     title: { es: Herramientas, en: Skills }
-    items:
+    entries:
       - when: ""
         title: { es: "TODO: lenguajes, plataformas, herramientas", en: "TODO: languages, platforms, tools" }
         where: ""

@@ -21,7 +21,7 @@
   h1 { font-size: 22pt; }
   h2 { font-size: 13pt !important; }
   h3 { font-size: 11pt; }
-  .page-head { padding-top: 0; }
+  .page-header { padding-top: 0; }
 
   .with-index { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; }
   .with-index > header { grid-column: 1; padding-top: 0.4rem; }

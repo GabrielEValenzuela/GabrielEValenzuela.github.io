@@ -1,38 +1,47 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../PageHead.astro';
-import { isLink, isTodo, teaching, type Lang } from '../../lib/data';
-import { t } from '../../i18n/ui';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Text from '../components/Text.astro';
+import { getCourses, getProfile } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const intro = lang === 'es'
-  ? 'Materias en las que soy docente en la Facultad de Ciencias Exactas, Físicas y Naturales (UNC).'
-  : 'Courses I teach at the Faculty of Exact, Physical and Natural Sciences (UNC).';
-const val = (v: string) => (isTodo(v) ? null : v);
+const email = getProfile().email;
 ---
 
-<Base lang={lang} route="teaching" title={s.nav.teaching}>
-  <PageHead label="FCEFyN–UNC" title={s.nav.teaching} intro={intro} />
+<Base lang={lang} section="teaching" title={s.nav.teaching}>
+  <PageHeader title={s.nav.teaching} intro={s.teaching.intro} />
+
   <section class="wrap section with-index" aria-labelledby="courses">
-    <header><h2 id="courses">{s.courses}</h2></header>
+    <header><h2 id="courses">{s.teaching.courses}</h2></header>
     <ul class="index-list">
-      {teaching.map((c) => (
+      {getCourses().map((c) => (
         <li>
-          <span class="idx">{val(c.code) ?? <span class="todo">{c.code}</span>}</span>
+          <span class="idx"><Text value={c.code} /></span>
           <div>
-            <h3>{isLink(c.link) ? <a href={c.link}>{c.name[lang]}</a> : c.name[lang]}</h3>
-            <p class="muted meta">
-              {c.role[lang]} · {c.institution} · {val(c.semester) ?? <span class="todo">{c.semester}</span>}
+            <h3>{c.name[lang]}</h3>
+            <p class="muted">{c.role[lang]}, {c.institution}</p>
+            <p class="muted"><Text value={c.term} /></p>
+            <p class="material">
+              {c.url ? <a href={c.url}>{s.teaching.materials}</a> : <span class="todo">{s.teaching.noMaterials}</span>}
             </p>
           </div>
         </li>
       ))}
     </ul>
   </section>
+
+  {email && (
+    <section class="wrap section with-index" aria-labelledby="questions">
+      <header><h2 id="questions">{s.teaching.questions}</h2></header>
+      <p class="prose">{s.teaching.questionsBody} <a href={`mailto:${email}`}>{email}</a></p>
+    </section>
+  )}
 </Base>
 
 <style>
-  .meta { margin-top: var(--space-2xs); }
+  .material { margin-block-start: var(--space-2xs); }
 </style>

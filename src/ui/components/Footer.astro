@@ -1,52 +1,44 @@
 ---
-import { isLink, isTodo, profile, formatDate, type Lang } from '../lib/data';
-import { t } from '../i18n/ui';
+import { getProfile } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { formatDate } from '../format';
+import { t } from '../i18n/strings';
+import ProfileLinks from './ProfileLinks.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const s = t(lang);
-const built = new Date().toISOString().slice(0, 10);
-const linkLabels: Record<string, string> = {
-  github: 'GitHub', orcid: 'ORCID', scholar: 'Google Scholar', linkedin: 'LinkedIn',
-};
-const links = Object.entries(profile.links).filter(([, url]) => isLink(url));
+const s = t(lang).footer;
+const profile = getProfile();
+// Build date in the site's own time zone (en-CA formats as YYYY-MM-DD).
+const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Cordoba' }).format(new Date());
 ---
 
 <footer class="site-footer">
   <div class="wrap grid">
-    <div>
-      <p class="name">{profile.name}</p>
-      <p class="muted">
-        {profile.affiliations.map((a, i) => (
-          <>
-            {i > 0 && ' · '}
-            {isLink(a.url) ? <a href={a.url}>{a.short}</a> : <span>{a.short}</span>}
-          </>
+    <section aria-labelledby="f-contact">
+      <h2 id="f-contact">{s.contact}</h2>
+      {profile.email && <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>}
+    </section>
+    <section aria-labelledby="f-profiles">
+      <h2 id="f-profiles">{s.profiles}</h2>
+      <ProfileLinks lang={lang} />
+    </section>
+    <section aria-labelledby="f-aff">
+      <h2 id="f-aff">{s.affiliations}</h2>
+      <ul class="inline-list">
+        {profile.affiliations.map((a) => (
+          <li>{a.url ? <a href={a.url} title={a.name}>{a.short}</a> : <span title={a.name}>{a.short}</span>}</li>
         ))}
-      </p>
-    </div>
-    <div>
-      <p class="label">{s.contact}</p>
-      <p>
-        {isTodo(profile.email) ? <span class="todo">{profile.email}</span> : <a href={`mailto:${profile.email}`}>{profile.email}</a>}
-      </p>
-      {links.length > 0 && (
-        <ul class="links">
-          {links.map(([k, url]) => <li><a href={url} rel="me">{linkLabels[k] ?? k}</a></li>)}
-        </ul>
-      )}
-    </div>
-    <div class="meta mono muted">
-      <p>{s.updated}: <time datetime={built}>{formatDate(built, lang)}</time></p>
-      <p>{s.builtWith}</p>
-    </div>
+      </ul>
+    </section>
+    <p class="updated muted">{s.updated} <time datetime={built} class="data">{formatDate(built, lang)}</time></p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: var(--space-xl);
-    border-top: var(--hairline);
+    margin-block-start: var(--space-xl);
+    border-block-start: var(--hairline);
     padding-block: var(--space-l);
     font-size: var(--step--1);
   }
@@ -55,16 +47,14 @@ const links = Object.entries(profile.links).filter(([, url]) => isLink(url));
     gap: var(--space-m) var(--space-l);
   }
   @media (min-width: 45rem) {
-    .grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .updated { grid-column: 1 / -1; }
   }
-  .name {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    line-height: 1.2;
-    margin-bottom: var(--space-2xs);
+  h2 {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-block-end: var(--space-2xs);
   }
-  .label { margin-bottom: var(--space-2xs); }
-  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-s); margin-top: var(--space-2xs); }
-  .links a, .muted a { display: inline-block; min-height: 24px; }
-  .meta p + p { margin-top: var(--space-2xs); }
 </style>

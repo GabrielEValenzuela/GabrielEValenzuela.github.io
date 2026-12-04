@@ -1,49 +1,60 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../PageHead.astro';
-import { isLink, isTodo, projects, type Lang, type Project } from '../../lib/data';
-import { t } from '../../i18n/ui';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Text from '../components/Text.astro';
+import { getProfile, getResearch } from '../../application/queries';
+import type { Lang } from '../../domain/shared/i18n';
+import { t } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const [featured, ...others] = projects as [Project, ...Project[]];
-const intro = lang === 'es'
-  ? 'Trabajo en la intersección entre métodos formales, concurrencia e ingeniería de software.'
-  : 'My work sits at the intersection of formal methods, concurrency and software engineering.';
+const { main, others } = getResearch();
+const interests = getProfile().interests;
 ---
 
-<Base lang={lang} route="research" title={s.nav.research}>
-  <PageHead label="LAC · FCEFyN–UNC · UNLP" title={s.nav.research} intro={intro} />
+<Base lang={lang} section="research" title={s.nav.research}>
+  <PageHeader title={s.nav.research} intro={s.research.intro} />
 
-  <section class="wrap section with-index" aria-labelledby="featured">
-    <header><p class="label">{s.featured}</p></header>
-    <article class="featured">
-      <h2 id="featured">{featured.title}</h2>
-      <p class="status mono"><span class="dot" aria-hidden="true"></span>{s.status[featured.status]}</p>
-      <p class="prose summary">{featured.summary[lang]}</p>
-      {featured.links.length > 0 && (
-        <ul class="links mono">
-          {featured.links.map((l) => (
-            <li>
-              {isLink(l.url)
-                ? <a href={l.url}>{l.label[lang]}</a>
-                : <span>{l.label[lang]}: <span class="todo">{isTodo(l.url) ? s.pending : l.url}</span></span>}
-            </li>
+  {main && (
+    <section class="wrap section with-index" aria-labelledby="current">
+      <header><h2 id="current">{s.research.current}</h2></header>
+      <article class="prose">
+        <h3 class="title">{main.title[lang]}</h3>
+        <p class="status muted">{s.status[main.status]}</p>
+        <p class="summary"><Text value={main.summary[lang]} /></p>
+        <ul class="inline-list links">
+          {main.links.map((l) => (
+            <li>{l.url ? <a href={l.url}>{l.label[lang]}</a> : <span class="todo">{l.label[lang]}: TODO</span>}</li>
           ))}
         </ul>
-      )}
-    </article>
-  </section>
+      </article>
+    </section>
+  )}
+
+  {interests.length > 0 && (
+    <section class="wrap section with-index" aria-labelledby="interests">
+      <header><h2 id="interests">{s.research.interests}</h2></header>
+      <ul class="plain-list">{interests.map((i) => <li>{i[lang]}</li>)}</ul>
+    </section>
+  )}
 
   {others.length > 0 && (
-    <section class="wrap section with-index" aria-labelledby="others">
-      <header><h2 id="others">{s.otherProjects}</h2></header>
+    <section class="wrap section with-index" aria-labelledby="earlier">
+      <header><h2 id="earlier">{s.research.earlier}</h2></header>
       <ul class="index-list">
         {others.map((p) => (
           <li>
             <span class="idx">{s.status[p.status]}</span>
-            <div><h3>{p.title}</h3><p class="muted">{p.summary[lang]}</p></div>
+            <div>
+              <h3>{p.title[lang]}</h3>
+              <p class="muted"><Text value={p.summary[lang]} /></p>
+              {p.links.some((l) => l.url) && (
+                <ul class="inline-list">
+                  {p.links.filter((l) => l.url).map((l) => <li><a href={l.url!}>{l.label[lang]}</a></li>)}
+                </ul>
+              )}
+            </div>
           </li>
         ))}
       </ul>
@@ -52,12 +63,8 @@ const intro = lang === 'es'
 </Base>
 
 <style>
-  .featured h2 { font-size: var(--step-4); }
-  .status {
-    display: flex; align-items: center; gap: var(--space-xs);
-    margin-top: var(--space-s); color: var(--muted);
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .summary { margin-top: var(--space-m); font-size: var(--step-1); line-height: 1.5; }
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-l); margin-top: var(--space-m); }
+  .title { font-size: var(--step-4); }
+  .status { margin-block-start: var(--space-xs); }
+  .summary { margin-block-start: var(--space-m); font-size: var(--step-1); line-height: 1.5; }
+  .links { margin-block-start: var(--space-m); }
 </style>

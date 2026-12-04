@@ -1,20 +1,22 @@
-import { isLink, isTodo, profile, type Lang } from './data';
+import type { Lang } from '../domain/shared/i18n';
+import type { Profile } from '../domain/academic/profile';
 
-/** JSON-LD Person for the home page. Only real (non-TODO) links are emitted. */
-export function personJsonLd(lang: Lang, siteUrl: string) {
-  const sameAs = Object.values(profile.links).filter(isLink);
+/** JSON-LD Person for the home page. Only real (non-placeholder) data is emitted. */
+export function personJsonLd(profile: Profile, lang: Lang, url: string) {
+  const sameAs = Object.values(profile.links);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
     alternateName: profile.short,
-    url: siteUrl,
+    url,
     jobTitle: profile.roles[0]![lang],
+    description: profile.headline[lang],
     affiliation: profile.affiliations
-      .filter((a) => isLink(a.url))
+      .filter((a) => a.url)
       .map((a) => ({ '@type': 'CollegeOrUniversity', name: a.name, url: a.url })),
     knowsAbout: profile.interests.map((i) => i[lang]),
-    ...(isTodo(profile.email) ? {} : { email: profile.email }),
+    ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

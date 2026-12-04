@@ -1,4 +1,4 @@
-# The first entry is featured. status: active | finished
+# The first entry is featured on the home and research pages. status: active | finished
 - id: petrinet-studio
   title: PetriNet Studio
   status: active
@@ -14,3 +14,14 @@
   links:
     - label: { es: Repositorio, en: Repository }
       url: "TODO:"
+- id: degree-thesis
+  title:
+    es: "Tesis de grado: Redes de Petri"
+    en: "Undergraduate thesis: Petri nets"
+  status: finished
+  summary:
+    es: "Tesis de grado sobre Redes de Petri (2022). TODO: resumen de una o dos oraciones."
+    en: "Undergraduate thesis on Petri nets (2022). TODO: one or two sentence summary."
+  links:
+    - label: { es: Repositorio, en: Repository }
+      url: https://github.com/GabrielEValenzuela/ThesisPetrinet
