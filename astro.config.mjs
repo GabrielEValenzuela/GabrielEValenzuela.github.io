@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: replace with your GitHub username → https://<username>.github.io
-// (user site: repo must be named <username>.github.io, no `base` needed)
-export const SITE_URL = 'https://TODO-username.github.io';
+// GitHub Pages user site: repo GabrielEValenzuela/GabrielEValenzuela.github.io,
+// served at the root (no `base`). Pages hostnames are lowercase.
+export const SITE_URL = 'https://gabrielevalenzuela.github.io';
 
 export default defineConfig({
   site: SITE_URL,

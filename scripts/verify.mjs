@@ -14,17 +14,33 @@ import { mkdir } from 'node:fs/promises';
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 const OUT = 'screenshots';
 const PAGES = [
-  '/', '/cv/', '/investigacion/', '/docencia/', '/alumnos/', '/publicaciones/',
-  '/en/', '/en/cv/', '/en/research/', '/en/teaching/', '/en/students/', '/en/publications/',
+  '/',
+  '/cv/',
+  '/investigacion/',
+  '/docencia/',
+  '/alumnos/',
+  '/publicaciones/',
+  '/en/',
+  '/en/cv/',
+  '/en/research/',
+  '/en/teaching/',
+  '/en/students/',
+  '/en/publications/',
 ];
 const WIDTHS = [1440, 390];
 const SCHEMES = ['light', 'dark'];
 
 const failures = [];
-const fail = (msg) => { failures.push(msg); console.log(`  ✗ ${msg}`); };
+const fail = (msg) => {
+  failures.push(msg);
+  console.log(`  ✗ ${msg}`);
+};
 const ok = (msg) => console.log(`  ✓ ${msg}`);
-const slug = (p) => (p === '/' ? 'home-es' : p.replace(/^\/|\/$/g, '').replaceAll('/', '-') + (p.startsWith('/en/') ? '' : '-es'))
-  .replace(/^en$/, 'home-en');
+const slug = (p) =>
+  (p === '/'
+    ? 'home-es'
+    : p.replace(/^\/|\/$/g, '').replaceAll('/', '-') + (p.startsWith('/en/') ? '' : '-es')
+  ).replace(/^en$/, 'home-en');
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
@@ -34,7 +50,11 @@ console.log('\n# Screenshots, console errors, overflow');
 const internalLinks = new Set();
 for (const scheme of SCHEMES) {
   for (const width of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: 'no-preference' });
+    const ctx = await browser.newContext({
+      viewport: { width, height: 900 },
+      colorScheme: scheme,
+      reducedMotion: 'no-preference',
+    });
     for (const path of PAGES) {
       const page = await ctx.newPage();
       const errors = [];
@@ -74,9 +94,17 @@ for (const width of [320, 720]) {
     await page.goto(BASE + path, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const clipped = await page.$$eval('a, button, h1, h2, h3, p', (els) =>
-      els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1); })
-        .map((e) => e.textContent.trim().slice(0, 30)));
-    if (overflow > 0 || clipped.length) { bad++; fail(`${path} @${width}: overflow ${overflow}px, clipped: ${clipped.join(' | ')}`); }
+      els
+        .filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1);
+        })
+        .map((e) => e.textContent.trim().slice(0, 30)),
+    );
+    if (overflow > 0 || clipped.length) {
+      bad++;
+      fail(`${path} @${width}: overflow ${overflow}px, clipped: ${clipped.join(' | ')}`);
+    }
   }
   if (!bad) ok(`no overflow or clipped content at ${width}px`);
   await ctx.close();
@@ -97,9 +125,13 @@ console.log('\n# Internal links');
 
 // ---------- Petri net motion ----------
 const tokenSnapshot = (page) =>
-  page.$$eval('[data-petri] [data-place]', (gs) =>
-    gs.map((g) => `${g.getAttribute('data-place')}:${g.querySelectorAll('.token').length}`).join(',') +
-    '|' + document.querySelectorAll('[data-petri] .flying circle').length);
+  page.$$eval(
+    '[data-petri] [data-place]',
+    (gs) =>
+      gs.map((g) => `${g.getAttribute('data-place')}:${g.querySelectorAll('.token').length}`).join(',') +
+      '|' +
+      document.querySelectorAll('[data-petri] .flying circle').length,
+  );
 
 console.log('\n# Petri net: normal motion');
 {
@@ -107,10 +139,19 @@ console.log('\n# Petri net: normal motion');
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.mouse.move(5, 890); // keep the pointer away from the net
-  await page.waitForFunction(() => document.querySelector('[data-petri]')?.getAttribute('data-state') === 'running', null, { timeout: 5000 })
-    .then(() => ok('state = running'), () => fail('net never reached running state'));
+  await page
+    .waitForFunction(() => document.querySelector('[data-petri]')?.getAttribute('data-state') === 'running', null, {
+      timeout: 5000,
+    })
+    .then(
+      () => ok('state = running'),
+      () => fail('net never reached running state'),
+    );
   const seen = new Set();
-  for (let i = 0; i < 30; i++) { seen.add(await tokenSnapshot(page)); await page.waitForTimeout(200); }
+  for (let i = 0; i < 30; i++) {
+    seen.add(await tokenSnapshot(page));
+    await page.waitForTimeout(200);
+  }
   if (seen.size > 2) ok(`tokens move (${seen.size} distinct frames in 6s)`);
   else fail('tokens do not seem to move');
 
@@ -122,6 +163,23 @@ console.log('\n# Petri net: normal motion');
   const b = await tokenSnapshot(page);
   if (state === 'paused' && a === b) ok('hover pauses the net');
   else fail(`hover did not pause (state=${state}, changed=${a !== b})`);
+
+  // WCAG 2.2.2: a visible, keyboard-operable control pauses and resumes the motion.
+  await page.mouse.move(5, 890);
+  const toggle = page.locator('[data-petri-toggle]:visible').first();
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  const pressed = await toggle.getAttribute('aria-pressed');
+  const c = await tokenSnapshot(page);
+  await page.waitForTimeout(2500);
+  const d = await tokenSnapshot(page);
+  if (pressed === 'true' && c === d) ok('pause button stops the net (keyboard)');
+  else fail(`pause button did not stop the net (aria-pressed=${pressed}, changed=${c !== d})`);
+  await page.keyboard.press('Enter');
+  const resumed = await toggle.getAttribute('aria-pressed');
+  if (resumed === 'false') ok('pause button resumes the net');
+  else fail(`pause button did not resume (aria-pressed=${resumed})`);
   await ctx.close();
 }
 
@@ -138,9 +196,16 @@ console.log('\n# Petri net: prefers-reduced-motion: reduce');
   const state = await page.getAttribute('[data-petri]', 'data-state');
   if (a === b && state === 'static') ok('net is static with the initial marking');
   else fail(`reduced motion: net changed or state=${state}`);
-  const loadedGsap = gsapRequests.length > 0 || (await page.evaluate(() =>
-    performance.getEntriesByType('resource').some((e) => /gsap|petri-anim.*gsap/i.test(e.name))));
-  if (!loadedGsap) ok('GSAP not requested'); else fail(`GSAP loaded under reduced motion: ${gsapRequests.join(', ')}`);
+  const loadedGsap =
+    gsapRequests.length > 0 ||
+    (await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((e) => /gsap|petri-anim.*gsap/i.test(e.name)),
+    ));
+  if (!loadedGsap) ok('GSAP not requested');
+  else fail(`GSAP loaded under reduced motion: ${gsapRequests.join(', ')}`);
+  const toggleVisible = await page.locator('[data-petri-toggle]:visible').count();
+  if (toggleVisible === 0) ok('no pause button when nothing moves');
+  else fail('pause button shown although the net is static');
   await ctx.close();
 }
 
@@ -151,8 +216,10 @@ console.log('\n# Keyboard navigation');
   for (const path of PAGES) {
     const page = await ctx.newPage();
     await page.goto(BASE + path, { waitUntil: 'networkidle' });
-    const expected = await page.$$eval('a[href], button, [tabindex="0"]', (els) =>
-      els.filter((e) => !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden').length);
+    const expected = await page.$$eval(
+      'a[href], button, [tabindex="0"]',
+      (els) => els.filter((e) => !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden').length,
+    );
     const reached = new Set();
     let noRing = [];
     for (let i = 0; i < expected + 5; i++) {
@@ -162,7 +229,11 @@ console.log('\n# Keyboard navigation');
         if (!el || el === document.body) return null;
         const cs = getComputedStyle(el);
         const all = [...document.querySelectorAll('a[href], button, [tabindex="0"]')];
-        return { idx: all.indexOf(el), ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2, label: (el.textContent || el.tagName).trim().slice(0, 30) };
+        return {
+          idx: all.indexOf(el),
+          ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2,
+          label: (el.textContent || el.tagName).trim().slice(0, 30),
+        };
       });
       if (!info) continue;
       reached.add(info.idx);
