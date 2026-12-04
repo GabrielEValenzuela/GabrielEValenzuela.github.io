@@ -1,11 +1,13 @@
 ---
-import { getProfile } from '../../application/queries';
+import { getProfile } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { formatDate } from '../format';
 import { t } from '../i18n/strings';
 import ProfileLinks from './ProfileLinks.astro';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang).footer;
 const profile = getProfile();
@@ -17,7 +19,11 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Co
   <div class="wrap grid">
     <section aria-labelledby="f-contact">
       <h2 id="f-contact">{s.contact}</h2>
-      {profile.email && <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>}
+      {profile.email && (
+        <p>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      )}
     </section>
     <section aria-labelledby="f-profiles">
       <h2 id="f-profiles">{s.profiles}</h2>
@@ -27,11 +33,24 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Co
       <h2 id="f-aff">{s.affiliations}</h2>
       <ul class="inline-list">
         {profile.affiliations.map((a) => (
-          <li>{a.url ? <a href={a.url} title={a.name}>{a.short}</a> : <span title={a.name}>{a.short}</span>}</li>
+          <li>
+            {a.url ? (
+              <a href={a.url} title={a.name}>
+                {a.short}
+              </a>
+            ) : (
+              <span title={a.name}>{a.short}</span>
+            )}
+          </li>
         ))}
       </ul>
     </section>
-    <p class="updated muted">{s.updated} <time datetime={built} class="data">{formatDate(built, lang)}</time></p>
+    <p class="updated muted">
+      {s.updated}{' '}
+      <time datetime={built} class="data">
+        {formatDate(built, lang)}
+      </time>
+    </p>
   </div>
 </footer>
 
@@ -47,8 +66,12 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Co
     gap: var(--space-m) var(--space-l);
   }
   @media (min-width: 45rem) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .updated { grid-column: 1 / -1; }
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .updated {
+      grid-column: 1 / -1;
+    }
   }
   h2 {
     font-family: var(--font-body);

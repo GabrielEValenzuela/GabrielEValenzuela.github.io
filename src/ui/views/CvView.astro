@@ -5,46 +5,71 @@ import ProfileLinks from '../components/ProfileLinks.astro';
 import Text from '../components/Text.astro';
 import PublicationList from '../components/PublicationList.astro';
 import TalkList from '../components/TalkList.astro';
-import { getCv, getProfile, getPublicationsByYear, getTalks } from '../../application/queries';
+import MentorshipList from '../components/MentorshipList.astro';
+import { getCv, getMentorshipsByKind, getProfile, getPublicationsByYear, getTalks } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang);
 const profile = getProfile();
+const cv = getCv();
 const publications = getPublicationsByYear().flatMap((g) => g.items);
 const talks = getTalks();
+const mentorships = getMentorshipsByKind().flatMap((g) => g.items);
 ---
 
 <Base lang={lang} section="cv" title="CV">
   <header class="wrap page-header cv-head">
     <div>
       <h1>{profile.name}</h1>
-      <ul class="roles muted">{profile.roles.map((r) => <li><Text value={r[lang]} /></li>)}</ul>
+      <ul class="roles muted">
+        {profile.roles.map((r) => (
+          <li>
+            <Text value={r[lang]} />
+          </li>
+        ))}
+      </ul>
       <div class="contact">
         {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
         <ProfileLinks lang={lang} />
       </div>
     </div>
-    <button type="button" class="button-quiet no-print" onclick="window.print()">{s.cv.print}</button>
+    <button type="button" class="button-quiet no-print" onclick="window.print()">
+      {s.cv.print}
+    </button>
   </header>
 
   <section class="wrap section with-index cv-section" aria-labelledby="cv-about">
-    <header><h2 id="cv-about">{s.cv.about}</h2></header>
-    <p class="prose">{profile.bio[lang]}</p>
+    <header>
+      <h2 id="cv-about">{s.cv.about}</h2>
+    </header>
+    <p class="prose">{cv.summary[lang]}</p>
   </section>
 
-  {getCv().map((sec) => (
+  {cv.sections.map((sec) => (
     <section class="wrap section with-index cv-section" aria-labelledby={`cv-${sec.id}`}>
-      <header><h2 id={`cv-${sec.id}`}>{sec.title[lang]}</h2></header>
+      <header>
+        <h2 id={`cv-${sec.id}`}>{sec.title[lang]}</h2>
+      </header>
       <ul class="index-list">
         {sec.entries.map((e) => (
           <li>
-            <span class="idx"><Text value={e.when} /></span>
+            <span class="idx">
+              <Text value={e.when} />
+            </span>
             <div>
-              <h3><Text value={e.title[lang]} /></h3>
-              {e.where && <p class="muted"><Text value={e.where} /></p>}
+              <h3>
+                <Text value={e.title[lang]} />
+              </h3>
+              {e.where && (
+                <p class="muted">
+                  <Text value={e.where} />
+                </p>
+              )}
               {e.detail && <p class="detail">{e.detail[lang]}</p>}
             </div>
           </li>
@@ -55,14 +80,27 @@ const talks = getTalks();
 
   {publications.length > 0 && (
     <section class="wrap section with-index cv-section" aria-labelledby="cv-publications">
-      <header><h2 id="cv-publications">{s.publications.papers}</h2></header>
+      <header>
+        <h2 id="cv-publications">{s.publications.papers}</h2>
+      </header>
       <PublicationList lang={lang} items={publications} showYear />
+    </section>
+  )}
+
+  {mentorships.length > 0 && (
+    <section class="wrap section with-index cv-section" aria-labelledby="cv-supervision">
+      <header>
+        <h2 id="cv-supervision">{s.students.supervision}</h2>
+      </header>
+      <MentorshipList lang={lang} items={mentorships} />
     </section>
   )}
 
   {talks.length > 0 && (
     <section class="wrap section with-index cv-section" aria-labelledby="cv-talks">
-      <header><h2 id="cv-talks">{s.publications.talks}</h2></header>
+      <header>
+        <h2 id="cv-talks">{s.publications.talks}</h2>
+      </header>
       <TalkList items={talks} />
     </section>
   )}
@@ -76,13 +114,19 @@ const talks = getTalks();
     align-items: flex-end;
     gap: var(--space-m);
   }
-  .roles { margin-block-start: var(--space-s); }
+  .roles {
+    margin-block-start: var(--space-s);
+  }
   .contact {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2xs) var(--space-m);
     margin-block-start: var(--space-s);
   }
-  .detail { margin-block-start: var(--space-2xs); }
-  .cv-section { padding-block-start: var(--space-l); }
+  .detail {
+    margin-block-start: var(--space-2xs);
+  }
+  .cv-section {
+    padding-block-start: var(--space-l);
+  }
 </style>

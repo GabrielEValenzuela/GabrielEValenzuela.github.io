@@ -1,11 +1,13 @@
 ---
-import { getProfile } from '../../application/queries';
+import { getProfile } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
-import type { Section } from '../../domain/shared/content';
-import { NAV, otherLang, routes, htmlLang } from '../i18n/routes';
+import { NAV, otherLang, routes, htmlLang, type Section } from '../i18n/routes';
 import { t } from '../i18n/strings';
 
-interface Props { lang: Lang; section: Section }
+interface Props {
+  lang: Lang;
+  section: Section;
+}
 const { lang, section } = Astro.props;
 const s = t(lang);
 const other = otherLang(lang);
@@ -20,7 +22,9 @@ const other = otherLang(lang);
       <ul>
         {NAV.map((key) => (
           <li>
-            <a href={routes[key][lang]} aria-current={key === section ? 'page' : undefined}>{s.nav[key]}</a>
+            <a href={routes[key][lang]} aria-current={key === section ? 'page' : undefined}>
+              {s.nav[key]}
+            </a>
           </li>
         ))}
         <li class="lang">
@@ -35,7 +39,9 @@ const other = otherLang(lang);
 </header>
 
 <style>
-  .site-header { border-block-end: var(--hairline); }
+  .site-header {
+    border-block-end: var(--hairline);
+  }
   .bar {
     display: flex;
     flex-wrap: wrap;
@@ -64,7 +70,9 @@ const other = otherLang(lang);
     text-decoration: none;
     color: var(--muted);
   }
-  nav a:hover { color: var(--ink); }
+  nav a:hover {
+    color: var(--ink);
+  }
   nav a[aria-current='page'] {
     color: var(--ink);
     text-decoration: underline;
@@ -76,5 +84,8 @@ const other = otherLang(lang);
     padding-inline-start: var(--space-m);
     border-inline-start: var(--hairline);
   }
-  .lang a { color: var(--ink); font-weight: 600; }
+  .lang a {
+    color: var(--ink);
+    font-weight: 600;
+  }
 </style>

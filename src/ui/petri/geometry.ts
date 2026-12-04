@@ -13,11 +13,21 @@ export const CORNER_R = 8;
 /** Above this many tokens a place shows a numeral instead of dots. */
 export const MAX_DOTS = 5;
 
-export interface Point { x: number; y: number }
+export interface Point {
+  x: number;
+  y: number;
+}
 export type Side = 'above' | 'below' | 'left' | 'right';
 export type BarOrientation = 'horizontal' | 'vertical';
-export interface NodeLayout { x: number; y: number; label: Side }
-export interface ArcSpec { from: string; to: string }
+export interface NodeLayout {
+  x: number;
+  y: number;
+  label: Side;
+}
+export interface ArcSpec {
+  from: string;
+  to: string;
+}
 
 export interface RoutedArc {
   from: string;
@@ -34,10 +44,28 @@ const D = 7.5;
 const OFFSETS: Point[][] = [
   [],
   [{ x: 0, y: 0 }],
-  [{ x: -D, y: 0 }, { x: D, y: 0 }],
-  [{ x: 0, y: -D }, { x: -D, y: D * 0.75 }, { x: D, y: D * 0.75 }],
-  [{ x: -D, y: -D }, { x: D, y: -D }, { x: -D, y: D }, { x: D, y: D }],
-  [{ x: -D, y: -D }, { x: D, y: -D }, { x: 0, y: 0 }, { x: -D, y: D }, { x: D, y: D }],
+  [
+    { x: -D, y: 0 },
+    { x: D, y: 0 },
+  ],
+  [
+    { x: 0, y: -D },
+    { x: -D, y: D * 0.75 },
+    { x: D, y: D * 0.75 },
+  ],
+  [
+    { x: -D, y: -D },
+    { x: D, y: -D },
+    { x: -D, y: D },
+    { x: D, y: D },
+  ],
+  [
+    { x: -D, y: -D },
+    { x: D, y: -D },
+    { x: 0, y: 0 },
+    { x: -D, y: D },
+    { x: D, y: D },
+  ],
 ];
 
 /** Token dot positions relative to the place center, or null → draw a numeral. */
@@ -145,17 +173,25 @@ export function pointAlong(pts: readonly Point[], t: number): Point {
 
 // ---------------------------------------------------------------- labels
 
-export interface LabelPlacement { x: number; y: number; anchor: 'start' | 'middle' | 'end' }
+export interface LabelPlacement {
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle' | 'end';
+}
 
 /** Where a node's label goes, given how far its shape extends on that side. */
 export function labelPlacement(node: NodeLayout, extent: { w: number; h: number }, fontSize: number): LabelPlacement {
   const gap = 10;
   const mid = fontSize * 0.35; // optical vertical centering of a text line
   switch (node.label) {
-    case 'above': return { x: node.x, y: node.y - extent.h / 2 - gap, anchor: 'middle' };
-    case 'below': return { x: node.x, y: node.y + extent.h / 2 + gap + fontSize * 0.75, anchor: 'middle' };
-    case 'left': return { x: node.x - extent.w / 2 - gap, y: node.y + mid, anchor: 'end' };
-    case 'right': return { x: node.x + extent.w / 2 + gap, y: node.y + mid, anchor: 'start' };
+    case 'above':
+      return { x: node.x, y: node.y - extent.h / 2 - gap, anchor: 'middle' };
+    case 'below':
+      return { x: node.x, y: node.y + extent.h / 2 + gap + fontSize * 0.75, anchor: 'middle' };
+    case 'left':
+      return { x: node.x - extent.w / 2 - gap, y: node.y + mid, anchor: 'end' };
+    case 'right':
+      return { x: node.x + extent.w / 2 + gap, y: node.y + mid, anchor: 'start' };
   }
 }
 

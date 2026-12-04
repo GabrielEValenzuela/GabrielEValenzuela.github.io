@@ -9,11 +9,25 @@ const { es, en } = strings;
 
 <Base lang="es" section="home" title="404" noindex>
   <PageHeader title={es.notFound.title} intro={es.notFound.body}>
-    <p lang="en" class="muted">{en.notFound.title}. {en.notFound.body}</p>
-    <p class="actions"><a class="button" href={routes.home.es}>{es.notFound.back}</a> <a class="button-quiet" href={routes.home.en} lang="en">{en.notFound.back}</a></p>
+    <p lang="en" class="muted">
+      {en.notFound.title}. {en.notFound.body}
+    </p>
+    <p class="actions">
+      <a class="button" href={routes.home.es}>
+        {es.notFound.back}
+      </a>{' '}
+      <a class="button-quiet" href={routes.home.en} lang="en">
+        {en.notFound.back}
+      </a>
+    </p>
   </PageHeader>
 </Base>
 
 <style>
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-block-start: var(--space-l); }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
 </style>

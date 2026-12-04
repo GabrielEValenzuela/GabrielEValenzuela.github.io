@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PublicationList from '../components/PublicationList.astro';
 import TalkList from '../components/TalkList.astro';
-import { getProfile, getPublicationsByYear, getTalks } from '../../application/queries';
+import { getProfile, getPublicationsByYear, getTalks } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang).publications;
 const groups = getPublicationsByYear();
@@ -20,7 +22,11 @@ const { researchgate } = getProfile().links;
     {(researchgate || groups.length === 0) && (
       <p class="intro">
         {groups.length === 0 && <>{s.empty} </>}
-        {researchgate && <>{s.elsewhere} <a href={researchgate}>ResearchGate</a>.</>}
+        {researchgate && (
+          <>
+            {s.elsewhere} <a href={researchgate}>ResearchGate</a>.
+          </>
+        )}
       </p>
     )}
   </PageHeader>
@@ -29,7 +35,9 @@ const { researchgate } = getProfile().links;
     <section class="wrap section with-index" aria-labelledby={`y-${g.year ?? 'nd'}`}>
       <header>
         {i === 0 && <p class="kind">{s.papers}</p>}
-        <h2 id={`y-${g.year ?? 'nd'}`} class="data year">{g.year ?? s.undated}</h2>
+        <h2 id={`y-${g.year ?? 'nd'}`} class="data year">
+          {g.year ?? s.undated}
+        </h2>
       </header>
       <PublicationList lang={lang} items={g.items} />
     </section>
@@ -37,13 +45,22 @@ const { researchgate } = getProfile().links;
 
   {talks.length > 0 && (
     <section class="wrap section with-index" aria-labelledby="talks">
-      <header><h2 id="talks">{s.talks}</h2></header>
+      <header>
+        <h2 id="talks">{s.talks}</h2>
+      </header>
       <TalkList items={talks} />
     </section>
   )}
 </Base>
 
 <style>
-  .year { font-weight: 400; }
-  .kind { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; margin-block-end: var(--space-s); }
+  .year {
+    font-weight: 400;
+  }
+  .kind {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    margin-block-end: var(--space-s);
+  }
 </style>

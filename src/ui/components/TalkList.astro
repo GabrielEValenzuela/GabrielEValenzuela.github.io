@@ -3,16 +3,22 @@
 import type { Talk } from '../../domain/academic/talk';
 import Text from './Text.astro';
 
-interface Props { items: readonly Talk[] }
+interface Props {
+  items: readonly Talk[];
+}
 const { items } = Astro.props;
 ---
 
 <ol class="index-list">
   {items.map((k) => (
     <li>
-      <span class="idx"><Text value={String(k.year)} /></span>
+      <span class="idx">
+        <Text value={String(k.year)} />
+      </span>
       <div>
-        <p class="talk-title" lang="en">{k.url ? <a href={k.url}>{k.title}</a> : k.title}</p>
+        <p class="talk-title" lang={k.language}>
+          {k.url ? <a href={k.url}>{k.title}</a> : k.title}
+        </p>
         <p class="muted">{k.event}</p>
       </div>
     </li>
@@ -20,5 +26,9 @@ const { items } = Astro.props;
 </ol>
 
 <style>
-  .talk-title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
+  .talk-title {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
 </style>

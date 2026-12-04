@@ -9,10 +9,9 @@ import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atki
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getProfile } from '../../application/queries';
+import { getProfile } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
-import type { Section } from '../../domain/shared/content';
-import { routes, htmlLang } from '../i18n/routes';
+import { routes, htmlLang, type Section } from '../i18n/routes';
 import { t } from '../i18n/strings';
 
 interface Props {
@@ -42,7 +41,9 @@ const ogImage = new URL('/og.png', site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : (
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
       <>
         <link rel="canonical" href={url(lang)} />
         <link rel="alternate" hreflang="es-AR" href={url('es')} />
@@ -72,7 +73,9 @@ const ogImage = new URL('/og.png', site).href;
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">{s.skip}</a>
+    <a class="skip-link" href="#main">
+      {s.skip}
+    </a>
     <Header lang={lang} section={section} />
     <main id="main" tabindex="-1">
       <slot />

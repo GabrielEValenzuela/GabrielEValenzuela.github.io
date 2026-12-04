@@ -1,6 +1,8 @@
 /* Print stylesheet, used mainly by /cv. Produces a sober, single-column A4/Letter document. */
 @media print {
-  @page { margin: 16mm 16mm 18mm; }
+  @page {
+    margin: 16mm 16mm 18mm;
+  }
 
   :root {
     --paper: #fff;
@@ -12,25 +14,67 @@
     --space-l: 0.9rem;
     --space-m: 0.6rem;
   }
-  html { font-size: 10.5pt; }
-  body { display: block; background: #fff; color: #000; }
+  html {
+    font-size: 10.5pt;
+  }
+  body {
+    display: block;
+    background: #fff;
+    color: #000;
+  }
 
-  .site-header, .site-footer, .skip-link, .no-print { display: none !important; }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
 
-  .wrap { max-width: none; padding: 0; }
-  h1 { font-size: 22pt; }
-  h2 { font-size: 13pt !important; }
-  h3 { font-size: 11pt; }
-  .page-header { padding-top: 0; }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  h2 {
+    font-size: 13pt !important;
+  }
+  h3 {
+    font-size: 11pt;
+  }
+  .page-header {
+    padding-top: 0;
+  }
 
-  .with-index { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; }
-  .with-index > header { grid-column: 1; padding-top: 0.4rem; }
-  .with-index > :not(header) { grid-column: 2; }
-  .index-list > li { grid-template-columns: 7rem 1fr; padding-block: 0.35rem; break-inside: avoid; }
-  section { break-inside: auto; }
-  h2, h3 { break-after: avoid; }
+  .with-index {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    column-gap: 1rem;
+  }
+  .with-index > header {
+    grid-column: 1;
+    padding-top: 0.4rem;
+  }
+  .with-index > :not(header) {
+    grid-column: 2;
+  }
+  .index-list > li {
+    grid-template-columns: 7rem 1fr;
+    padding-block: 0.35rem;
+    break-inside: avoid;
+  }
+  section {
+    break-inside: auto;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 
-  a { text-decoration: none; }
+  a {
+    text-decoration: none;
+  }
   main a[href^='http']::after,
   main a[href^='mailto']::after {
     content: ' <' attr(href) '>';
@@ -38,5 +82,7 @@
     font-size: 8pt;
     color: #444;
   }
-  .todo { border: 0; }
+  .todo {
+    border: 0;
+  }
 }

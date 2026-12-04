@@ -1,0 +1,69 @@
+---
+/**
+ * Supervised work. People first: the students' names are the heading; the
+ * topic (thesis title or courses), Gabi's role and the status follow.
+ */
+import type { Lang } from '../../domain/shared/i18n';
+import type { Mentorship } from '../../domain/academic/mentoring';
+import { t } from '../i18n/strings';
+import Text from './Text.astro';
+
+interface Props {
+  lang: Lang;
+  items: readonly Mentorship[];
+}
+const { lang, items } = Astro.props;
+const s = t(lang);
+const of = lang === 'es' ? 'de' : 'for';
+const and = lang === 'es' ? ' y ' : ' and ';
+---
+
+<ul class="index-list">
+  {items.map((m) => {
+    const links = m.students.flatMap((st) => [
+      ...(st.github ? [{ href: st.github, text: 'GitHub', who: st.name }] : []),
+      ...(st.linkedin ? [{ href: st.linkedin, text: 'LinkedIn', who: st.name }] : []),
+    ]);
+    const solo = m.students.length === 1;
+    return (
+      <li>
+        <span class="idx">
+          <Text value={m.period} />
+        </span>
+        <div>
+          <h3>{m.students.map((st) => st.name).join(and)}</h3>
+          {m.topic && <p class="topic">{m.topic[lang]}</p>}
+          <p class="muted">
+            <Text value={m.role[lang]} />
+            {m.degree && <>, {m.degree[lang]}</>}. {s.status[m.status]}.
+          </p>
+          {links.length > 0 && (
+            <ul class="inline-list links">
+              {links.map((l) => (
+                <li>
+                  <a href={l.href} aria-label={solo ? undefined : `${l.text} ${of} ${l.who}`}>
+                    {solo ? l.text : `${l.text} (${l.who})`}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .topic {
+    margin-block-start: var(--space-2xs);
+  }
+  .muted {
+    margin-block-start: var(--space-2xs);
+    font-size: var(--step--1);
+  }
+  .links {
+    margin-block-start: var(--space-2xs);
+    font-size: var(--step--1);
+  }
+</style>

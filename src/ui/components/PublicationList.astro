@@ -1,11 +1,15 @@
 ---
 /** Publications of one group (e.g. one year): kind first, then title, authors, venue. */
 import type { Lang } from '../../domain/shared/i18n';
-import { publicationHref, type Publication } from '../../domain/academic/publication';
+import { publicationHref, type Work } from '../../domain/academic/publication';
 import { t } from '../i18n/strings';
 import Text from './Text.astro';
 
-interface Props { lang: Lang; items: readonly Publication[]; showYear?: boolean }
+interface Props {
+  lang: Lang;
+  items: readonly Work[];
+  showYear?: boolean;
+}
 const { lang, items, showYear = false } = Astro.props;
 const s = t(lang).publications;
 ---
@@ -15,13 +19,45 @@ const s = t(lang).publications;
     const href = publicationHref(p);
     return (
       <li>
-        <span class="idx">{showYear && p.year ? `${p.year} ` : ''}{s.types[p.type] ?? p.type}</span>
+        <span class="idx">
+          {showYear && p.year ? `${p.year} ` : ''}
+          {s.types[p.type] ?? p.type}
+        </span>
         <div>
-          <p class="pub-title" lang={/[áéíóúñ]| de | la | en /i.test(p.title) ? 'es' : 'en'}>
+          <p class="pub-title" lang={p.language ?? undefined}>
             {href ? <a href={href}>{p.title}</a> : p.title}
           </p>
-          <p class="muted">{p.authors.map((a, i) => <>{i > 0 && ', '}<Text value={a} /></>)}</p>
-          {p.venue && <p class="muted venue">{p.venue}</p>}
+          <p class="muted">
+            {p.authors.map((a, i) => (
+              <>
+                {i > 0 && ', '}
+                <Text value={a} />
+              </>
+            ))}
+          </p>
+          {p.venue && (
+            <p class="muted venue">
+              {p.venue}
+              {p.year && p.year !== p.firstYear && <> ({p.year})</>}
+            </p>
+          )}
+          {p.versions.map((v) => {
+            const vHref = publicationHref(v);
+            return (
+              <p class="muted also">
+                {s.alsoIn} {vHref ? <a href={vHref}>{v.venue}</a> : v.venue}
+                {v.year && <> ({v.year})</>}
+                {v.title !== p.title && (
+                  <>
+                    :{' '}
+                    <span class="also-title" lang={v.language ?? undefined}>
+                      {v.title}
+                    </span>
+                  </>
+                )}
+              </p>
+            );
+          })}
         </div>
       </li>
     );
@@ -29,6 +65,19 @@ const s = t(lang).publications;
 </ol>
 
 <style>
-  .pub-title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
-  .venue { font-style: italic; }
+  .pub-title {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .venue {
+    font-style: italic;
+  }
+  .also {
+    font-size: var(--step--1);
+    margin-block-start: var(--space-2xs);
+  }
+  .also-title {
+    font-style: italic;
+  }
 </style>

@@ -5,15 +5,15 @@
  * reduced motion, this static drawing is the final result; ./animate.ts
  * brings it to life otherwise.
  */
-import { getHeroNet } from '../../application/queries';
+import { getHeroNet } from '../../composition/root';
 import { initialMarking } from '../../domain/petri/net';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
-import {
-  barSize, dotOffsets, labelPlacement, PLACE_R, routeArcs, TOKEN_R,
-} from './geometry';
+import { barSize, dotOffsets, labelPlacement, PLACE_R, routeArcs, TOKEN_R } from './geometry';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang).petri;
 const hero = getHeroNet();
@@ -36,7 +36,7 @@ const views = (['wide', 'tall'] as const).map((name) => {
 const model = JSON.stringify(hero.net);
 ---
 
-<figure class="petri" data-petri tabindex="0" data-state="static">
+<figure class="petri" data-petri data-state="static">
   {views.map((v) => (
     <svg
       class={`layout-${v.name}`}
@@ -49,17 +49,29 @@ const model = JSON.stringify(hero.net);
       <title id={`${v.id}-title`}>{s.title}</title>
       <desc id={`${v.id}-desc`}>{s.desc(hero.bound)}</desc>
       <defs>
-        <marker id={`${v.id}-arrow`} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9"
-          markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <marker
+          id={`${v.id}-arrow`}
+          viewBox="0 0 10 10"
+          refX="10"
+          refY="5"
+          markerWidth="9"
+          markerHeight="9"
+          markerUnits="userSpaceOnUse"
+          orient="auto-start-reverse"
+        >
           <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
         </marker>
       </defs>
 
       <g class="arcs">
         {v.arcs.map((a) => (
-          <path d={a.d} class="arc" data-arc={`${a.from}>${a.to}`}
+          <path
+            d={a.d}
+            class="arc"
+            data-arc={`${a.from}>${a.to}`}
             data-pts={JSON.stringify(a.points.map((p) => [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]))}
-            marker-end={`url(#${v.id}-arrow)`} />
+            marker-end={`url(#${v.id}-arrow)`}
+          />
         ))}
       </g>
 
@@ -70,7 +82,9 @@ const model = JSON.stringify(hero.net);
           return (
             <g data-transition={tr.id}>
               <rect class="bar" x={n.x - v.bar.w / 2} y={n.y - v.bar.h / 2} width={v.bar.w} height={v.bar.h} />
-              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>
+              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
+                {l.text}
+              </text>
             </g>
           );
         })}
@@ -86,11 +100,17 @@ const model = JSON.stringify(hero.net);
             <g data-place={p.id} data-x={n.x} data-y={n.y}>
               <circle class="place" cx={n.x} cy={n.y} r={PLACE_R} />
               <g class="tokens">
-                {dots
-                  ? dots.map((o) => <circle class="token" cx={n.x + o.x} cy={n.y + o.y} r={TOKEN_R} />)
-                  : <text class="count" x={n.x} y={n.y + 5} text-anchor="middle">{k}</text>}
+                {dots ? (
+                  dots.map((o) => <circle class="token" cx={n.x + o.x} cy={n.y + o.y} r={TOKEN_R} />)
+                ) : (
+                  <text class="count" x={n.x} y={n.y + 5} text-anchor="middle">
+                    {k}
+                  </text>
+                )}
               </g>
-              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>{l.text}</text>
+              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
+                {l.text}
+              </text>
             </g>
           );
         })}
@@ -100,8 +120,19 @@ const model = JSON.stringify(hero.net);
     </svg>
   ))}
   <figcaption>
-    {s.caption}
-    <span class="paused" aria-hidden="true">{lang === 'es' ? 'En pausa.' : 'Paused.'}</span>
+    <span>{s.caption}</span>
+    <!-- WCAG 2.2.2: moving content needs a real pause control. Shown only once the animation runs. -->
+    <button
+      type="button"
+      class="toggle"
+      data-petri-toggle
+      aria-pressed="false"
+      hidden
+      data-label-pause={s.pause}
+      data-label-resume={s.resume}
+    >
+      {s.pause}
+    </button>
   </figcaption>
   <script type="application/json" data-petri-model set:html={model} />
 </figure>
@@ -112,22 +143,57 @@ const model = JSON.stringify(hero.net);
 </script>
 
 <style>
-  .petri { margin: 0; color: var(--ink); }
-  .petri:focus-visible { outline-offset: 8px; }
-  svg { width: 100%; height: auto; overflow: visible; }
-  .layout-tall { display: none; max-width: 26rem; margin-inline: auto; }
-  @media (max-width: 40rem) {
-    .layout-wide { display: none; }
-    .layout-tall { display: block; }
+  .petri {
+    margin: 0;
+    color: var(--ink);
   }
-  .arc { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-  .arrowhead { fill: var(--muted); }
-  .place { fill: var(--paper); stroke: currentColor; stroke-width: 1.75; }
-  .bar { fill: currentColor; transition: fill 120ms ease-out; }
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .layout-tall {
+    display: none;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 40rem) {
+    .layout-wide {
+      display: none;
+    }
+    .layout-tall {
+      display: block;
+    }
+  }
+  .arc {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  .arrowhead {
+    fill: var(--muted);
+  }
+  .place {
+    fill: var(--paper);
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+  .bar {
+    fill: currentColor;
+    transition: fill 120ms ease-out;
+  }
   :global(.petri .token),
-  :global(.petri .flying circle) { fill: currentColor; }
-  :global(.petri .count) { fill: currentColor; font: 600 16px var(--font-mono); font-variant-numeric: tabular-nums; }
-  :global(.petri [data-transition].firing .bar) { fill: var(--accent); }
+  :global(.petri .flying circle) {
+    fill: currentColor;
+  }
+  :global(.petri .count) {
+    fill: currentColor;
+    font: 600 16px var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.petri [data-transition].firing .bar) {
+    fill: var(--accent);
+  }
   .pn-label {
     fill: var(--muted);
     font-family: var(--font-body);
@@ -139,11 +205,29 @@ const model = JSON.stringify(hero.net);
     stroke-linejoin: round;
   }
   figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-m);
     margin-block-start: var(--space-s);
-    max-width: 52ch;
+    max-width: 60ch;
     font-size: var(--step--1);
     color: var(--muted);
   }
-  .paused { visibility: hidden; color: var(--ink); font-weight: 600; }
-  .petri[data-state='paused'] .paused { visibility: visible; }
+  .toggle {
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0.35rem 0;
+    min-height: 24px;
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .toggle:hover {
+    text-decoration-color: var(--accent);
+  }
 </style>

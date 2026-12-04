@@ -1,28 +1,28 @@
 ---
 /**
- * Home: answers, in order, what each visitor comes for (see PRODUCT.md):
+ * Home: answers, in order, what each visitor comes for:
  * who this is and how to reach them (hero + one primary action), what is
- * taught (students), what is being researched (peers), what is new.
+ * taught (students), what is being researched (peers).
  */
 import Base from '../layouts/Base.astro';
 import PetriFigure from '../petri/PetriFigure.astro';
-import NewsList from '../components/NewsList.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import Text from '../components/Text.astro';
 import CourseList from '../components/CourseList.astro';
-import { getCourses, getLatestNews, getProfile, getResearch } from '../../application/queries';
+import { getCourses, getProfile, getResearch } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { personJsonLd } from '../seo';
 import { routes } from '../i18n/routes';
 import { t } from '../i18n/strings';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang);
 const profile = getProfile();
 const courses = getCourses();
 const { main: project } = getResearch();
-const news = getLatestNews();
 const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site).href);
 ---
 
@@ -32,12 +32,22 @@ const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site
       <h1 id="hero-title">{profile.name}</h1>
       <p class="headline">{profile.headline[lang]}</p>
       <div class="actions">
-        {profile.email && <a class="button" href={`mailto:${profile.email}`}>{s.hero.primary}</a>}
-        <a class="button-quiet" href={routes.cv[lang]}>{s.hero.cv}</a>
+        {profile.email && (
+          <a class="button" href={`mailto:${profile.email}`}>
+            {s.hero.primary}
+          </a>
+        )}
+        <a class="button-quiet" href={routes.cv[lang]}>
+          {s.hero.cv}
+        </a>
         <ProfileLinks lang={lang} class="hero-links" />
       </div>
       <ul class="roles">
-        {profile.roles.map((r) => <li><Text value={r[lang]} /></li>)}
+        {profile.roles.map((r) => (
+          <li>
+            <Text value={r[lang]} />
+          </li>
+        ))}
       </ul>
     </div>
     <div class="net">
@@ -46,28 +56,29 @@ const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site
   </section>
 
   <section class="wrap section with-index" aria-labelledby="courses">
-    <header><h2 id="courses">{s.home.courses}</h2></header>
+    <header>
+      <h2 id="courses">{s.home.courses}</h2>
+    </header>
     <div>
       <CourseList lang={lang} items={courses} />
-      <p class="more"><a href={routes.teaching[lang]}>{s.home.allTeaching}</a></p>
+      <p class="more">
+        <a href={routes.teaching[lang]}>{s.home.allTeaching}</a>
+      </p>
     </div>
   </section>
 
   {project && (
     <section class="wrap section with-index" aria-labelledby="research">
-      <header><h2 id="research">{s.home.research}</h2></header>
+      <header>
+        <h2 id="research">{s.home.research}</h2>
+      </header>
       <div class="prose">
         <h3 class="project">{project.title[lang]}</h3>
         <p>{project.summary[lang]}</p>
-        <p class="more"><a href={routes.research[lang]}>{s.home.moreResearch}</a></p>
+        <p class="more">
+          <a href={routes.research[lang]}>{s.home.moreResearch}</a>
+        </p>
       </div>
-    </section>
-  )}
-
-  {news.length > 0 && (
-    <section class="wrap section with-index" aria-labelledby="news">
-      <header><h2 id="news">{s.home.news}</h2></header>
-      <NewsList lang={lang} items={news} />
     </section>
   )}
 </Base>
@@ -80,13 +91,16 @@ const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site
     align-items: center;
   }
   @media (min-width: 60rem) {
-    .hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-xl); }
+    .hero {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+    }
   }
   .headline {
     margin-block-start: var(--space-m);
     font-size: var(--step-1);
     line-height: 1.45;
-    max-width: 34ch;
+    max-width: 40ch;
     text-wrap: pretty;
   }
   .actions {
@@ -96,14 +110,25 @@ const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site
     gap: var(--space-s) var(--space-m);
     margin-block-start: var(--space-l);
   }
-  .actions :global(.hero-links) { font-size: var(--step--1); }
+  .actions :global(.hero-links) {
+    font-size: var(--step--1);
+  }
   .roles {
     margin-block-start: var(--space-l);
     font-size: var(--step--1);
     color: var(--muted);
   }
-  .roles li + li { margin-block-start: var(--space-2xs); }
-  .net { min-width: 0; }
-  .project { font-size: var(--step-2); margin-block-end: var(--space-s); }
-  .more { margin-block-start: var(--space-m); }
+  .roles li + li {
+    margin-block-start: var(--space-2xs);
+  }
+  .net {
+    min-width: 0;
+  }
+  .project {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-s);
+  }
+  .more {
+    margin-block-start: var(--space-m);
+  }
 </style>

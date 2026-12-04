@@ -1,7 +1,9 @@
 ---
 /** Renders content text; a value still marked TODO shows as a visible placeholder. */
 import { isPlaceholder } from '../../domain/shared/content';
-interface Props { value: string }
+interface Props {
+  value: string;
+}
 const { value } = Astro.props;
 ---
 

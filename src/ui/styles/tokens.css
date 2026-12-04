@@ -1,4 +1,4 @@
-/* Design tokens: see DESIGN.md. Components use these only, never hex values. */
+/* Design tokens. Components use these only, never hex values. */
 :root {
   color-scheme: light dark;
 

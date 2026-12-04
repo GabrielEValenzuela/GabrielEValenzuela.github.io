@@ -1,35 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Text from '../components/Text.astro';
-import { getStudentsByRole } from '../../application/queries';
+import MentorshipList from '../components/MentorshipList.astro';
+import { getMentorshipsByKind } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const s = t(lang);
-const groups = getStudentsByRole();
+const groups = getMentorshipsByKind();
 ---
 
 <Base lang={lang} section="students" title={s.nav.students}>
   <PageHeader title={s.nav.students} intro={s.students.intro} />
   {groups.length === 0 && <p class="wrap section muted">{s.students.empty}</p>}
   {groups.map((g) => (
-    <section class="wrap section with-index" aria-labelledby={`role-${g.role}`}>
-      <header><h2 id={`role-${g.role}`}>{s.students.roles[g.role]}</h2></header>
-      <ul class="index-list">
-        {g.students.map((st) => (
-          <li>
-            <span class="idx"><Text value={st.period} /></span>
-            <div>
-              <h3><Text value={st.name} /></h3>
-              <p class="muted"><Text value={st.topic[lang]} /></p>
-              {st.repo && <p><a href={st.repo}>{s.students.repo}</a></p>}
-            </div>
-          </li>
-        ))}
-      </ul>
+    <section class="wrap section with-index" aria-labelledby={`kind-${g.kind}`}>
+      <header>
+        <h2 id={`kind-${g.kind}`}>{s.students.kinds[g.kind]}</h2>
+      </header>
+      <MentorshipList lang={lang} items={g.items} />
     </section>
   ))}
 </Base>
