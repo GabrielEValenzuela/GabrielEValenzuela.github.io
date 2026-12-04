@@ -1,16 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { hero } from '../../infrastructure/petri/hero';
-import {
-  enabled,
-  fire,
-  initialMarking,
-  isEnabled,
-  postset,
-  preset,
-  validate,
-  type Marking,
-  type Net,
-} from './net';
+import { createJsonHeroSource } from '../../infrastructure/petri/json-hero-source';
+
+const hero = createJsonHeroSource().heroNet();
+import { enabled, fire, initialMarking, isEnabled, postset, preset, validate, type Marking, type Net } from './net';
 
 /** Deterministic PRNG so the random-walk test is reproducible. */
 function mulberry32(seed: number) {
@@ -118,7 +110,12 @@ describe('hero net: producer/consumer with bounded buffer', () => {
 
   it('cannot put into a full buffer', () => {
     const fullBuffer: Marking = {
-      p_prod_idle: 0, p_prod_ready: 1, p_empty: 0, p_full: N, p_cons_idle: 0, p_cons_ready: 1,
+      p_prod_idle: 0,
+      p_prod_ready: 1,
+      p_empty: 0,
+      p_full: N,
+      p_cons_idle: 0,
+      p_cons_ready: 1,
     };
     expect(isEnabled(net, fullBuffer, 't_put')).toBe(false);
   });

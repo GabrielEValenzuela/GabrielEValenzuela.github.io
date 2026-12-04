@@ -9,3 +9,13 @@ export interface Course {
   /** Course materials (repository, classroom, slides). */
   readonly materials: string | null;
 }
+
+/** Material outside the regular courses: seminars, short courses, workshops. */
+export interface TeachingResource {
+  readonly year: number;
+  readonly title: Localized;
+  readonly url: string;
+}
+
+export const newestFirst = (items: readonly TeachingResource[]): TeachingResource[] =>
+  [...items].sort((a, b) => b.year - a.year);

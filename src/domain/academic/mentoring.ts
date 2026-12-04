@@ -1,20 +1,38 @@
 import type { Localized } from '../shared/i18n';
 
-/** Thesis students first: they are the longest, most visible collaborations. */
-export const STUDENT_ROLES = ['tesista', 'adscripto', 'ayudante'] as const;
-export type StudentRole = (typeof STUDENT_ROLES)[number];
+/**
+ * Supervised student work. One mentorship can involve several students
+ * (e.g. a thesis written by two).
+ */
+export const MENTORING_KINDS = ['thesis', 'research-assistant', 'teaching-assistant'] as const;
+export type MentoringKind = (typeof MENTORING_KINDS)[number];
+export type MentoringStatus = 'active' | 'finished';
 
-export interface Student {
+export interface Mentee {
   readonly name: string;
-  readonly role: StudentRole;
-  readonly period: string;
-  readonly topic: Localized;
-  readonly repo: string | null;
-  readonly photo: string | null;
+  readonly github: string | null;
+  readonly linkedin: string | null;
 }
 
-export function groupByRole(students: readonly Student[]): { role: StudentRole; students: Student[] }[] {
-  return STUDENT_ROLES
-    .map((role) => ({ role, students: students.filter((s) => s.role === role) }))
-    .filter((g) => g.students.length > 0);
+export interface Mentorship {
+  readonly kind: MentoringKind;
+  readonly students: readonly Mentee[];
+  /** Thesis title or work topic; null when not defined yet. */
+  readonly topic: Localized | null;
+  /** Gabi's role: Director, Asesor, … */
+  readonly role: Localized;
+  /** The students' degree programme, when known. */
+  readonly degree: Localized | null;
+  readonly period: string;
+  readonly status: MentoringStatus;
+}
+
+/** Thesis supervision first, then assistants; within a kind, ongoing work first. */
+export function groupByKind(items: readonly Mentorship[]): { kind: MentoringKind; items: Mentorship[] }[] {
+  return MENTORING_KINDS.map((kind) => ({
+    kind,
+    items: items
+      .filter((m) => m.kind === kind)
+      .sort((a, b) => Number(a.status === 'finished') - Number(b.status === 'finished')),
+  })).filter((g) => g.items.length > 0);
 }

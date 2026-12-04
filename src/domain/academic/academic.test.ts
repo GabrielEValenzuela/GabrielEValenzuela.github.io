@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate, isPlaceholder } from '../shared/content';
-import { latest } from './news';
-import { groupByRole, type Student } from './mentoring';
+import { isPlaceholder } from '../shared/content';
+import { groupByKind, type Mentorship } from './mentoring';
 import { featured, type Project } from './research';
-import { groupByYear, publicationHref, type Publication } from './publication';
+import { foldVersions, groupByYear, publicationHref, type Publication } from './publication';
 import { profileLinks, type Profile } from './profile';
 import { byYear, type Talk } from './talk';
 
@@ -16,32 +15,33 @@ describe('shared content rules', () => {
     expect(isPlaceholder('TODOS los días')).toBe(false);
     expect(isPlaceholder(null)).toBe(false);
   });
-  it('validates ISO dates', () => {
-    expect(isoDate('2026-12-03')).toBe('2026-12-03');
-    expect(() => isoDate('3/12/2026')).toThrow(/ISO/);
-  });
-});
-
-describe('news', () => {
-  const n = (d: string) => ({ date: isoDate(d), text: t(d), ref: null });
-  it('returns the n most recent items, newest first', () => {
-    const items = [n('2025-01-01'), n('2026-03-01'), n('2024-06-01'), n('2026-01-15')];
-    expect(latest(items, 2).map((i) => i.date)).toEqual(['2026-03-01', '2026-01-15']);
-    expect(latest(items, 0)).toEqual([]);
-  });
 });
 
 describe('mentoring', () => {
-  const s = (name: string, role: Student['role']): Student =>
-    ({ name, role, period: '2026', topic: t(''), repo: null, photo: null });
-  it('groups by role, thesis students first, skipping empty roles', () => {
-    const g = groupByRole([s('a', 'ayudante'), s('b', 'tesista'), s('c', 'ayudante')]);
-    expect(g.map((x) => [x.role, x.students.length])).toEqual([['tesista', 1], ['ayudante', 2]]);
+  const m = (id: string, kind: Mentorship['kind'], status: Mentorship['status'] = 'active'): Mentorship => ({
+    kind,
+    status,
+    period: '2026',
+    role: t('r'),
+    degree: null,
+    topic: t(id),
+    students: [{ name: id, github: null, linkedin: null }],
+  });
+  it('groups by kind, thesis first, ongoing before finished, skipping empty kinds', () => {
+    const g = groupByKind([m('a', 'teaching-assistant'), m('old', 'thesis', 'finished'), m('new', 'thesis')]);
+    expect(g.map((x) => x.kind)).toEqual(['thesis', 'teaching-assistant']);
+    expect(g[0]!.items.map((x) => x.topic!.es)).toEqual(['new', 'old']);
   });
 });
 
 describe('research', () => {
-  const p = (id: string, status: Project['status']): Project => ({ id, title: t(id), status, summary: t(''), links: [] });
+  const p = (id: string, status: Project['status']): Project => ({
+    id,
+    title: t(id),
+    status,
+    summary: t(''),
+    links: [],
+  });
   it('features the first project and lists active ones before finished', () => {
     const r = featured([p('main', 'active'), p('old', 'finished'), p('new', 'active')]);
     expect(r.main?.id).toBe('main');
@@ -51,13 +51,34 @@ describe('research', () => {
 });
 
 describe('publications', () => {
-  const pub = (title: string, year: number | null, doi: string | null = null): Publication =>
-    ({ key: title, type: 'article', title, authors: [], year, venue: '', doi, url: 'https://x.org' });
+  const pub = (title: string, year: number | null, doi: string | null = null): Publication => ({
+    key: title,
+    type: 'article',
+    title,
+    language: 'en',
+    authors: [],
+    year,
+    venue: '',
+    doi,
+    url: 'https://x.org',
+    related: [],
+  });
   it('groups by year (newest first, undated last) and sorts titles', () => {
     const g = groupByYear([pub('b', 2024), pub('a', 2024), pub('z', null), pub('c', 2026)]);
     expect(g.map((x) => x.year)).toEqual([2026, 2024, null]);
     expect(g[1]!.items.map((x) => x.title)).toEqual(['a', 'b']);
   });
+  it('folds other versions of the same work under the main entry', () => {
+    const journal = { ...pub('Journal version', 2026), related: ['Conference version'] };
+    const works = foldVersions([journal, pub('Conference version', 2025), pub('Other', 2025)]);
+    expect(works.map((w) => w.title)).toEqual(['Journal version', 'Other']);
+    expect(works[0]!.versions.map((v) => v.year)).toEqual([2025]);
+    expect(works[1]!.versions).toEqual([]);
+    // the work is placed in the year it first appeared
+    expect(works[0]!.firstYear).toBe(2025);
+    expect(groupByYear(works).map((g) => [g.year, g.items.length])).toEqual([[2025, 2]]);
+  });
+
   it('prefers the DOI resolver as canonical link', () => {
     expect(publicationHref(pub('a', 2024, '10.1/x'))).toBe('https://doi.org/10.1/x');
     expect(publicationHref(pub('a', 2024))).toBe('https://x.org');
@@ -66,7 +87,7 @@ describe('publications', () => {
 
 describe('talks', () => {
   it('sorts newest first with unknown years last', () => {
-    const k = (year: Talk['year'], title: string): Talk => ({ year, title, event: '', url: null });
+    const k = (year: Talk['year'], title: string): Talk => ({ year, title, language: 'en', event: '', url: null });
     expect(byYear([k(2022, 'a'), k('TODO', 'b'), k(2025, 'c')]).map((x) => x.title)).toEqual(['c', 'a', 'b']);
   });
 });

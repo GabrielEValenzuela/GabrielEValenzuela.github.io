@@ -7,6 +7,12 @@ export interface CvEntry {
   readonly detail: Localized | null;
 }
 
+export interface Cv {
+  /** Professional summary for recruiters: factual, no personal remarks. */
+  readonly summary: Localized;
+  readonly sections: readonly CvSection[];
+}
+
 export interface CvSection {
   readonly id: string;
   readonly title: Localized;
