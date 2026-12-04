@@ -1,0 +1,16 @@
+# Other courses, seminars and teaching material (outside the regular courses).
+- year: 2024
+  title: { es: Seminarios de C, en: C seminars }
+  url: https://github.com/GabrielEValenzuela/C-Seminars
+- year: 2024
+  title: { es: "Curso de RTOS con Zephyr (nRF7002)", en: "RTOS course with Zephyr (nRF7002)" }
+  url: https://github.com/GabrielEValenzuela/ZephyrCourse
+- year: 2022
+  title: { es: "Curso de Java (CEU, FCEFyN)", en: "Java course (CEU, FCEFyN)" }
+  url: https://github.com/GabrielEValenzuela/CursoJava2022
+- year: 2022
+  title: { es: "Curso de Python (CEU, FCEFyN)", en: "Python course (CEU, FCEFyN)" }
+  url: https://github.com/GabrielEValenzuela/CursoPython2022
+- year: 2021
+  title: { es: "Curso intensivo de Python (verano 2021)", en: "Intensive Python course (summer 2021)" }
+  url: https://github.com/GabrielEValenzuela/CursoIntensivoPython

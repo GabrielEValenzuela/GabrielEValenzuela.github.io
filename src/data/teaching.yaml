@@ -13,7 +13,7 @@
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
   program: https://fcefyn.unc.edu.ar/documents/5564/10-09814-Sistemas_Distribuidos.docx.pdf
-  materials: null
+  materials: https://github.com/GabrielEValenzuela/CMakeClassExample
 - name:
     es: Algoritmos y Estructuras de Datos
     en: Algorithms and Data Structures
@@ -34,4 +34,4 @@
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
   program: https://fcefyn.unc.edu.ar/documents/5703/10-04075-Electr%C3%B3nica_Digital_3.docx.pdf
-  materials: null
+  materials: https://github.com/GabrielEValenzuela/MicrocontrollerExamples

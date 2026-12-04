@@ -1,13 +1,12 @@
 # Identity, affiliations and public profiles. Validated by src/infrastructure/content/schemas.ts.
 # Anything marked TODO: is a placeholder you must fill in. Placeholder links are hidden on the site.
-name: Gabriel E. Valenzuela
+name: Gabriel Valenzuela
 short: Gabi
-# One sentence for the home hero: what you do and for whom.
+# Home hero: who you are, in your own words.
 headline:
-  es: Ingeniero en Computación. Enseño Sistemas Operativos y Algoritmos en la FCEFyN–UNC, soy Senior Software Engineer en Mercado Libre e investigo Redes de Petri con PetriNet Studio.
-  en: Computer engineer. I teach Operating Systems and Algorithms at FCEFyN–UNC, work as a Senior Software Engineer at Mercado Libre and research Petri nets with PetriNet Studio.
+  es: Ingeniero en Computación y docente universitario. Me apasionan la tecnología, la electrónica y las comunicaciones. Estoico, siempre aprendiendo. Fan del buen asado y del tereré; de vez en cuando, de un buen vinito o un fernecito.
+  en: Computer engineer and university teacher. Passionate about technology, electronics and communications. A Stoic, always learning. Fan of a proper asado and tereré, and now and then of a good glass of wine or a fernet.
 email: gabriel.valenzuela@unc.edu.ar
-photo: "TODO: /foto.jpg (cuadrada, ≥ 480px, en public/)"
 roles:
   - es: Profesor Asistente, FCEFyN–UNC
     en: Assistant Professor, FCEFyN–UNC
@@ -17,6 +16,8 @@ roles:
     en: MSc in Software Engineering, UNLP (in progress)
   - es: Especialización en Inteligencia Artificial, FIUBA (en curso)
     en: Specialization in Artificial Intelligence, FIUBA (in progress)
+  - es: Miembro de IEEE (Young Professionals y Computer Society)
+    en: IEEE member (Young Professionals and Computer Society)
 affiliations:
   - name: Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba
     short: FCEFyN–UNC
@@ -33,15 +34,17 @@ affiliations:
 links:
   github: https://github.com/GabrielEValenzuela
   researchgate: https://www.researchgate.net/profile/Gabriel-Valenzuela-2
-  orcid: "TODO: https://orcid.org/0000-…"
+  orcid: https://orcid.org/0009-0009-1508-3260
   scholar: "TODO:"
+  youtube: https://www.youtube.com/@ce-gabi_val
   linkedin: https://www.linkedin.com/in/gabriel-emanuel-valenzuela
 bio:
   es: >-
     Soy Ingeniero en Computación (UNC, 2022). Desde 2024 soy Profesor Asistente en la
     FCEFyN–UNC, en Sistemas Operativos, Sistemas Distribuidos, Algoritmos y Estructuras
-    de Datos, Ingeniería de Software y Hardware y Electrónica Digital III. En la industria trabajé en Globant y en Wazuh como
-    ingeniero de C y C++, y hoy soy Senior Software Engineer en Mercado Libre. Desde
+    de Datos, Ingeniería de Software y Hardware y Electrónica Digital III. En la industria
+    trabajé en Globant y en Wazuh como ingeniero de C y C++, y hoy soy Senior Software
+    Engineer en Mercado Libre. Desde
     2019 investigo Redes de Petri en el Laboratorio de Arquitectura de Computadoras
     (LAC), con trabajos en las JAIIO y en el Electronic Journal of SADIO y charlas en
     Meeting C++. Curso la Maestría en Ingeniería de Software en la UNLP, con una tesis
@@ -49,8 +52,9 @@ bio:
   en: >-
     I am a computer engineer (UNC, 2022). Since 2024 I have been an Assistant Professor
     at FCEFyN–UNC, teaching Operating Systems, Distributed Systems, Algorithms and Data
-    Structures, Software and Hardware Engineering and Digital Electronics III. In industry I worked at Globant and at Wazuh as a C and
-    C++ engineer, and I am now a Senior Software Engineer at Mercado Libre. Since 2019 I
+    Structures, Software and Hardware Engineering and Digital Electronics III. In industry
+    I worked at Globant and at Wazuh as a C and C++ engineer, and I am now a Senior
+    Software Engineer at Mercado Libre. Since 2019 I
     have researched Petri nets at the Computer Architecture Laboratory (LAC), publishing
     at JAIIO and in the Electronic Journal of SADIO and speaking at Meeting C++. I am
     pursuing an MSc in Software Engineering at UNLP, with a thesis on PetriNet Studio,

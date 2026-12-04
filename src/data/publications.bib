@@ -1,60 +1,118 @@
 % Publications, parsed at build time by src/infrastructure/bibtex/parse.ts and grouped by year.
-% Sources: Gabriel's CV, his public LinkedIn profile, SADIO / UNLP journal pages (2026-12-03).
-% TODO: verify author order and add DOIs/links where missing.
+% Source of truth: Gabriel's ResearchGate profile (Publications, 2026-12-03), cross-checked with
+% the SADIO / UNLP proceedings pages. TODO: add DOIs or links where missing.
+% Entry types shown on the site: article, inproceedings, poster, thesis, techreport.
+% Co-author is always "Luis Orlando Ventre" (one WICC poster prints "Luis Omar" by mistake).
+% related = {key}: the same work published elsewhere (e.g. the conference version of a journal
+% article). The site shows it under the main entry instead of as a separate publication.
+
+@poster{valenzuela2026wicc,
+  author       = {Valenzuela, Gabriel and Ludemann, Mauricio and Ventre, Luis Orlando and Micolini, Orlando},
+  title        = {{PetriNet Studio}: plataforma {SaaS} para simulaci{\'o}n, an{\'a}lisis y generaci{\'o}n autom{\'a}tica de c{\'o}digo concurrente a partir de {Redes de Petri}},
+  langid       = {spanish},
+  howpublished = {WICC 2026, Workshop de Investigadores en Ciencias de la Computaci{\'o}n, Ingenier{\'\i}a de Software},
+  year         = {2026},
+  url          = {https://wicc2026.uai.edu.ar/posters/ingenieria%20de%20software/16501.png}
+}
+
+@poster{ludemann2026wicc,
+  author       = {Ludemann, Mauricio and Ventre, Luis Orlando and Valenzuela, Gabriel and Micolini, Orlando},
+  title        = {Modelado y ejecuci{\'o}n de sistemas reactivos distribuidos mediante {Redes de Petri} no aut{\'o}nomas y microservicios},
+  langid       = {spanish},
+  howpublished = {WICC 2026, Workshop de Investigadores en Ciencias de la Computaci{\'o}n, Ingenier{\'\i}a de Software},
+  year         = {2026},
+  url          = {https://wicc2026.uai.edu.ar/posters/ingenieria%20de%20software/16259.pdf}
+}
 
 @article{ludemann2026reactivos,
-  author  = {Ludemann, Mauricio and Ventre, Luis Orlando and Micolini, Orlando and Valenzuela, Gabriel E.},
+  author  = {Ludemann, Mauricio and Ventre, Luis Orlando and Valenzuela, Gabriel and Micolini, Orlando},
   title   = {Modelado mejorado de sistemas reactivos mediante {Redes de Petri} no aut{\'o}nomas y microservicios},
-  journal = {Electronic Journal of SADIO (EJS), vol. 25, n.º 2},
-  year    = {2026}
+  langid  = {spanish},
+  journal = {SADIO Electronic Journal of Informatics and Operations Research (EJS), vol. 25, n.º 2},
+  year    = {2026},
+  url     = {https://revistas.unlp.edu.ar/ejs/article/view/20975/21975},
+  related = {ludemann2025reactive}
 }
 
 @article{ventre2026avpi,
-  author  = {Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio and Valenzuela, Gabriel E.},
+  author  = {Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio and Valenzuela, Gabriel},
   title   = {{AvPI}: an{\'a}lisis extendido del paralelismo promedio en sistemas modelados con {Redes de Petri} {S3PR} bajo pol{\'\i}ticas de prevenci{\'o}n de interbloqueos},
-  journal = {Electronic Journal of SADIO (EJS), vol. 25, n.º 2},
-  year    = {2026}
-}
-
-@inproceedings{ventre2025avpi,
-  author    = {Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio and Valenzuela, Gabriel E.},
-  title     = {{AvPI}: An Algorithm to Quantify Average Parallelism in {S3PR} {Petri} Nets with Deadlock Prevention Policies},
-  booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
-  year      = {2025},
-  url       = {https://revistas.unlp.edu.ar/JAIIO/article/download/19844/20072/95180}
-}
-
-@inproceedings{valenzuela2025cpp,
-  author    = {Valenzuela, Gabriel E. and Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio},
-  title     = {La importancia de la ense{\~n}anza de {C++} en la carrera de Ingenier{\'\i}a en Computaci{\'o}n en Argentina},
-  booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
-  year      = {2025}
+  langid  = {spanish},
+  journal = {SADIO Electronic Journal of Informatics and Operations Research (EJS), vol. 25, n.º 2},
+  year    = {2026},
+  doi     = {10.24215/15146774e113},
+  url     = {https://revistas.unlp.edu.ar/ejs/article/view/20976/21976},
+  related = {ventre2025avpi}
 }
 
 @inproceedings{ludemann2025reactive,
-  author    = {Ludemann, Mauricio and Ventre, Luis Orlando and Micolini, Orlando and Valenzuela, Gabriel E.},
-  title     = {Modeling Reactive Systems Using Non-Autonomous {Petri} Nets and Microservices},
+  author    = {Ludemann, Mauricio and Ventre, Luis Orlando and Valenzuela, Gabriel and Micolini, Orlando},
+  title     = {Modelado de sistemas reactivos mediante {Redes de Petri} no aut{\'o}nomas y microservicios},
+  langid    = {spanish},
   booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
-  year      = {2025}
+  year      = {2025},
+  url       = {https://revistas.unlp.edu.ar/JAIIO/article/view/19845/20076}
+}
+
+@inproceedings{ventre2025avpi,
+  author    = {Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio and Valenzuela, Gabriel},
+  title     = {{AvPI}: An Algorithm for Quantifying Average Parallelism in {S3PR} {Petri} Nets with Deadlock Prevention Policies},
+  langid    = {english},
+  booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
+  year      = {2025},
+  url       = {https://revistas.unlp.edu.ar/JAIIO/article/view/19844/20072}
+}
+
+@inproceedings{valenzuela2025cpp,
+  author    = {Valenzuela, Gabriel and Ventre, Luis Orlando and Micolini, Orlando and Ludemann, Mauricio},
+  title     = {La importancia de la ense{\~n}anza de {C++} en la carrera de Ingenier{\'\i}a en Computaci{\'o}n en Argentina},
+  langid    = {spanish},
+  booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
+  year      = {2025},
+  url       = {https://revistas.unlp.edu.ar/JAIIO/article/view/19841/20069}
 }
 
 @inproceedings{valenzuela2025python,
-  author    = {Valenzuela, Gabriel E. and {TODO: coautores}},
-  title     = {The Importance of {Python} in Teaching Mathematics in Engineering Programs},
+  author    = {Valenzuela, Gabriel and Micolini, Orlando and Natali, Osvaldo and Pastore, Liliana and Ventre, Luis Orlando and Ludemann, Mauricio},
+  title     = {La importancia de {Python} en la ense{\~n}anza de la matem{\'a}tica en las carreras de ingenier{\'\i}a},
+  langid    = {spanish},
   booktitle = {54 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
-  year      = {2025}
+  year      = {2025},
+  url       = {https://revistas.unlp.edu.ar/JAIIO/article/view/19842/20070}
 }
 
-@inproceedings{ventre2024cobertura,
-  author    = {Ventre, Luis Orlando and Micolini, Orlando and Valenzuela, Gabriel E. and Ludemann, Mauricio},
-  title     = {{Redes de Petri}, algoritmo para la construcci{\'o}n de {\'a}rboles de m{\'\i}nima cobertura},
-  booktitle = {53 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
-  year      = {2024}
+% Author order as printed in the paper header (ResearchGate lists Micolini first).
+@article{ventre2024cobertura,
+  author  = {Ventre, Luis Orlando and Micolini, Orlando and Valenzuela, Gabriel and Ludemann, Mauricio},
+  title   = {{Redes de Petri}, algoritmo para la construcci{\'o}n de {\'a}rboles de m{\'\i}nima cobertura},
+  langid  = {spanish},
+  journal = {53 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC)},
+  year    = {2024},
+  url     = {https://www.researchgate.net/publication/383873554_Redes_de_Petri_algoritmo_para_la_construccion_de_arboles_de_minima_cobertura}
 }
 
-@inproceedings{valenzuela2024domo,
-  author    = {Valenzuela, Gabriel E. and {TODO: coautores}},
+% Author order as printed in the paper header (Memorias de las 53 JAIIO, SAIC, ISSN 2451-7496, p. 40).
+@inproceedings{micolini2024domo,
+  author    = {Micolini, Orlando and Ventre, Luis Orlando and Valenzuela, Gabriel and Tantera, Julian and Zanotti, Emiliano},
   title     = {Dise{\~n}o de domo est{\'a}tico},
-  booktitle = {53 JAIIO},
-  year      = {2024}
+  langid    = {spanish},
+  booktitle = {53 JAIIO, Simposio Argentino de Ingenier{\'\i}a en Computaci{\'o}n (SAIC), Bahía Blanca},
+  year      = {2024},
+  url       = {https://www.researchgate.net/publication/383876036_Diseno_de_domo_estatico}
+}
+
+@techreport{valenzuela2022ps,
+  author      = {Valenzuela, Gabriel},
+  title       = {Informe final de Pr{\'a}ctica Supervisada: estado del arte de los simuladores de {Redes de Petri}},
+  langid      = {spanish},
+  institution = {Ingenier{\'\i}a en Computaci{\'o}n, FCEFyN, Universidad Nacional de C{\'o}rdoba},
+  year        = {2022}
+}
+
+@thesis{valenzuela2022tesis,
+  author = {Valenzuela, Gabriel},
+  title  = {Algoritmo de m{\'\i}nima cobertura de {Redes de Petri} vectorizado y monitor concurrente de alto rendimiento},
+  langid = {spanish},
+  school = {Tesis de grado, Ingenier{\'\i}a en Computaci{\'o}n, FCEFyN, Universidad Nacional de C{\'o}rdoba},
+  year   = {2022}
 }

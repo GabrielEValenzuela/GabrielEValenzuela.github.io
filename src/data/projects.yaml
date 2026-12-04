@@ -17,11 +17,28 @@
     - label: { es: "Charla en Meeting C++ 2025", en: "Talk at Meeting C++ 2025" }
       url: https://meetingcpp.com/2025/Talks/items/PetriNet_Studio__Architecting_a_SaaS_Simulator_in_Modern_Cpp.html
     - label: { es: Repositorio, en: Repository }
-      url: "TODO:"
+      url: https://github.com/GabrielEValenzuela/petrinetstudio
+- id: computer-laboratory
+  title:
+    es: Laboratorio de Computación, Escuela de Ingeniería en Computación
+    en: Computer Laboratory, School of Computer Engineering
+  status: active
+  summary:
+    es: >-
+      Coordino un equipo de investigación en gestión de proyectos e ingeniería de software.
+      Proyectos abiertos del laboratorio: un clúster Kubernetes sobre servidores reutilizados,
+      un sistema de monitoreo de acceso del personal y un foro colaborativo para la carrera.
+    en: >-
+      I coordinate a research team in project management and software engineering. The
+      laboratory's open projects include a Kubernetes cluster on repurposed servers, a staff
+      access monitoring system and a collaborative forum for the degree programme.
+  links:
+    - label: { es: Proyectos en GitHub, en: Projects on GitHub }
+      url: https://github.com/Esc-IngComp-UNC
 - id: degree-thesis
   title:
-    es: "Tesis de grado: árbol de cobertura mínima vectorizado"
-    en: "Undergraduate thesis: vectorized minimum coverability tree"
+    es: "Tesis de grado: algoritmo de mínima cobertura de Redes de Petri vectorizado y monitor concurrente de alto rendimiento"
+    en: "Undergraduate thesis: vectorized minimum-coverage algorithm for Petri nets and a high-performance concurrent monitor"
   status: finished
   summary:
     es: >-

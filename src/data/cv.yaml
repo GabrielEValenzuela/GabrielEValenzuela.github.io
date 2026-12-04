@@ -1,13 +1,34 @@
 # CV sections render in this order; publications and talks are appended from their own files.
 # Each entry: when, title {es,en}, where, detail {es,en} (optional).
+# Professional summary for recruiters (HR): factual, no personal remarks.
+summary:
+  es: >-
+    Ingeniero en Computación (UNC) y Senior Software Engineer en Mercado Libre, con
+    experiencia en desarrollo de software desde 2019 y foco en C y C++. En Wazuh y Globant
+    diseñé e implementé funcionalidades multiplataforma (Unix y Windows), casos de prueba,
+    depuración y análisis de rendimiento. Profesor Asistente en la FCEFyN–UNC desde 2024
+    (Sistemas Operativos, Sistemas Distribuidos, Algoritmos y Estructuras de Datos,
+    Ingeniería de Software y Hardware, Electrónica Digital III). Investigador en Redes de
+    Petri en el LAC, con publicaciones en las JAIIO y en el Electronic Journal of SADIO y
+    charlas en Meeting C++. Maestría en Ingeniería de Software (UNLP) y Especialización en
+    Inteligencia Artificial (FIUBA) en curso.
+  en: >-
+    Computer engineer (UNC) and Senior Software Engineer at Mercado Libre, developing
+    software since 2019 with a focus on C and C++. At Wazuh and Globant I designed and
+    implemented cross-platform features (Unix and Windows), test cases, debugging and
+    performance analysis. Assistant Professor at FCEFyN–UNC since 2024 (Operating Systems,
+    Distributed Systems, Algorithms and Data Structures, Software and Hardware Engineering,
+    Digital Electronics III). Petri net researcher at LAC, with papers at JAIIO and in the
+    Electronic Journal of SADIO and talks at Meeting C++. Currently pursuing an MSc in
+    Software Engineering (UNLP) and a Specialization in Artificial Intelligence (FIUBA).
 sections:
   - id: experience
     title: { es: Experiencia profesional, en: Professional experience }
     entries:
-      - when: "TODO: 2025–presente"
+      - when: 2025–presente
         title: { es: Senior Software Engineer, en: Senior Software Engineer }
         where: Mercado Libre, Córdoba
-      - when: "2022–TODO"
+      - when: 2022–2025
         title: { es: Senior Software Engineer (C y C++), en: Senior Software Engineer (C and C++) }
         where: Wazuh Inc.
         detail:
@@ -67,7 +88,7 @@ sections:
         detail:
           es: "Tesis: PetriNet Studio."
           en: "Thesis: PetriNet Studio."
-      - when: "TODO: año–en curso"
+      - when: 2026–en curso
         title: { es: Especialización en Inteligencia Artificial, en: Specialization in Artificial Intelligence }
         where: Facultad de Ingeniería, UBA (FIUBA)
       - when: 2023
@@ -92,6 +113,9 @@ sections:
         detail:
           es: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
           en: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
+      - when: ""
+        title: { es: Miembro de IEEE, en: IEEE member }
+        where: IEEE Computer Society; IEEE Young Professionals; Subsección Córdoba
       - when: ""
         title: { es: Miembro de RUNIC, en: Member of RUNIC }
         where: Red Universitaria de Ingeniería en Computación

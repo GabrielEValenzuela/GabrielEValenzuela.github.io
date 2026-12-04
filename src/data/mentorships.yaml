@@ -1,0 +1,38 @@
+# Supervised student work. kind: thesis | research-assistant | teaching-assistant
+# status: active | finished. Each student may have github / linkedin links (optional).
+- kind: thesis
+  status: active
+  period: 2026–
+  role: { es: Asesor de tesis, en: Thesis advisor }
+  degree: { es: Ingeniería Biomédica, en: Biomedical Engineering }
+  topic:
+    es: Simulador de la mecánica respiratoria
+    en: Respiratory mechanics simulator
+  students:
+    - name: Evelyn Barcena
+    - name: María Hernández Garrigo
+
+- kind: thesis
+  status: finished
+  period: 2026
+  role: { es: Asesor de tesis, en: Thesis advisor }
+  degree: { es: Ingeniería Biomédica, en: Biomedical Engineering }
+  topic:
+    es: Automatización del proceso en braquiterapia de alta tasa de dosis
+    en: Automation of the high-dose-rate brachytherapy process
+  students:
+    - name: Julieta Borelli
+    - name: Macarena Cruellas
+
+- kind: teaching-assistant
+  status: active
+  period: 2024–
+  role: { es: Ayudante alumno, en: Teaching assistant }
+  degree: null
+  topic:
+    es: Sistemas Operativos, Sistemas Distribuidos e Ingeniería de Software y Hardware
+    en: Operating Systems, Distributed Systems and Software and Hardware Engineering
+  students:
+    - name: Nicolas Melia
+      github: https://github.com/NicoxMelia
+      linkedin: https://www.linkedin.com/in/melia-nicolas
