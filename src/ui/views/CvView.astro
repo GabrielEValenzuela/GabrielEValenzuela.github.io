@@ -9,6 +9,7 @@ import MentorshipList from '../components/MentorshipList.astro';
 import { getCv, getMentorshipsByKind, getProfile, getPublicationsByYear, getTalks } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
+import { formatPeriod } from '../format';
 
 interface Props {
   lang: Lang;
@@ -58,9 +59,7 @@ const mentorships = getMentorshipsByKind().flatMap((g) => g.items);
       <ul class="index-list">
         {sec.entries.map((e) => (
           <li>
-            <span class="idx">
-              <Text value={e.when} />
-            </span>
+            <span class="idx">{e.period && formatPeriod(e.period, lang)}</span>
             <div>
               <h3>
                 <Text value={e.title[lang]} />

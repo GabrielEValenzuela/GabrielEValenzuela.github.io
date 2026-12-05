@@ -7,6 +7,7 @@ import { z } from 'astro/zod';
 import { isPlaceholder } from '../../domain/shared/content';
 import { PROFILE_LINKS } from '../../domain/academic/profile';
 import { MENTORING_KINDS } from '../../domain/academic/mentoring';
+import { notAfter, type YearMonth } from '../../domain/academic/cv';
 
 const text = z.string().trim().min(1);
 /** Free text that may be empty; bare YAML numbers (e.g. a year) are accepted as text. */
@@ -115,6 +116,14 @@ export const talksSchema = z.array(
   }),
 );
 
+/** "2025" or "2025-12" in the data; a year/month pair in the domain. */
+const yearMonth = z
+  .union([z.number().int().min(1900), z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'must be YYYY or YYYY-MM')])
+  .transform((v): YearMonth => {
+    const [year, month] = String(v).split('-');
+    return { year: Number(year), month: month ? Number(month) : null };
+  });
+
 export const cvSchema = z.object({
   summary: localized,
   sections: z.array(
@@ -122,12 +131,20 @@ export const cvSchema = z.object({
       id: text,
       title: localized,
       entries: z.array(
-        z.object({
-          when: anyText,
-          title: localized,
-          where: anyText,
-          detail: localized.nullish().transform((d) => d ?? null),
-        }),
+        z
+          .object({
+            from: yearMonth.optional(),
+            to: z.union([z.literal('present'), yearMonth]).optional(),
+            title: localized,
+            where: anyText,
+            detail: localized.nullish().transform((d) => d ?? null),
+          })
+          .refine((e) => e.to === undefined || e.from !== undefined, { message: 'needs from', path: ['from'] })
+          .refine((e) => !e.from || !e.to || e.to === 'present' || notAfter(e.from, e.to), {
+            message: 'must not come before from',
+            path: ['to'],
+          })
+          .transform(({ from, to, ...rest }) => ({ ...rest, period: from ? { from, to: to ?? null } : null })),
       ),
     }),
   ),

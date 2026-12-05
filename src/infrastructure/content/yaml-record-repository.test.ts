@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createYamlRecordRepository, load } from './yaml-record-repository';
-import { coursesSchema, mentorshipsSchema, profileSchema } from './schemas';
+import { coursesSchema, cvSchema, mentorshipsSchema, profileSchema } from './schemas';
 
 describe('YAML record repository (real src/data files)', () => {
   const repo = createYamlRecordRepository();
@@ -15,6 +15,8 @@ describe('YAML record repository (real src/data files)', () => {
     expect(repo.publications().every((p) => p.language)).toBe(true);
     expect(repo.talks().length).toBeGreaterThan(0);
     expect(repo.teachingResources().length).toBeGreaterThan(0);
+    const [current] = repo.cv().sections[0]!.entries;
+    expect(current!.period).toEqual({ from: { year: 2025, month: 12 }, to: 'present' });
   });
 
   it('drops placeholder links but keeps real ones', () => {
@@ -58,5 +60,18 @@ describe('boundary validation', () => {
     expect(() =>
       load('profile.yaml', yaml({ ...base, affiliations: [{ name: 'a', short: 'a', url: 'ftp://x' }] }), profileSchema),
     ).toThrow(/URL/);
+  });
+
+  it('parses CV periods and rejects impossible ones', () => {
+    const cv = (entry: object) =>
+      yaml({ summary: { es: 'a', en: 'b' }, sections: [{ id: 'x', title: { es: 'a', en: 'b' }, entries: [entry] }] });
+    const title = { es: 'a', en: 'b' };
+    const entry = (e: object) => load('cv.yaml', cv({ title, ...e }), cvSchema).sections[0]!.entries[0]!;
+    expect(entry({}).period).toBeNull();
+    expect(entry({ from: 2023 }).period).toEqual({ from: { year: 2023, month: null }, to: null });
+    expect(entry({ from: '2022-09', to: '2024-03' }).period?.to).toEqual({ year: 2024, month: 3 });
+    expect(() => entry({ to: 2024 })).toThrow(/from/);
+    expect(() => entry({ from: '2024-06', to: '2024-01' })).toThrow(/to/);
+    expect(() => entry({ from: '2024-13' })).toThrow(/YYYY/);
   });
 });

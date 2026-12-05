@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isPlaceholder } from '../shared/content';
 import { groupByKind, type Mentorship } from './mentoring';
 import { featured, type Project } from './research';
+import { notAfter } from './cv';
 import { foldVersions, groupByYear, publicationHref, type Publication } from './publication';
 import { profileLinks, type Profile } from './profile';
 import { byYear, type Talk } from './talk';
@@ -119,5 +120,16 @@ describe('profile', () => {
   it('lists existing links in a stable order', () => {
     const p = { links: { linkedin: 'l', github: 'g' } } as unknown as Profile;
     expect(profileLinks(p).map((l) => l.kind)).toEqual(['github', 'linkedin']);
+  });
+});
+
+describe('notAfter', () => {
+  const ym = (year: number, month: number | null = null) => ({ year, month });
+  it('orders year-months and treats a bare year as the whole year', () => {
+    expect(notAfter(ym(2022, 9), ym(2024, 3))).toBe(true);
+    expect(notAfter(ym(2024, 3), ym(2022, 9))).toBe(false);
+    expect(notAfter(ym(2024, 6), ym(2024))).toBe(true);
+    expect(notAfter(ym(2024), ym(2024, 1))).toBe(true);
+    expect(notAfter(ym(2025), ym(2024, 12))).toBe(false);
   });
 });

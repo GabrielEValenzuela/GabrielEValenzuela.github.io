@@ -1,54 +1,70 @@
 # CV sections render in this order; publications and talks are appended from their own files.
-# Each entry: when, title {es,en}, where, detail {es,en} (optional).
+# Each entry: from / to (YYYY or YYYY-MM; to: present while ongoing; leave both out for timeless rows),
+# title {es,en}, where, detail {es,en} (optional). Dates and roles follow LinkedIn.
 # Professional summary for recruiters (HR): factual, no personal remarks.
 summary:
   es: >-
-    Ingeniero en Computación (UNC) y Senior Software Engineer en Mercado Libre, con
-    experiencia en desarrollo de software desde 2019 y foco en C y C++. En Wazuh y Globant
-    diseñé e implementé funcionalidades multiplataforma (Unix y Windows), casos de prueba,
-    depuración y análisis de rendimiento. Profesor Asistente en la FCEFyN–UNC desde 2024
-    en Sistemas Operativos, Sistemas Distribuidos y Algoritmos y Estructuras de Datos;
-    también en Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026).
-    Investigador en Redes de
-    Petri en el LAC, con publicaciones en las JAIIO y en el Electronic Journal of SADIO y
-    charlas en Meeting C++. Maestría en Ingeniería de Software (UNLP) y Especialización en
-    Inteligencia Artificial (FIUBA) en curso.
+    Ingeniero en Computación (UNC) y Senior Software Engineer en Mercado Libre, donde diseño y
+    desarrollo servicios de alto rendimiento en Go para pagos. Desarrollo software desde 2019,
+    con foco en C y C++: en Wazuh (2022–2025), soluciones de seguridad en tiempo real para Unix y
+    Windows, con pruebas, depuración y optimización de rendimiento; en Globant (2022), el
+    videojuego UFC 5. Docente en la FCEFyN–UNC desde 2024 y Profesor Asistente desde 2025 en
+    Algoritmos y Estructuras de Datos, Sistemas Operativos y Sistemas Distribuidos; también en
+    Electrónica Digital II y III (2025) e Ingeniería de Software y Hardware (2026). Investigador
+    en Redes de Petri en el LAC, con publicaciones en las JAIIO y en el Electronic Journal of
+    SADIO y charlas en Meeting C++. Maestría en Ingeniería de Software (UNLP) y Especialización
+    en Inteligencia Artificial (FIUBA) en curso.
   en: >-
-    Computer engineer (UNC) and Senior Software Engineer at Mercado Libre, developing
-    software since 2019 with a focus on C and C++. At Wazuh and Globant I designed and
-    implemented cross-platform features (Unix and Windows), test cases, debugging and
-    performance analysis. Assistant Professor at FCEFyN–UNC since 2024 in Operating
-    Systems, Distributed Systems and Algorithms and Data Structures; previously also Digital
-    Electronics III (2025) and Software and Hardware Engineering (2026). Petri net
-    researcher at LAC, with papers at JAIIO and in the
-    Electronic Journal of SADIO and talks at Meeting C++. Currently pursuing an MSc in
-    Software Engineering (UNLP) and a Specialization in Artificial Intelligence (FIUBA).
+    Computer engineer (UNC) and Senior Software Engineer at Mercado Libre, designing and
+    building high-performance Go services for payments. Developing software since 2019 with a
+    focus on C and C++: at Wazuh (2022–2025), real-time security solutions for Unix and Windows,
+    including testing, debugging and performance optimization; at Globant (2022), the UFC 5
+    video game. Teaching at FCEFyN–UNC since 2024 and Assistant Professor since 2025 in
+    Algorithms and Data Structures, Operating Systems and Distributed Systems; also Digital
+    Electronics II and III (2025) and Software and Hardware Engineering (2026). Petri net
+    researcher at LAC, with papers at JAIIO and in the Electronic Journal of SADIO and talks at
+    Meeting C++. Currently pursuing an MSc in Software Engineering (UNLP) and a Specialization
+    in Artificial Intelligence (FIUBA).
 sections:
   - id: experience
     title: { es: Experiencia profesional, en: Professional experience }
     entries:
-      - when: 2025–presente
+      - from: 2025-12
+        to: present
         title: { es: Senior Software Engineer, en: Senior Software Engineer }
         where: Mercado Libre, Córdoba
-      - when: 2022–2025
-        title: { es: Senior Software Engineer (C y C++), en: Senior Software Engineer (C and C++) }
+        detail:
+          es: Diseño y desarrollo de servicios de alto rendimiento en Go para experiencias de pago seguras y escalables.
+          en: Designing and building high-performance Go services for secure, scalable payment experiences.
+      - from: 2024-01
+        to: 2025-12
+        title: { es: Senior Software Engineer I, en: Senior Software Engineer I }
         where: Wazuh Inc.
         detail:
-          es: Diseño e implementación de funcionalidades y casos de prueba para Unix y Windows; depuración, análisis de rendimiento y participación en la arquitectura del producto.
-          en: Designed and implemented features and test cases for Unix and Windows; debugging, performance analysis and product architecture.
-      - when: 2022
+          es: Desarrollo, pruebas y mantenimiento en C y C++ de soluciones de seguridad en tiempo real para detectar y responder a amenazas; optimización para un consumo mínimo de recursos, compatibilidad con distintos sistemas operativos y hardware, y participación en la arquitectura del producto.
+          en: C and C++ development, testing and maintenance of real-time security solutions that detect and respond to threats; optimization for minimal resource usage, compatibility across operating systems and hardware, and product architecture.
+      - from: 2022-09
+        to: 2024-03
+        title: { es: Junior Software Engineer III, en: Junior Software Engineer III }
+        where: Wazuh Inc.
+        detail:
+          es: Desarrollo, pruebas y mantenimiento en C y C++ dentro de un equipo multidisciplinario; compatibilidad multiplataforma (Unix y Windows).
+          en: C and C++ development, testing and maintenance in a cross-functional team; cross-platform compatibility (Unix and Windows).
+      - from: 2022-03
+        to: 2022-09
         title: { es: Software Engineer (C++), en: Software Engineer (C++) }
         where: Globant, Córdoba
         detail:
-          es: Desarrollo de videojuegos en C++, pantallas de interfaz y servicios de juego.
-          en: C++ game development, UI screens and game services.
-      - when: 2019–2022
+          es: Desarrollo del videojuego UFC 5 en C++ junto a equipos de arte, diseño y QA; implementación de funcionalidades, optimización y depuración, en ciclos ágiles.
+          en: C++ development of the UFC 5 video game alongside art, design and QA teams; feature implementation, optimization and debugging in agile cycles.
+      - from: 2019
+        to: 2022
         title: { es: Software y DevOps Engineer, en: Software and DevOps Engineer }
         where: Laboratorio de Arquitectura de Computadoras (LAC), FCEFyN–UNC
         detail:
           es: Algoritmos y herramientas para Redes de Petri, entre ellos un simulador en Java y un algoritmo de paralelización en C++.
           en: Algorithms and tools for Petri nets, including a Java simulator and a C++ parallelization algorithm.
-      - when: 2021
+      - from: 2021
         title: { es: Creador de contenido, en: Content creator }
         where: Digital House
         detail:
@@ -58,45 +74,66 @@ sections:
   - id: teaching
     title: { es: Docencia, en: Teaching }
     entries:
-      - when: 2024–presente
-        title: { es: Profesor Asistente, en: Assistant Professor }
-        where: FCEFyN–UNC
+      - from: 2025-10
+        to: present
+        title: { es: Profesor Asistente de Computación, en: Assistant Professor of Computer Science }
+        where: Departamento de Computación, FCEFyN–UNC
         detail:
-          es: "Sistemas Operativos, Sistemas Distribuidos y Algoritmos y Estructuras de Datos (desde 2024). Antes: Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026)."
-          en: "Operating Systems, Distributed Systems and Algorithms and Data Structures (since 2024). Previously: Digital Electronics III (2025) and Software and Hardware Engineering (2026)."
-      - when: 2020–2022
+          es: "Algoritmos y Estructuras de Datos, Sistemas Operativos y Sistemas Distribuidos; Ingeniería de Software y Hardware (2026). Fundamentos teóricos con resolución de problemas e implementación: estructuras de datos, diseño de algoritmos, recursión, ordenamiento y búsqueda, grafos, sistemas operativos y prácticas de ingeniería de software."
+          en: "Algorithms and Data Structures, Operating Systems and Distributed Systems; Software and Hardware Engineering (2026). Theory combined with problem-solving and implementation: data structures, algorithm design, recursion, sorting and searching, graphs, operating systems and software engineering practice."
+      - from: 2025-09
+        to: 2025-12
+        title: { es: Profesor Asistente de Electrónica Digital, en: Assistant Professor of Digital Electronics }
+        where: Departamento de Electrónica, FCEFyN–UNC
+        detail:
+          es: Electrónica Digital II y III; diseño e implementación de sistemas digitales aplicados a computadoras y sistemas embebidos.
+          en: Digital Electronics II and III; design and implementation of digital systems for computers and embedded systems.
+      - from: 2024-06
+        to: 2025-10
+        title: { es: Ayudante de cátedra de Computación, en: Teaching Assistant of Computer Science }
+        where: Departamento de Computación, FCEFyN–UNC
+        detail:
+          es: Algoritmos y Estructuras de Datos, Sistemas Operativos y Sistemas Distribuidos. Clases teóricas y prácticas, resolución de problemas, seguimiento y evaluación de estudiantes, con foco en algoritmos, estructuras de datos y C++ moderno.
+          en: Algorithms and Data Structures, Operating Systems and Distributed Systems. Lectures and practical sessions, problem-solving, student guidance and assessment, focused on algorithms, data structures and modern C++.
+      - from: 2020
+        to: 2022
         title: { es: Profesor particular, en: Private tutor }
         where: Freelance
 
   - id: research
     title: { es: Investigación, en: Research }
     entries:
-      - when: 2024–presente
+      - from: 2024
+        to: present
         title: { es: PetriNet Studio (tesis de maestría), en: PetriNet Studio (MSc thesis) }
         where: LAC, FCEFyN–UNC; UNLP
         detail:
           es: "Dirección: Dr. Orlando Micolini, Mg. Pablo Thomas. Coordinación de un equipo de investigación en el LAC."
           en: "Advisors: Dr. Orlando Micolini, Mg. Pablo Thomas. Coordinating a research team at LAC."
-      - when: 2019–presente
+      - from: 2019
+        to: present
         title: { es: Investigación en Redes de Petri, en: Petri net research }
         where: Laboratorio de Arquitectura de Computadoras (LAC), FCEFyN–UNC
 
   - id: education
     title: { es: Formación, en: Education }
     entries:
-      - when: 2024–en curso
+      - from: 2024-03
+        to: present
         title: { es: Maestría en Ingeniería de Software, en: MSc in Software Engineering }
         where: Facultad de Informática, UNLP
         detail:
           es: "Tesis: PetriNet Studio."
           en: "Thesis: PetriNet Studio."
-      - when: 2026–en curso
+      - from: 2026
+        to: present
         title: { es: Especialización en Inteligencia Artificial, en: Specialization in Artificial Intelligence }
         where: Facultad de Ingeniería, UBA (FIUBA)
-      - when: 2023
+      - from: 2023
         title: { es: Diplomatura en Ciberseguridad, en: Diploma in Cybersecurity }
         where: Universidad de Palermo
-      - when: 2015–2022
+      - from: 2015-03
+        to: 2022-03
         title: { es: Ingeniería en Computación, en: Computer Engineering }
         where: FCEFyN, Universidad Nacional de Córdoba
         detail:
@@ -106,56 +143,50 @@ sections:
   - id: service
     title: { es: Actividad académica, en: Academic service }
     entries:
-      - when: 2025
+      - from: 2025
         title: { es: "Chair, SAIC 2025", en: "Chair, SAIC 2025" }
         where: 54 JAIIO, Simposio Argentino de Ingeniería en Computación
-      - when: 2021–2024
+      - from: 2021
+        to: 2024
         title: { es: Voluntario técnico en conferencias de C++, en: Technical volunteer at C++ conferences }
         where: Digital Medium (Reino Unido, remoto)
         detail:
           es: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
           en: ACCU, C++Now, C++ on Sea, CppCon, CppOnline.
-      - when: ""
-        title: { es: Miembro de IEEE, en: IEEE member }
+      - title: { es: Miembro de IEEE, en: IEEE member }
         where: IEEE Computer Society; IEEE Young Professionals; Subsección Córdoba
-      - when: ""
-        title: { es: Miembro de RUNIC, en: Member of RUNIC }
+      - title: { es: Miembro de RUNIC, en: Member of RUNIC }
         where: Red Universitaria de Ingeniería en Computación
 
   - id: courses
     title: { es: Cursos, en: Courses }
     entries:
-      - when: 2021
+      - from: 2021
         title: { es: "Argentina Programa: #SeProgramar (60 h)", en: "Argentina Programa: #SeProgramar (60 h)" }
         where: Ministerio de Desarrollo Productivo
-      - when: 2021
+      - from: 2021
         title: { es: Diseño de contenidos en Android (200 h), en: Android content design (200 h) }
         where: Fundación Movistar
-      - when: 2020
+      - from: 2020
         title: { es: "Metodologías ágiles: Scrum", en: "Agile methodologies: Scrum" }
         where: UNC; IncluIT
-      - when: 2016
+      - from: 2016
         title: { es: Linux SysAdmin, en: Linux SysAdmin }
         where: Departamento de Informática
-      - when: 2014
+      - from: 2014
         title: { es: Soporte IT, en: IT Support }
         where: Instituto Nacional de Informática (aval UTN)
 
   - id: skills
     title: { es: Herramientas, en: Skills }
     entries:
-      - when: ""
-        title: { es: Lenguajes, en: Languages }
-        where: C++, C, Python, Go, Java, Bash, SQL
-      - when: ""
-        title: { es: Cómputo paralelo, en: Parallel computing }
+      - title: { es: Lenguajes, en: Languages }
+        where: C++, C, Go, Python, Java, Bash, SQL
+      - title: { es: Cómputo paralelo, en: Parallel computing }
         where: CUDA, OpenACC
-      - when: ""
-        title: { es: Diseño, en: Design }
+      - title: { es: Diseño, en: Design }
         where: UML, SysML, C4, Redes de Petri
-      - when: ""
-        title: { es: DevOps, en: DevOps }
+      - title: { es: DevOps, en: DevOps }
         where: Docker, Kubernetes, AWS, GitHub Actions, Jenkins, CMake
-      - when: ""
-        title: { es: Idiomas, en: Spoken languages }
+      - title: { es: Idiomas, en: Spoken languages }
         where: "Español (nativo), inglés (avanzado), italiano (básico)"
