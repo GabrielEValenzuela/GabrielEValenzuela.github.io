@@ -7,8 +7,9 @@ summary:
     experiencia en desarrollo de software desde 2019 y foco en C y C++. En Wazuh y Globant
     diseñé e implementé funcionalidades multiplataforma (Unix y Windows), casos de prueba,
     depuración y análisis de rendimiento. Profesor Asistente en la FCEFyN–UNC desde 2024
-    (Sistemas Operativos, Sistemas Distribuidos, Algoritmos y Estructuras de Datos,
-    Ingeniería de Software y Hardware, Electrónica Digital III). Investigador en Redes de
+    en Sistemas Operativos, Sistemas Distribuidos y Algoritmos y Estructuras de Datos;
+    también en Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026).
+    Investigador en Redes de
     Petri en el LAC, con publicaciones en las JAIIO y en el Electronic Journal of SADIO y
     charlas en Meeting C++. Maestría en Ingeniería de Software (UNLP) y Especialización en
     Inteligencia Artificial (FIUBA) en curso.
@@ -16,9 +17,10 @@ summary:
     Computer engineer (UNC) and Senior Software Engineer at Mercado Libre, developing
     software since 2019 with a focus on C and C++. At Wazuh and Globant I designed and
     implemented cross-platform features (Unix and Windows), test cases, debugging and
-    performance analysis. Assistant Professor at FCEFyN–UNC since 2024 (Operating Systems,
-    Distributed Systems, Algorithms and Data Structures, Software and Hardware Engineering,
-    Digital Electronics III). Petri net researcher at LAC, with papers at JAIIO and in the
+    performance analysis. Assistant Professor at FCEFyN–UNC since 2024 in Operating
+    Systems, Distributed Systems and Algorithms and Data Structures; previously also Digital
+    Electronics III (2025) and Software and Hardware Engineering (2026). Petri net
+    researcher at LAC, with papers at JAIIO and in the
     Electronic Journal of SADIO and talks at Meeting C++. Currently pursuing an MSc in
     Software Engineering (UNLP) and a Specialization in Artificial Intelligence (FIUBA).
 sections:
@@ -60,8 +62,8 @@ sections:
         title: { es: Profesor Asistente, en: Assistant Professor }
         where: FCEFyN–UNC
         detail:
-          es: Sistemas Operativos; Sistemas Distribuidos; Algoritmos y Estructuras de Datos; Ingeniería de Software y Hardware; Electrónica Digital III.
-          en: Operating Systems; Distributed Systems; Algorithms and Data Structures; Software and Hardware Engineering; Digital Electronics III.
+          es: "Sistemas Operativos y Sistemas Distribuidos (desde 2024); Algoritmos y Estructuras de Datos. Antes: Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026)."
+          en: "Operating Systems and Distributed Systems (since 2024); Algorithms and Data Structures. Previously: Digital Electronics III (2025) and Software and Hardware Engineering (2026)."
       - when: 2020–2022
         title: { es: Profesor particular, en: Private tutor }
         where: Freelance

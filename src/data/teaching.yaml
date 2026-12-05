@@ -1,10 +1,12 @@
-# Courses you teach at FCEFyN–UNC (current curriculum names).
+# Courses at FCEFyN–UNC (current curriculum names).
+# since / until: years taught; leave `until` out while you still teach the course.
 # program: official syllabus; materials: repository, classroom or slides. Both optional.
 - name:
     es: Sistemas Operativos
     en: Operating Systems
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
+  since: 2024
   program: https://fcefyn.unc.edu.ar/documents/5560/10-09810-Sistemas_Operativos.docx.pdf
   materials: null
 - name:
@@ -12,6 +14,7 @@
     en: Distributed Systems
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
+  since: 2024
   program: https://fcefyn.unc.edu.ar/documents/5564/10-09814-Sistemas_Distribuidos.docx.pdf
   materials: https://github.com/GabrielEValenzuela/CMakeClassExample
 - name:
@@ -19,6 +22,7 @@
     en: Algorithms and Data Structures
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
+  # TODO: first year taught
   program: https://fcefyn.unc.edu.ar/documents/5553/10-09802-Algoritmos_y_Estructuras_de_Datos-v02.pdf
   materials: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
 - name:
@@ -26,6 +30,8 @@
     en: Software and Hardware Engineering
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
+  since: 2026
+  until: 2026
   program: https://fcefyn.unc.edu.ar/documents/5556/10-09805-Ingenier%C3%ADa_de_Software_y_Hardware.docx.pdf
   materials: null
 - name:
@@ -33,5 +39,7 @@
     en: Digital Electronics III
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
+  since: 2025
+  until: 2025
   program: https://fcefyn.unc.edu.ar/documents/5703/10-04075-Electr%C3%B3nica_Digital_3.docx.pdf
   materials: https://github.com/GabrielEValenzuela/MicrocontrollerExamples
