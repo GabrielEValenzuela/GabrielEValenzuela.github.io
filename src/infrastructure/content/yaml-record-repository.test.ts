@@ -32,6 +32,11 @@ describe('boundary validation', () => {
     expect(() =>
       load('teaching.yaml', yaml([{ name: { es: 'a' }, institution: 'i', role: { es: 'r', en: 'r' } }]), coursesSchema),
     ).toThrow(/name\.en/);
+    const course = { name: { es: 'a', en: 'a' }, institution: 'i', role: { es: 'r', en: 'r' } };
+    expect(() => load('teaching.yaml', yaml([{ ...course, since: 2026, until: 2025 }]), coursesSchema)).toThrow(
+      /until/,
+    );
+    expect(load('teaching.yaml', yaml([course]), coursesSchema)[0]).toMatchObject({ since: null, until: null });
     const m = { status: 'active', period: 2026, role: { es: 'a', en: 'a' }, students: [{ name: 'n' }] };
     expect(() => load('students.yaml', yaml([{ ...m, kind: 'postdoc' }]), mentorshipsSchema)).toThrow(/kind/);
     expect(() => load('students.yaml', yaml([{ ...m, kind: 'thesis', students: [] }]), mentorshipsSchema)).toThrow(

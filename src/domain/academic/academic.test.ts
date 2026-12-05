@@ -5,6 +5,7 @@ import { featured, type Project } from './research';
 import { foldVersions, groupByYear, publicationHref, type Publication } from './publication';
 import { profileLinks, type Profile } from './profile';
 import { byYear, type Talk } from './talk';
+import { byTenure, type Course } from './teaching';
 
 const t = (s: string) => ({ es: s, en: s });
 
@@ -82,6 +83,28 @@ describe('publications', () => {
   it('prefers the DOI resolver as canonical link', () => {
     expect(publicationHref(pub('a', 2024, '10.1/x'))).toBe('https://doi.org/10.1/x');
     expect(publicationHref(pub('a', 2024))).toBe('https://x.org');
+  });
+});
+
+describe('teaching', () => {
+  const c = (name: string, since: number | null, until: number | null): Course => ({
+    name: t(name),
+    institution: 'U',
+    role: t('r'),
+    since,
+    until,
+    program: null,
+    materials: null,
+  });
+  it('separates courses taught now from earlier ones, most recent first', () => {
+    const { current, past } = byTenure([
+      c('so', 2024, null),
+      c('ed3', 2025, 2025),
+      c('ayed', null, null),
+      c('ish', 2026, 2026),
+    ]);
+    expect(current.map((x) => x.name.es)).toEqual(['so', 'ayed']);
+    expect(past.map((x) => x.name.es)).toEqual(['ish', 'ed3']);
   });
 });
 

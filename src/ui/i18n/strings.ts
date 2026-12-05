@@ -20,6 +20,7 @@ interface Strings {
   teaching: {
     intro: string;
     courses: string;
+    past: string;
     program: string;
     materials: string;
     resources: string;
@@ -83,6 +84,7 @@ export const strings: Record<Lang, Strings> = {
     teaching: {
       intro: 'Materias en las que soy docente en la Facultad de Ciencias Exactas, Físicas y Naturales de la UNC.',
       courses: 'Materias',
+      past: 'Materias anteriores',
       program: 'Programa',
       materials: 'Material',
       resources: 'Otros cursos y material',
@@ -181,6 +183,7 @@ export const strings: Record<Lang, Strings> = {
     teaching: {
       intro: 'Courses I teach at the Faculty of Exact, Physical and Natural Sciences, National University of Córdoba.',
       courses: 'Courses',
+      past: 'Previous courses',
       program: 'Syllabus',
       materials: 'Materials',
       resources: 'Other courses and materials',

@@ -9,7 +9,7 @@ import PetriFigure from '../petri/PetriFigure.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import Text from '../components/Text.astro';
 import CourseList from '../components/CourseList.astro';
-import { getCourses, getProfile, getResearch } from '../../composition/root';
+import { getProfile, getResearch, getTeaching } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { personJsonLd } from '../seo';
 import { routes } from '../i18n/routes';
@@ -21,7 +21,7 @@ interface Props {
 const { lang } = Astro.props;
 const s = t(lang);
 const profile = getProfile();
-const courses = getCourses();
+const courses = getTeaching().current;
 const { main: project } = getResearch();
 const jsonLd = personJsonLd(profile, lang, new URL(routes.home[lang], Astro.site).href);
 ---

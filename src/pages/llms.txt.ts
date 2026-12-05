@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
-  getCourses,
   getMentorshipsByKind,
+  getTeaching,
   getProfile,
   getProfileLinks,
   getResearch,
@@ -10,6 +10,7 @@ import {
 import { isPlaceholder } from '../domain/shared/content';
 import { NAV, routes } from '../ui/i18n/routes';
 import { strings } from '../ui/i18n/strings';
+import { formatTenure } from '../ui/format';
 
 /** /llms.txt: a plain-text summary of the site for language models (llmstxt.org). */
 export const GET: APIRoute = ({ site }) => {
@@ -18,6 +19,7 @@ export const GET: APIRoute = ({ site }) => {
   const profile = getProfile();
   const { main, others } = getResearch();
   const pages = ['home', ...NAV] as const;
+  const teaching = getTeaching();
   const lines = [
     `# ${profile.name}`,
     '',
@@ -35,9 +37,10 @@ export const GET: APIRoute = ({ site }) => {
     ...[main, ...others].flatMap((p) => (p ? [`- ${p.title.en} (${p.status}): ${clean(p.summary.en)}`] : [])),
     '',
     '## Teaching',
-    ...getCourses().map(
+    ...[...teaching.current, ...teaching.past].map(
       (c) =>
-        `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}${c.program ? ` — syllabus: ${c.program}` : ''}${c.materials ? ` — materials: ${c.materials}` : ''}`,
+        `- ${c.name.en} (${c.name.es}), ${c.institution}: ${c.role.en}, ${formatTenure(c.since, c.until, 'en') ?? 'current'}` +
+        `${c.program ? ` — syllabus: ${c.program}` : ''}${c.materials ? ` — materials: ${c.materials}` : ''}`,
     ),
     '',
     '## Talks',

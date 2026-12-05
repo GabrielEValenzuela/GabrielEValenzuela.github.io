@@ -33,7 +33,10 @@ const record: AcademicRecordRepository = {
     bio: t('b'),
     interests: [],
   }),
-  courses: () => [],
+  courses: () => [
+    { name: t('old'), institution: 'U', role: t('r'), since: 2025, until: 2025, program: null, materials: null },
+    { name: t('now'), institution: 'U', role: t('r'), since: 2024, until: null, program: null, materials: null },
+  ],
   teachingResources: () => [
     { year: 2021, title: t('old'), url: 'https://o' },
     { year: 2024, title: t('new'), url: 'https://n' },
@@ -73,7 +76,8 @@ describe('use cases over in-memory adapters', () => {
 
   it('exposes the record as-is where no rule applies', () => {
     expect(q.getProfile().name).toBe('Ada');
-    expect(q.getCourses()).toEqual([]);
+    expect(q.getTeaching().current.map((c) => c.name.es)).toEqual(['now']);
+    expect(q.getTeaching().past.map((c) => c.name.es)).toEqual(['old']);
     expect(q.getCv().summary.es).toBe('s');
     expect(q.getMentorshipsByKind()).toEqual([]);
     expect(q.getTalks()).toEqual([]);

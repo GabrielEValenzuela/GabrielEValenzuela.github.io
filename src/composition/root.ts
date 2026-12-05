@@ -9,7 +9,7 @@ import { createJsonHeroSource } from '../infrastructure/petri/json-hero-source';
 export const {
   getProfile,
   getProfileLinks,
-  getCourses,
+  getTeaching,
   getTeachingResources,
   getResearch,
   getMentorshipsByKind,

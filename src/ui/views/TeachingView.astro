@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CourseList from '../components/CourseList.astro';
-import { getCourses, getProfile, getTeachingResources } from '../../composition/root';
+import { getProfile, getTeaching, getTeachingResources } from '../../composition/root';
 import type { Lang } from '../../domain/shared/i18n';
 import { t } from '../i18n/strings';
 
@@ -13,6 +13,7 @@ const { lang } = Astro.props;
 const s = t(lang);
 const email = getProfile().email;
 const resources = getTeachingResources();
+const { current, past } = getTeaching();
 ---
 
 <Base lang={lang} section="teaching" title={s.nav.teaching}>
@@ -22,8 +23,17 @@ const resources = getTeachingResources();
     <header>
       <h2 id="courses">{s.teaching.courses}</h2>
     </header>
-    <CourseList lang={lang} items={getCourses()} />
+    <CourseList lang={lang} items={current} />
   </section>
+
+  {past.length > 0 && (
+    <section class="wrap section with-index" aria-labelledby="past-courses">
+      <header>
+        <h2 id="past-courses">{s.teaching.past}</h2>
+      </header>
+      <CourseList lang={lang} items={past} />
+    </section>
+  )}
 
   {resources.length > 0 && (
     <section class="wrap section with-index" aria-labelledby="resources">

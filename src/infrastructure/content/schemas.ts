@@ -45,14 +45,23 @@ export const profileSchema = z.object({
   interests: z.array(localized).default([]),
 });
 
+const year = z.number().int().min(1900);
+
 export const coursesSchema = z.array(
-  z.object({
-    name: localized,
-    institution: text,
-    role: localized,
-    program: optionalUrl,
-    materials: optionalUrl,
-  }),
+  z
+    .object({
+      name: localized,
+      institution: text,
+      role: localized,
+      since: year.nullish().transform((y) => y ?? null),
+      until: year.nullish().transform((y) => y ?? null),
+      program: optionalUrl,
+      materials: optionalUrl,
+    })
+    .refine((c) => c.since === null || c.until === null || c.until >= c.since, {
+      message: '`until` must not be earlier than `since`',
+      path: ['until'],
+    }),
 );
 
 export const mentorshipsSchema = z.array(

@@ -9,13 +9,13 @@ import { featured } from '../domain/academic/research';
 import { foldVersions, groupByYear } from '../domain/academic/publication';
 import { profileLinks } from '../domain/academic/profile';
 import { byYear } from '../domain/academic/talk';
-import { newestFirst } from '../domain/academic/teaching';
+import { byTenure, newestFirst } from '../domain/academic/teaching';
 
 export function createQueries(record: AcademicRecordRepository, hero: HeroNetSource) {
   return {
     getProfile: () => record.profile(),
     getProfileLinks: () => profileLinks(record.profile()),
-    getCourses: () => record.courses(),
+    getTeaching: () => byTenure(record.courses()),
     getTeachingResources: () => newestFirst(record.teachingResources()),
     getResearch: () => featured(record.projects()),
     getMentorshipsByKind: () => groupByKind(record.mentorships()),
