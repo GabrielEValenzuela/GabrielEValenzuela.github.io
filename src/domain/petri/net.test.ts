@@ -96,45 +96,43 @@ describe('validate', () => {
   });
 });
 
-describe('hero net: producer/consumer with bounded buffer', () => {
+describe('hero net: dining philosophers', () => {
   const net = hero.net;
-  const N = hero.bound;
+  const N = hero.philosophers;
+  const seats = Array.from({ length: N }, (_, k) => k + 1);
+  const next = (i: number) => (i % N) + 1;
 
   it('is structurally valid', () => {
     expect(validate(net)).toEqual([]);
   });
 
-  it('starts with only "produce" enabled', () => {
-    expect(enabled(net, initialMarking(net))).toEqual(['t_produce']);
+  it('starts with everyone thinking, so anyone may take their forks', () => {
+    expect(enabled(net, initialMarking(net))).toEqual(seats.map((i) => `take_${i}`));
   });
 
-  it('cannot put into a full buffer', () => {
-    const fullBuffer: Marking = {
-      p_prod_idle: 0,
-      p_prod_ready: 1,
-      p_empty: 0,
-      p_full: N,
-      p_cons_idle: 0,
-      p_cons_ready: 1,
-    };
-    expect(isEnabled(net, fullBuffer, 't_put')).toBe(false);
+  it('needs both forks at once to eat', () => {
+    const m: Marking = { ...initialMarking(net), fork_2: 0 };
+    expect(isEnabled(net, m, 'take_1')).toBe(false); // right fork taken
+    expect(isEnabled(net, m, 'take_2')).toBe(false); // left fork taken
+    expect(isEnabled(net, m, 'take_3')).toBe(true);
   });
 
-  it('keeps its invariants and never deadlocks over a long random run', () => {
+  it('never lets neighbours eat together and never deadlocks over a long random run', () => {
     const rand = mulberry32(42);
     let m = initialMarking(net);
     const seen = new Set<string>();
-    for (let i = 0; i < 10_000; i++) {
+    for (let k = 0; k < 10_000; k++) {
       const choices = enabled(net, m);
       expect(choices.length).toBeGreaterThan(0);
       m = fire(net, m, choices[Math.floor(rand() * choices.length)]!);
-      expect(m.p_empty! + m.p_full!).toBe(N);
-      expect(m.p_prod_idle! + m.p_prod_ready!).toBe(1);
-      expect(m.p_cons_idle! + m.p_cons_ready!).toBe(1);
-      expect(Object.values(m).every((n) => n >= 0)).toBe(true);
-      seen.add(JSON.stringify(m));
+      for (const i of seats) {
+        expect(m[`think_${i}`]! + m[`eat_${i}`]!).toBe(1);
+        // fork i lies between philosopher i − 1 and philosopher i
+        expect(m[`fork_${next(i)}`]! + m[`eat_${i}`]! + m[`eat_${next(i)}`]!).toBe(1);
+      }
+      seen.add(seats.map((i) => m[`eat_${i}`]).join(''));
     }
-    // 2 (producer) × (N+1) (buffer) × 2 (consumer) reachable markings
-    expect(seen.size).toBe(2 * (N + 1) * 2);
+    // who is eating: no one, any one of N, or any of the N non-adjacent pairs (N = 5)
+    expect(seen.size).toBe(1 + N + (N * (N - 3)) / 2);
   });
 });

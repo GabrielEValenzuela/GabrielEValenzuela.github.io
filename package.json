@@ -16,7 +16,8 @@
     "e2e": "node scripts/e2e.mjs",
     "qa": "npm run lint && npm run format:check && npm run test:coverage && npm run build && npm run e2e",
     "verify": "node scripts/verify.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "hero": "node scripts/hero-net.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

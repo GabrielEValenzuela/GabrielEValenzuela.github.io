@@ -50,7 +50,7 @@ const record: AcademicRecordRepository = {
   talks: () => [],
   cv: () => ({ summary: t('s'), sections: [] }),
 };
-const hero: HeroNetSource = { heroNet: () => ({ bound: 1 }) as HeroFigure };
+const hero: HeroNetSource = { heroNet: () => ({ philosophers: 1 }) as HeroFigure };
 const q = createQueries(record, hero);
 
 describe('use cases over in-memory adapters', () => {
@@ -84,6 +84,6 @@ describe('use cases over in-memory adapters', () => {
   });
 
   it('passes the hero figure through from its port', () => {
-    expect(q.getHeroNet().bound).toBe(1);
+    expect(q.getHeroNet().philosophers).toBe(1);
   });
 });

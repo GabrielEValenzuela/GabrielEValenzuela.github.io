@@ -32,15 +32,19 @@ export interface HeroLayout {
   readonly viewBox: readonly [number, number, number, number];
   readonly bars: 'horizontal' | 'vertical';
   readonly fontSize: number;
-  readonly nodes: Readonly<Record<string, { x: number; y: number; label: LabelSide }>>;
+  /** Node centres; `label` says where a node's label goes (unlabelled nodes omit it). */
+  readonly nodes: Readonly<Record<string, { x: number; y: number; label?: LabelSide }>>;
+  /** Orthogonal arc routes keyed "from>to": the corners between the two nodes. */
+  readonly routes: Readonly<Record<string, readonly (readonly [number, number])[]>>;
 }
 
 /** The hero Petri net: its model plus what is needed to draw it. */
 export interface HeroFigure {
-  /** Buffer capacity (the net's place invariant). */
-  readonly bound: number;
+  /** How many philosophers sit at the table. */
+  readonly philosophers: number;
   readonly net: Net;
-  readonly labels: Readonly<Record<string, Localized>>;
+  /** Labels for the nodes that carry one. */
+  readonly labels: Readonly<Partial<Record<string, Localized>>>;
   readonly layouts: { readonly wide: HeroLayout; readonly tall: HeroLayout };
 }
 

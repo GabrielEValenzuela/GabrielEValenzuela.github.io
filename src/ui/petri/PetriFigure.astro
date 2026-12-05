@@ -24,10 +24,14 @@ const isPlace = (id: string) => placeIds.has(id);
 const views = (['wide', 'tall'] as const).map((name) => {
   const layout = hero.layouts[name];
   const bar = barSize(layout.bars);
-  const arcs = routeArcs(hero.net.arcs, layout.nodes, isPlace, layout.bars);
+  const arcs = routeArcs(hero.net.arcs, layout, isPlace);
+  /** Label of a node, if it has one (the adapter guarantees a side for every label). */
   const label = (id: string) => {
+    const text = hero.labels[id]?.[lang];
+    const node = layout.nodes[id]!;
+    if (!text || !node.label) return null;
     const extent = isPlace(id) ? { w: PLACE_R * 2, h: PLACE_R * 2 } : bar;
-    return { ...labelPlacement(layout.nodes[id]!, extent, layout.fontSize), text: hero.labels[id]![lang] };
+    return { ...labelPlacement(node, node.label, extent, layout.fontSize), text };
   };
   return { name, layout, bar, arcs, label, id: `petri-${name}-${lang}` };
 });
@@ -47,7 +51,7 @@ const model = JSON.stringify(hero.net);
       style={`--pn-font: ${v.layout.fontSize}px`}
     >
       <title id={`${v.id}-title`}>{s.title}</title>
-      <desc id={`${v.id}-desc`}>{s.desc(hero.bound)}</desc>
+      <desc id={`${v.id}-desc`}>{s.desc(hero.philosophers)}</desc>
       <defs>
         <marker
           id={`${v.id}-arrow`}
@@ -82,9 +86,11 @@ const model = JSON.stringify(hero.net);
           return (
             <g data-transition={tr.id}>
               <rect class="bar" x={n.x - v.bar.w / 2} y={n.y - v.bar.h / 2} width={v.bar.w} height={v.bar.h} />
-              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
-                {l.text}
-              </text>
+              {l && (
+                <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
+                  {l.text}
+                </text>
+              )}
             </g>
           );
         })}
@@ -108,9 +114,11 @@ const model = JSON.stringify(hero.net);
                   </text>
                 )}
               </g>
-              <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
-                {l.text}
-              </text>
+              {l && (
+                <text class="pn-label" x={l.x} y={l.y} text-anchor={l.anchor}>
+                  {l.text}
+                </text>
+              )}
             </g>
           );
         })}

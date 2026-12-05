@@ -1,8 +1,8 @@
 /**
  * Drawing geometry for Petri net figures (presentation only; semantics live in
  * domain/petri). Arcs follow diagram-design's connector rules: orthogonal
- * routing with rounded elbows, and one attach point per arc on each bar side,
- * fanned at L·k/(N+1).
+ * routes with rounded elbows. Layouts give each arc's corners; this module
+ * adds the end points where the arc meets its place (circle) and bar.
  */
 
 export const PLACE_R = 24;
@@ -22,11 +22,17 @@ export type BarOrientation = 'horizontal' | 'vertical';
 export interface NodeLayout {
   x: number;
   y: number;
-  label: Side;
+  label?: Side;
 }
 export interface ArcSpec {
   from: string;
   to: string;
+}
+export interface FigureLayout {
+  bars: BarOrientation;
+  nodes: Readonly<Record<string, NodeLayout>>;
+  /** Corners of each arc, keyed "from>to"; empty for a straight arc. */
+  routes: Readonly<Record<string, readonly (readonly [number, number])[]>>;
 }
 
 export interface RoutedArc {
@@ -81,60 +87,43 @@ export function barSize(o: BarOrientation): { w: number; h: number } {
 
 // ---------------------------------------------------------------- routing
 
-/** Swap axes so one routine routes both orientations. */
-const flip = (p: Point): Point => ({ x: p.y, y: p.x });
-
 /**
- * Routes every arc of a P/T net. Each arc leaves its place horizontally (for
- * horizontal bars), turns once, and enters the bar vertically at its own
- * attach point; vertical bars are the same with the axes swapped.
+ * Where an arc leaves or enters a node, heading straight to the next corner
+ * `toward`: on the circle for places, on a side of the bar for transitions.
+ * Throws when that segment could not be horizontal or vertical.
  */
+export function attachPoint(node: Point, toward: Point, shape: 'place' | { w: number; h: number }): Point {
+  const dx = toward.x - node.x;
+  const dy = toward.y - node.y;
+  const [hw, hh] = shape === 'place' ? [PLACE_R, PLACE_R] : [shape.w / 2, shape.h / 2];
+  const edge = (offset: number, half: number) => (shape === 'place' ? Math.sqrt(PLACE_R ** 2 - offset ** 2) : half);
+  if (Math.abs(dx) < hw && Math.abs(dy) > hh) return { x: toward.x, y: node.y + Math.sign(dy) * edge(dx, hh) };
+  if (Math.abs(dy) < hh && Math.abs(dx) > hw) return { x: node.x + Math.sign(dx) * edge(dy, hw), y: toward.y };
+  throw new Error(`no orthogonal attach from (${node.x}, ${node.y}) toward (${toward.x}, ${toward.y})`);
+}
+
+/** Routes every arc of a P/T net along its layout's corners. */
 export function routeArcs(
   arcs: readonly ArcSpec[],
-  nodes: Readonly<Record<string, NodeLayout>>,
+  layout: FigureLayout,
   isPlace: (id: string) => boolean,
-  bars: BarOrientation,
 ): RoutedArc[] {
-  const f = bars === 'vertical' ? flip : (p: Point) => p;
-  const pos = (id: string): Point => f(nodes[id]!);
-
-  // Group arcs by (transition, side) to fan their attach points.
-  const groups = new Map<string, { arc: ArcSpec; place: Point; bar: Point }[]>();
-  for (const arc of arcs) {
-    const t = isPlace(arc.from) ? arc.to : arc.from;
-    const p = isPlace(arc.from) ? arc.from : arc.to;
-    const bar = pos(t);
-    const place = pos(p);
-    const side = place.y < bar.y ? 'top' : 'bottom';
-    const key = `${t}|${side}`;
-    groups.set(key, [...(groups.get(key) ?? []), { arc, place, bar }]);
-  }
-
-  const routed = new Map<ArcSpec, Point[]>();
-  for (const [key, list] of groups) {
-    const top = key.endsWith('|top');
-    list.sort((a, b) => a.place.x - b.place.x);
-    list.forEach(({ arc, place, bar }, k) => {
-      const ax = bar.x - BAR_LONG / 2 + (BAR_LONG * (k + 1)) / (list.length + 1);
-      const barEdge = { x: ax, y: bar.y + (top ? -BAR_SHORT / 2 : BAR_SHORT / 2) };
-      let placeEdge: Point;
-      let pts: Point[];
-      if (Math.abs(ax - place.x) < 0.5) {
-        // aligned: straight vertical segment
-        placeEdge = { x: place.x, y: place.y + (top ? PLACE_R : -PLACE_R) };
-        pts = [placeEdge, barEdge];
-      } else {
-        placeEdge = { x: place.x + Math.sign(ax - place.x) * PLACE_R, y: place.y };
-        pts = [placeEdge, { x: ax, y: place.y }, barEdge];
+  const bar = barSize(layout.bars);
+  return arcs.map(({ from, to }) => {
+    const key = `${from}>${to}`;
+    const route = layout.routes[key];
+    if (!route) throw new Error(`no route for ${key}`);
+    const corners = route.map(([x, y]) => ({ x, y }));
+    const [a, b] = [layout.nodes[from]!, layout.nodes[to]!];
+    const end = (id: string, n: Point, toward: Point) => {
+      try {
+        return attachPoint(n, toward, isPlace(id) ? 'place' : bar);
+      } catch (e) {
+        throw new Error(`${key} at ${id}: ${(e as Error).message}`, { cause: e });
       }
-      // stored place → bar; reversed below for transition → place arcs
-      routed.set(arc, isPlace(arc.from) ? pts : [...pts].reverse());
-    });
-  }
-
-  return arcs.map((arc) => {
-    const points = routed.get(arc)!.map(f);
-    return { from: arc.from, to: arc.to, points, d: roundedPath(points, CORNER_R) };
+    };
+    const points = [end(from, a, corners[0] ?? b), ...corners, end(to, b, corners.at(-1) ?? a)];
+    return { from, to, points, d: roundedPath(points, CORNER_R) };
   });
 }
 
@@ -179,11 +168,16 @@ export interface LabelPlacement {
   anchor: 'start' | 'middle' | 'end';
 }
 
-/** Where a node's label goes, given how far its shape extends on that side. */
-export function labelPlacement(node: NodeLayout, extent: { w: number; h: number }, fontSize: number): LabelPlacement {
+/** Where a label goes on `side` of a node, given how far the node's shape extends. */
+export function labelPlacement(
+  node: Point,
+  side: Side,
+  extent: { w: number; h: number },
+  fontSize: number,
+): LabelPlacement {
   const gap = 10;
   const mid = fontSize * 0.35; // optical vertical centering of a text line
-  switch (node.label) {
+  switch (side) {
     case 'above':
       return { x: node.x, y: node.y - extent.h / 2 - gap, anchor: 'middle' };
     case 'below':

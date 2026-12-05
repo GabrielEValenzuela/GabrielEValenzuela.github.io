@@ -32,7 +32,7 @@ describe('UI strings', () => {
     }
   });
 
-  it('describes the Petri net with its bound', () => {
+  it('describes the Petri net with its number of philosophers', () => {
     expect(t('es').petri.desc(3)).toContain('3');
     expect(t('en').petri.desc(7)).toContain('7');
   });

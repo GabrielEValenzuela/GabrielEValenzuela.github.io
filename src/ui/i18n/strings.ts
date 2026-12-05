@@ -122,14 +122,14 @@ export const strings: Record<Lang, Strings> = {
     },
     cv: { about: 'Perfil profesional', print: 'Imprimir CV' },
     petri: {
-      title: 'Red de Petri: productor y consumidor con buffer acotado',
-      caption: 'Productor y consumidor con un buffer de 3 lugares.',
+      title: 'Red de Petri: la cena de los filósofos',
+      caption: 'La cena de los filósofos: para comer, cada filósofo (φ) toma a la vez los dos tenedores vecinos.',
       pause: 'Pausar animación',
       resume: 'Reanudar animación',
       desc: (n) =>
-        `Red de Petri animada: un productor y un consumidor comparten un buffer de ${n} lugares. ` +
-        `El productor deposita un ítem solo si hay un lugar vacío; el consumidor retira un ítem solo si hay uno lleno. ` +
-        `Los lugares vacíos y llenos siempre suman ${n}.`,
+        `Red de Petri animada de la cena de los filósofos: ${n} filósofos sentados a una mesa comparten ${n} tenedores, ` +
+        `uno entre cada par de vecinos. Cada filósofo piensa y, para comer, toma a la vez sus dos tenedores; ` +
+        `al terminar, los devuelve. Dos vecinos nunca comen al mismo tiempo y la red nunca se bloquea.`,
     },
     description: {
       home: 'Gabriel Valenzuela, Ingeniero en Computación: Profesor Asistente en la FCEFyN–UNC (Sistemas Operativos, Algoritmos y Estructuras de Datos), Senior Software Engineer en Mercado Libre e investigador en Redes de Petri (PetriNet Studio).',
@@ -221,14 +221,14 @@ export const strings: Record<Lang, Strings> = {
     },
     cv: { about: 'Professional summary', print: 'Print CV' },
     petri: {
-      title: 'Petri net: producer and consumer with a bounded buffer',
-      caption: 'Producer and consumer sharing a 3-slot buffer.',
+      title: 'Petri net: the dining philosophers',
+      caption: 'The dining philosophers: to eat, each philosopher (φ) takes both neighbouring forks at once.',
       pause: 'Pause animation',
       resume: 'Resume animation',
       desc: (n) =>
-        `Animated Petri net: a producer and a consumer share a buffer of ${n} slots. ` +
-        `The producer puts an item only if a slot is empty; the consumer takes an item only if a slot is full. ` +
-        `The empty and full places always add up to ${n}.`,
+        `Animated Petri net of the dining philosophers: ${n} philosophers at a table share ${n} forks, ` +
+        `one between each pair of neighbours. Each philosopher thinks and, to eat, takes both forks at once; ` +
+        `when done, puts them back. Neighbours never eat at the same time and the net never deadlocks.`,
     },
     description: {
       home: 'Gabriel Valenzuela, computer engineer: Assistant Professor at FCEFyN–UNC (Operating Systems, Algorithms and Data Structures), Senior Software Engineer at Mercado Libre and Petri net researcher (PetriNet Studio).',
