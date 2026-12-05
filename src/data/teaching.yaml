@@ -22,7 +22,7 @@
     en: Algorithms and Data Structures
   institution: FCEFyN–UNC
   role: { es: Profesor Asistente, en: Assistant Professor }
-  # TODO: first year taught
+  since: 2024
   program: https://fcefyn.unc.edu.ar/documents/5553/10-09802-Algoritmos_y_Estructuras_de_Datos-v02.pdf
   materials: https://github.com/GabrielEValenzuela/AlgorithmsAndDataStructures_Course2025
 - name:

@@ -62,8 +62,8 @@ sections:
         title: { es: Profesor Asistente, en: Assistant Professor }
         where: FCEFyN–UNC
         detail:
-          es: "Sistemas Operativos y Sistemas Distribuidos (desde 2024); Algoritmos y Estructuras de Datos. Antes: Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026)."
-          en: "Operating Systems and Distributed Systems (since 2024); Algorithms and Data Structures. Previously: Digital Electronics III (2025) and Software and Hardware Engineering (2026)."
+          es: "Sistemas Operativos, Sistemas Distribuidos y Algoritmos y Estructuras de Datos (desde 2024). Antes: Electrónica Digital III (2025) e Ingeniería de Software y Hardware (2026)."
+          en: "Operating Systems, Distributed Systems and Algorithms and Data Structures (since 2024). Previously: Digital Electronics III (2025) and Software and Hardware Engineering (2026)."
       - when: 2020–2022
         title: { es: Profesor particular, en: Private tutor }
         where: Freelance
